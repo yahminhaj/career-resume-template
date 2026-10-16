@@ -1,0 +1,162 @@
+%% ===========================================================================
+%% CareerContext résumé template
+%% ---------------------------------------------------------------------------
+%% TEMPLATE FILE. Every name, employer, date, and metric below is FICTIONAL
+%% placeholder content ("Jordan Rivera") that demonstrates the layout.
+%% Replace it with content drawn from your own career-history.md, or replace
+%% this whole file with your existing résumé (e.g. from Overleaf).
+%%
+%% Written for pdfLaTeX, XeLaTeX, LuaLaTeX, and Tectonic, locally or on
+%% Overleaf (the example PDF was built with Tectonic). Single column, standard headings, real text (no images) so that
+%% PDF text extraction and applicant tracking systems read it in order.
+%%
+%% Customize:
+%%   - Margins / page size ........ \usepackage[...]{geometry}
+%%   - Accent color ............... \definecolor{accent}{...}
+%%   - Font ....................... see "Typography" below
+%%   - Section spacing ............ \titlespacing / \sectionskip
+%% ===========================================================================
+\documentclass[10.5pt,letterpaper]{extarticle}
+%% For A4 paper, change "letterpaper" to "a4paper" above.
+
+%% --- Engine-aware font setup ------------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1   % maps glyphs to Unicode for clean text extraction
+\fi
+
+%% Typography: Roboto (TeX Live / MiKTeX / Overleaf).
+%% Alternatives: \usepackage[sfdefault]{FiraSans}  or  \usepackage{lmodern}
+%% Tip: after changing fonts, check that copied text keeps plain hyphens.
+%% Some fonts (e.g. Source Sans Pro under XeLaTeX) extract "-" as U+2011.
+\usepackage[sfdefault]{roboto}
+
+%% --- Layout -----------------------------------------------------------------
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{accent}{HTML}{3B4BA8}   % restrained indigo
+\definecolor{muted}{HTML}{55595F}
+
+\hypersetup{
+  pdftitle={Jordan Rivera - Resume},
+  pdfauthor={Jordan Rivera},
+  pdfsubject={Resume},
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\raggedright
+
+%% Section headings: plain text, small caps feel, thin rule. ATS-friendly.
+\titleformat{\section}
+  {\large\bfseries\color{accent}}
+  {}{0pt}{}[\vspace{1pt}{\color{accent!35}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+%% Bullet lists
+\setlist[itemize]{leftmargin=1.1em, label={\color{muted}\textbullet}, topsep=2pt, itemsep=1.5pt, parsep=0pt, partopsep=0pt}
+
+%% --- Résumé commands ---------------------------------------------------------
+%% Dates sit on the left-aligned meta line (not a right-hand column) so that
+%% text extraction and ATS parsers read each entry in a predictable order.
+%%
+%% \role{Title}{Organization}{Dates}{Location (optional)}
+\newcommand{\role}[4]{%
+  \par\vspace{4pt}%
+  \textbf{#1}\ \textcolor{muted}{|}\ #2\par
+  {\small\textcolor{muted}{#3\ifx\relax#4\relax\else\ \ |\ \ #4\fi}}\par
+}
+%% \project{Name}{Short descriptor / stack}{Date or link}
+\newcommand{\project}[3]{%
+  \par\vspace{4pt}%
+  \textbf{#1}\ \textcolor{muted}{|}\ #2\ \textcolor{muted}{|}\ {\small\textcolor{muted}{#3}}\par
+}
+%% \degree{Degree}{Institution, Location}{Year}{Optional detail}
+\newcommand{\degree}[4]{%
+  \par\vspace{2pt}%
+  \textbf{#1}\ \textcolor{muted}{|}\ #2\ \textcolor{muted}{|}\ {\small\textcolor{muted}{#3}}%
+  \ifx\relax#4\relax\else\par{\small\textcolor{muted}{#4}}\fi\par
+}
+%% \sep: separator used in the contact line
+\newcommand{\sep}{\hspace{0.45em}\textcolor{muted}{|}\hspace{0.45em}}
+\newcommand{\skillrow}[2]{\textbf{#1:}\ #2\par\vspace{1.5pt}}
+
+\begin{document}
+
+%% --- Header -----------------------------------------------------------------
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jordan Rivera}\par
+  \vspace{3pt}
+  {\color{muted}Machine Learning Engineer}\par
+  \vspace{3pt}
+  {\small
+    Portland, OR\sep
+    \href{mailto:jordan.rivera@example.com}{jordan.rivera@example.com}\sep
+    (555) 010-0142\sep
+    \href{https://example.com/in/jordan-rivera}{example.com/in/jordan-rivera}\sep
+    \href{https://example.com/jordan-rivera}{example.com/jordan-rivera}%
+  }
+\end{center}
+
+%% --- Summary (optional; delete if you prefer) -----------------------------------------
+\section{Summary}
+Machine learning engineer with 6 years of experience building production ML systems in healthcare and logistics. Focused on reliable model serving, rigorous evaluation, and data quality that operators can trust.
+
+%% --- Experience -------------------------------------------------------------
+\section{Experience}
+
+\role{Senior Machine Learning Engineer}{Quillfield Health}{Mar 2022 -- Present}{Remote}
+\begin{itemize}
+  \item Rebuilt the clinical triage model's serving path, cutting \textbf{p95 latency from 820\,ms to 310\,ms} and enabling real-time use during nurse intake.
+  \item Designed an offline evaluation harness covering \textbf{14 patient subgroups}; it surfaced a recall gap the team closed before the 2024 release.
+  \item Led a 3-engineer migration of batch feature pipelines to Airflow, cutting failed nightly runs from about \textbf{9 a month to 1}.
+  \item Mentored 2 junior engineers through their first production launches and wrote the model review checklist now used for every release.
+\end{itemize}
+
+\role{Machine Learning Engineer}{Orbitwell Logistics}{Jun 2019 -- Feb 2022}{Seattle, WA}
+\begin{itemize}
+  \item Built a delivery-time forecasting model used by dispatch at \textbf{40+ regional depots}, lowering mean absolute error \textbf{18\%} versus the prior heuristic.
+  \item Added data validation checks on upstream GPS feeds that catch schema drift before it reaches production models.
+  \item Partnered with operations analysts on service-level metrics and a weekly model health report adopted by 3 teams.
+\end{itemize}
+
+\role{Data Analyst Intern}{Westbrook University Transportation Lab}{Summers 2017 and 2018}{Westbrook, OR}
+\begin{itemize}
+  \item Cleaned and analyzed 2 years of transit ridership data; findings informed a published route-planning study.
+\end{itemize}
+
+%% --- Projects ---------------------------------------------------------------
+\section{Projects}
+
+\project{tidyeval}{Open-source Python library for model evaluation reports}{2023 -- Present}
+\begin{itemize}
+  \item Maintain a library that builds subgroup performance reports from prediction logs; contributors from 4 organizations.
+\end{itemize}
+
+\project{Routing Visualizer}{TypeScript, D3, PostGIS}{2021}
+\begin{itemize}
+  \item Built an internal map tool comparing predicted and actual delivery routes, used in weekly operations reviews.
+\end{itemize}
+
+%% --- Education --------------------------------------------------------------
+\section{Education}
+\degree{M.S., Computer Science}{Westbrook University, Westbrook, OR}{2019}{Thesis: Calibrating delivery-time forecasts under distribution shift}
+\degree{B.S., Applied Mathematics, Minor in Statistics}{Westbrook University, Westbrook, OR}{2017}{}
+
+%% --- Skills -----------------------------------------------------------------
+\section{Skills}
+\skillrow{Languages}{Python, SQL, TypeScript, Bash}
+\skillrow{ML \& Data}{PyTorch, scikit-learn, XGBoost, pandas, Airflow, dbt, MLflow}
+\skillrow{Infrastructure}{Docker, Kubernetes, AWS (SageMaker, S3, ECS), PostgreSQL, Terraform}
+\skillrow{Practices}{Model evaluation, subgroup analysis, data validation, ML system design, mentoring}
+
+\end{document}

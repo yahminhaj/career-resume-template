@@ -1,0 +1,52 @@
+{
+  // Live résumé preview with LaTeX Workshop (VS Code and Cursor).
+  // Requires a LaTeX distribution: see docs/getting-started.md.
+
+  // Rebuild whenever a .tex file changes on disk, including edits made by an AI agent.
+  "latex-workshop.latex.autoBuild.run": "onFileChange",
+  // Open the PDF in an editor tab, which you can drag beside the source.
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.outDir": "%DIR%",
+  // Use the first recipe below. Reorder the recipes to change the default engine.
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (pdfLaTeX)", "tools": ["latexmk"] },
+    { "name": "XeLaTeX (latexmk)", "tools": ["latexmk-xelatex"] },
+    { "name": "Tectonic", "tools": ["tectonic"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-pdf", "-outdir=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "latexmk-xelatex",
+      "command": "latexmk",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-xelatex", "-outdir=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": ["--synctex", "--keep-logs", "%DOC%.tex"]
+    }
+  ],
+  // Show the build status message instead of a popup for every warning.
+  "latex-workshop.message.warning.show": false,
+
+  // Hide LaTeX build artifacts from the file explorer.
+  "files.exclude": {
+    "**/*.aux": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.fls": true,
+    "**/*.out": true,
+    "**/*.synctex.gz": true,
+    "**/*.xdv": true
+  },
+  "[latex]": {
+    "editor.wordWrap": "on"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
+}
