@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# CareerContext .gitignore
+# Note: .gitignore only affects files that are not yet tracked. It does NOT remove
+# anything already committed. See docs/privacy.md for how to purge history.
+# ---------------------------------------------------------------------------
+
+# --- LaTeX build artifacts ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.nav
+*.snm
+_minted*/
+build/
+
+# --- Compiled PDFs (generated locally; rebuild from .tex) ---
+*.pdf
+# Keep the public example PDF used by the README:
+!examples/resume.example.pdf
+
+# --- Private application material ---
+# Tailored résumés and notes can reveal an active job search. Ignored by default.
+# To track them in your PRIVATE repository, delete the next two lines.
+applications/*
+!applications/.gitkeep
+gap-analysis.md
+
+# --- Local secrets and private scratch ---
+.env
+.env.*
+*.local.md
+private/
+.claude/settings.local.json
+
+# --- OS metadata ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor caches ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
