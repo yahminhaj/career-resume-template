@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
+  <title id="t">The continuous CareerContext workflow</title>
+  <desc id="d">A repeating eight-step loop: accomplish something, describe it to an AI agent, update career-history.md, select relevant accomplishments, generate or update a résumé, audit and validate, apply for opportunities, and keep growing professionally, which starts the loop again.</desc>
+  <style>
+    .bg{fill:#F8FAFC}.frame{fill:none;stroke:#E2E8F0}
+    .ink{fill:#0F172A}.muted{fill:#64748B}
+    .card{fill:#FFFFFF;stroke:#E2E8F0}.key{fill:#EEF2FF;stroke:#A5B4FC;stroke-width:1.5}
+    .track{fill:none;stroke:#C7D2FE;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+    .arrowFill{fill:#818CF8}
+    .num{fill:#E2E8F0}.numKey{fill:#4F46E5}.numInk{fill:#0F172A}
+    .key .numInk, .numKeyInk{fill:#FFFFFF}
+    .pillA{fill:#E0E7FF}.pillAInk{fill:#3730A3}.pillY{fill:#CCFBF1}.pillYInk{fill:#115E59}
+    .center{fill:#FFFFFF;stroke:#E2E8F0}.acc{fill:#4F46E5}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0B1120}.frame{stroke:#1E293B}
+      .ink{fill:#F1F5F9}.muted{fill:#94A3B8}
+      .card{fill:#0F172A;stroke:#26324A}.key{fill:#1E1B4B;stroke:#4F46E5}
+      .track{stroke:#3730A3}.arrowFill{fill:#818CF8}
+      .num{fill:#1E293B}.numKey{fill:#6366F1}.numInk{fill:#E2E8F0}
+      .pillA{fill:#312E81}.pillAInk{fill:#E0E7FF}.pillY{fill:#134E4A}.pillYInk{fill:#CCFBF1}
+      .center{fill:#0F172A;stroke:#26324A}.acc{fill:#A5B4FC}
+    }
+  </style>
+  <rect class="bg" width="1200" height="640" rx="16"/>
+  <rect class="frame" x="0.5" y="0.5" width="1199" height="639" rx="16"/>
+
+  <!-- center -->
+  <rect class="center" x="430" y="268" width="340" height="124" rx="16"/>
+  <text x="600" y="308" class="muted" font-size="12" font-weight="700" letter-spacing="1.4" text-anchor="middle">EVERY CYCLE ADDS TO</text>
+  <text x="600" y="338" class="acc mono" font-size="20" font-weight="700" text-anchor="middle">career-history.md</text>
+  <text x="600" y="366" class="muted" font-size="13" text-anchor="middle">Nothing is lost when a résumé is trimmed.</text>
+
+  <ellipse class="track" cx="600" cy="330" rx="410" ry="215"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(756.9 131.4) rotate(12.3)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(978.8 247.7) rotate(51.7)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(978.8 412.3) rotate(128.3)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(756.9 528.6) rotate(167.7)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(443.1 528.6) rotate(-167.7)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(221.2 412.3) rotate(-128.3)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(221.2 247.7) rotate(-51.7)"/>
+  <path class="arrowFill" d="M-7 -6 L7 0 L-7 6 z" transform="translate(443.1 131.4) rotate(-12.3)"/>
+  <g transform="translate(474 78)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">1</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Accomplish something</text>
+    <text x="50" y="53" class="muted" font-size="12.5">at work, school, or on your own</text>
+    <rect class="pillY" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillYInk" font-size="11" font-weight="600" text-anchor="middle">you</text>
+  </g>
+  <g transform="translate(764 141)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">2</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Describe it to an agent</text>
+    <text x="50" y="53" class="muted" font-size="12.5">in plain language, any time</text>
+    <rect class="pillY" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillYInk" font-size="11" font-weight="600" text-anchor="middle">you</text>
+  </g>
+  <g transform="translate(884 293)">
+    <rect class="key" width="252" height="74" rx="12"/>
+    <circle class="numKey" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numKeyInk" font-size="13" font-weight="700" text-anchor="middle">3</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Update career-history.md</text>
+    <text x="50" y="53" class="muted" font-size="12.5">structured and deduplicated</text>
+    <rect class="pillA" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillAInk" font-size="11" font-weight="600" text-anchor="middle">agent</text>
+  </g>
+  <g transform="translate(764 445)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">4</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Select what's relevant</text>
+    <text x="50" y="53" class="muted" font-size="12.5">for your goals or a specific job</text>
+    <rect class="pillA" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillAInk" font-size="11" font-weight="600" text-anchor="middle">agent</text>
+  </g>
+  <g transform="translate(474 508)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">5</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Generate the résumé</text>
+    <text x="50" y="53" class="muted" font-size="12.5">master or tailored, in LaTeX</text>
+    <rect class="pillA" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillAInk" font-size="11" font-weight="600" text-anchor="middle">agent</text>
+  </g>
+  <g transform="translate(184 445)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">6</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Audit and validate</text>
+    <text x="50" y="53" class="muted" font-size="12.5">facts, length, compiled PDF</text>
+    <rect class="pillA" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillAInk" font-size="11" font-weight="600" text-anchor="middle">agent</text>
+  </g>
+  <g transform="translate(64 293)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">7</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Apply for opportunities</text>
+    <text x="50" y="53" class="muted" font-size="12.5">you review and decide</text>
+    <rect class="pillY" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillYInk" font-size="11" font-weight="600" text-anchor="middle">you</text>
+  </g>
+  <g transform="translate(184 141)">
+    <rect class="card" width="252" height="74" rx="12"/>
+    <circle class="num" cx="26" cy="37" r="14"/>
+    <text x="26" y="42" class="numInk" font-size="13" font-weight="700" text-anchor="middle">8</text>
+    <text x="50" y="32" class="ink" font-size="14.5" font-weight="650">Keep growing</text>
+    <text x="50" y="53" class="muted" font-size="12.5">new skills, scope, and results</text>
+    <rect class="pillY" x="194" y="-10" width="50" height="20" rx="10"/>
+    <text x="219" y="4" class="pillYInk" font-size="11" font-weight="600" text-anchor="middle">you</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(40 606)" font-size="12">
+    <rect class="pillY" x="0" y="-13" width="40" height="18" rx="9"/><text x="20" y="0" class="pillYInk" font-weight="600" text-anchor="middle">you</text>
+    <text x="48" y="0" class="muted">your judgment and work</text>
+    <rect class="pillA" x="210" y="-13" width="50" height="18" rx="9"/><text x="235" y="0" class="pillAInk" font-weight="600" text-anchor="middle">agent</text>
+    <text x="268" y="0" class="muted">done by an AI agent, reviewed by you</text>
+  </g>
+</svg>

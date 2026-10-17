@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="t d">
+  <title id="t">CareerContext: Your career, as context</title>
+  <desc id="d">Banner showing career knowledge files flowing through an AI agent into résumés and other career documents.</desc>
+  <style>
+    .bg{fill:#F8FAFC}.frame{fill:none;stroke:#E2E8F0}
+    .ink{fill:#0F172A}.muted{fill:#475569}.faint{fill:#94A3B8}
+    .card{fill:#FFFFFF;stroke:#CBD5E1}.line{fill:#E2E8F0}.line2{fill:#CBD5E1}
+    .acc{fill:#4F46E5}.accS{stroke:#4F46E5}.teal{fill:#0D9488}.tealS{stroke:#0D9488}
+    .accSoft{fill:#EEF2FF}.tealSoft{fill:#F0FDFA}.flow{fill:none;stroke:#A5B4FC;stroke-width:2}
+    .grid{stroke:#E2E8F0}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0B1120}.frame{stroke:#1E293B}
+      .ink{fill:#F1F5F9}.muted{fill:#A7B3C5}.faint{fill:#64748B}
+      .card{fill:#111A2E;stroke:#334155}.line{fill:#26324A}.line2{fill:#334155}
+      .acc{fill:#818CF8}.accS{stroke:#818CF8}.teal{fill:#2DD4BF}.tealS{stroke:#2DD4BF}
+      .accSoft{fill:#1E1B4B}.tealSoft{fill:#042F2E}.flow{stroke:#4F55A8}
+      .grid{stroke:#162036}
+    }
+  </style>
+
+  <rect class="bg" width="1200" height="360" rx="16"/>
+  <rect class="frame" x="0.5" y="0.5" width="1199" height="359" rx="16"/>
+
+  <!-- subtle dot grid on the right -->
+  <g class="grid" stroke-width="1" opacity="0.9">
+    <path d="M640 40 V320 M720 40 V320 M800 40 V320 M880 40 V320 M960 40 V320 M1040 40 V320 M1120 40 V320" stroke-dasharray="1 9"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(72 104)">
+    <rect class="acc" x="0" y="-30" width="34" height="34" rx="8"/>
+    <path d="M9 -19 h16 M9 -13 h11 M9 -7 h16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="48" y="0" class="ink" font-size="38" font-weight="700" letter-spacing="-0.5">CareerContext</text>
+  </g>
+  <text x="72" y="168" class="ink" font-size="30" font-weight="600" letter-spacing="-0.3">Your career, as context.</text>
+  <text x="72" y="212" class="muted" font-size="17">A persistent, Markdown-first knowledge base of your professional</text>
+  <text x="72" y="236" class="muted" font-size="17">experience that AI agents read, update, and turn into résumés.</text>
+  <g transform="translate(72 280)" class="mono" font-size="13">
+    <rect class="accSoft" x="0" y="-17" width="162" height="26" rx="6"/>
+    <text x="81" y="1" class="acc" text-anchor="middle">career-history.md</text>
+    <rect class="accSoft" x="172" y="-17" width="100" height="26" rx="6"/>
+    <text x="222" y="1" class="acc" text-anchor="middle">AGENTS.md</text>
+    <rect class="tealSoft" x="282" y="-17" width="106" height="26" rx="6"/>
+    <text x="335" y="1" class="teal" text-anchor="middle">resume.tex</text>
+  </g>
+
+  <!-- Visual: knowledge -> agent -> artifacts -->
+  <!-- knowledge stack -->
+  <g transform="translate(660 92)">
+    <rect class="card" x="16" y="-12" width="150" height="190" rx="10"/>
+    <rect class="card" x="8" y="-6" width="150" height="190" rx="10"/>
+    <rect class="card" x="0" y="0" width="150" height="190" rx="10"/>
+    <rect class="acc" x="16" y="18" width="70" height="7" rx="3.5"/>
+    <rect class="line2" x="16" y="38" width="118" height="5" rx="2.5"/>
+    <rect class="line" x="16" y="52" width="104" height="5" rx="2.5"/>
+    <rect class="line" x="16" y="66" width="112" height="5" rx="2.5"/>
+    <rect class="accSoft" x="10" y="82" width="130" height="38" rx="6"/>
+    <rect class="acc" x="18" y="92" width="44" height="5" rx="2.5" opacity="0.8"/>
+    <rect class="line2" x="18" y="104" width="100" height="5" rx="2.5"/>
+    <rect class="line" x="16" y="134" width="96" height="5" rx="2.5"/>
+    <rect class="line" x="16" y="148" width="114" height="5" rx="2.5"/>
+    <rect class="line" x="16" y="162" width="80" height="5" rx="2.5"/>
+  </g>
+  <text x="735" y="326" class="faint" font-size="13" text-anchor="middle">knowledge</text>
+
+  <!-- flows -->
+  <path class="flow" d="M826 187 C 860 187, 868 187, 902 187"/>
+  <path class="flow" d="M988 187 C 1010 187, 1016 128, 1040 128"/>
+  <path class="flow" d="M988 187 C 1010 187, 1016 246, 1040 246"/>
+  <circle class="acc" cx="864" cy="187" r="3"/>
+
+  <!-- agent node -->
+  <g transform="translate(945 187)">
+    <circle class="accSoft" r="44"/>
+    <circle r="44" fill="none" class="accS" stroke-width="1.5"/>
+    <circle r="30" fill="none" class="accS" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+    <path class="acc" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z"/>
+  </g>
+  <text x="945" y="326" class="faint" font-size="13" text-anchor="middle">agents</text>
+
+  <!-- artifacts -->
+  <g transform="translate(1040 76)">
+    <rect class="card" x="0" y="0" width="92" height="104" rx="8"/>
+    <rect class="ink" x="24" y="14" width="44" height="6" rx="3"/>
+    <rect class="teal" x="12" y="30" width="30" height="4" rx="2"/>
+    <rect class="line2" x="12" y="40" width="68" height="4" rx="2"/>
+    <rect class="line" x="12" y="49" width="60" height="4" rx="2"/>
+    <rect class="line" x="12" y="58" width="64" height="4" rx="2"/>
+    <rect class="teal" x="12" y="72" width="26" height="4" rx="2"/>
+    <rect class="line2" x="12" y="82" width="66" height="4" rx="2"/>
+    <rect class="line" x="12" y="91" width="50" height="4" rx="2"/>
+  </g>
+  <g transform="translate(1040 196)">
+    <rect class="card" x="0" y="0" width="92" height="104" rx="8"/>
+    <rect class="ink" x="24" y="14" width="44" height="6" rx="3"/>
+    <rect class="acc" x="12" y="30" width="30" height="4" rx="2"/>
+    <rect class="line2" x="12" y="40" width="68" height="4" rx="2"/>
+    <rect class="line" x="12" y="49" width="56" height="4" rx="2"/>
+    <rect class="acc" x="12" y="63" width="26" height="4" rx="2"/>
+    <rect class="line2" x="12" y="73" width="62" height="4" rx="2"/>
+    <rect class="line" x="12" y="82" width="68" height="4" rx="2"/>
+    <circle class="teal" cx="76" cy="90" r="7"/>
+    <path d="M72.5 90 l2.5 2.5 l4.5 -5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="1086" y="326" class="faint" font-size="13" text-anchor="middle">artifacts</text>
+</svg>

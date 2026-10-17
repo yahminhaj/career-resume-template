@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d">
+  <title id="t">Illustrative CareerContext workspace</title>
+  <desc id="d">Illustration, not a product screenshot. A code editor with three panels: on the left, a file explorer and career-history.md with a newly added accomplishment highlighted; in the center, the compiled résumé PDF with the new bullet highlighted; on the right, an AI agent conversation in which the agent reads context, updates the career history and résumé, compiles the PDF, and verifies it is one page.</desc>
+  <style>
+    .bg{fill:#F1F5F9}.win{fill:#FFFFFF;stroke:#CBD5E1}.bar{fill:#F8FAFC}.sep{stroke:#E2E8F0}
+    .side{fill:#F8FAFC}.ed{fill:#FFFFFF}.pdfbg{fill:#E2E8F0}.page{fill:#FFFFFF;stroke:#CBD5E1}
+    .chat{fill:#FFFFFF}
+    .ink{fill:#0F172A}.muted{fill:#64748B}.faint{fill:#94A3B8}
+    .ln{fill:#CBD5E1}.code{fill:#334155}.h{fill:#4F46E5}.str{fill:#0F766E}.tag{fill:#B45309}
+    .hl{fill:#ECFDF5}.hlbar{fill:#10B981}
+    .tab{fill:#FFFFFF}.tabOff{fill:#F1F5F9}.active{fill:#E0E7FF}
+    .rTitle{fill:#111827}.rHead{fill:#3B4BA8}.rRule{stroke:#C7CEEA}.rBar{fill:#D5DAE1}.rBarDk{fill:#9AA3AF}.rHl{fill:#EEF2FF}
+    .user{fill:#4F46E5}.userInk{fill:#FFFFFF}
+    .step{fill:#F8FAFC;stroke:#E2E8F0}.ok{fill:#10B981}.okInk{fill:#FFFFFF}
+    .input{fill:#F8FAFC;stroke:#CBD5E1}
+    .pill{fill:#FEF3C7}.pillInk{fill:#92400E}
+    .badge{fill:#EEF2FF}.badgeInk{fill:#3730A3}
+    .dotR{fill:#F87171}.dotY{fill:#FBBF24}.dotG{fill:#34D399}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .mono,.mono text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+    .pre text{white-space:pre}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0B1120}.win{fill:#0F172A;stroke:#26324A}.bar{fill:#0B1222}.sep{stroke:#1E293B}
+      .side{fill:#0B1222}.ed{fill:#0F172A}.pdfbg{fill:#1A2336}
+      .chat{fill:#0F172A}
+      .ink{fill:#E2E8F0}.muted{fill:#94A3B8}.faint{fill:#64748B}
+      .ln{fill:#3B4A63}.code{fill:#CBD5E1}.h{fill:#A5B4FC}.str{fill:#5EEAD4}.tag{fill:#FCD34D}
+      .hl{fill:#052E2B}.hlbar{fill:#34D399}
+      .tab{fill:#0F172A}.tabOff{fill:#0B1222}.active{fill:#1E1B4B}
+      .user{fill:#4F46E5}
+      .step{fill:#131C31;stroke:#26324A}
+      .input{fill:#131C31;stroke:#334155}
+      .pill{fill:#422006}.pillInk{fill:#FDE68A}
+      .badge{fill:#1E1B4B}.badgeInk{fill:#C7D2FE}
+    }
+  </style>
+
+  <rect class="bg" width="1280" height="720" rx="16"/>
+
+  <!-- Window -->
+  <rect class="win" x="20" y="20" width="1240" height="680" rx="12"/>
+  <path class="bar" d="M32 20.5 H1248 A11.5 11.5 0 0 1 1259.5 32 V56 H20.5 V32 A11.5 11.5 0 0 1 32 20.5 Z"/>
+  <line class="sep" x1="20" y1="56" x2="1260" y2="56"/>
+  <circle class="dotR" cx="42" cy="38" r="6"/><circle class="dotY" cx="62" cy="38" r="6"/><circle class="dotG" cx="82" cy="38" r="6"/>
+  <text x="640" y="43" class="muted" font-size="13" text-anchor="middle">my-career · VS Code or Cursor with LaTeX Workshop</text>
+  <rect class="pill" x="1040" y="28" width="206" height="20" rx="10"/>
+  <text x="1143" y="42" class="pillInk" font-size="11.5" font-weight="600" text-anchor="middle">Illustration, not a screenshot</text>
+
+  <!-- ================= LEFT: explorer + editor ================= -->
+  <rect class="side" x="20.5" y="56.5" width="150" height="643" />
+  <line class="sep" x1="170" y1="56" x2="170" y2="700"/>
+  <text x="34" y="80" class="muted" font-size="10.5" font-weight="700" letter-spacing="1">EXPLORER</text>
+  <g font-size="12.5" class="code">
+    <text x="34" y="106" class="faint">▸</text><text x="48" y="106">.claude/skills</text>
+    <text x="34" y="128" class="faint">▸</text><text x="48" y="128">applications</text>
+    <text x="34" y="150" class="faint">▸</text><text x="48" y="150">docs</text>
+    <text x="34" y="172" class="faint">▸</text><text x="48" y="172">examples</text>
+    <text x="48" y="196">AGENTS.md</text>
+    <text x="48" y="218">CLAUDE.md</text>
+    <rect class="active" x="26" y="226" width="140" height="22" rx="4"/>
+    <text x="48" y="241" font-weight="600">career-history.md</text>
+    <circle class="hlbar" cx="36" cy="237" r="3"/>
+    <text x="48" y="264">profile.md</text>
+    <text x="48" y="286">resume.tex</text>
+    <circle class="h" cx="36" cy="282" r="3"/>
+  </g>
+
+  <!-- editor tabs -->
+  <rect class="tab" x="171" y="57" width="160" height="30"/>
+  <text x="186" y="77" class="ink mono" font-size="12">career-history.md</text>
+  <rect class="tabOff" x="331" y="57" width="110" height="30"/>
+  <text x="346" y="77" class="muted mono" font-size="12">resume.tex</text>
+  <line class="sep" x1="171" y1="87" x2="460" y2="87"/>
+
+  <!-- editor content -->
+  <rect class="hl" x="171" y="300" width="289" height="162"/>
+  <rect class="hlbar" x="171" y="300" width="3" height="162"/>
+  <g class="mono pre" font-size="11.5" xml:space="preserve">
+    <g class="ln" text-anchor="end">
+      <text x="196" y="112">41</text><text x="196" y="131">42</text><text x="196" y="150">43</text><text x="196" y="169">44</text><text x="196" y="188">45</text>
+      <text x="196" y="207">46</text><text x="196" y="226">47</text><text x="196" y="245">48</text><text x="196" y="264">49</text><text x="196" y="283">50</text>
+      <text x="196" y="318">51</text><text x="196" y="337">52</text><text x="196" y="356">53</text><text x="196" y="375">54</text><text x="196" y="394">55</text>
+      <text x="196" y="413">56</text><text x="196" y="432">57</text><text x="196" y="470">58</text><text x="196" y="489">59</text><text x="196" y="508">60</text>
+      <text x="196" y="527">61</text><text x="196" y="546">62</text><text x="196" y="565">63</text>
+    </g>
+    <text x="206" y="112" class="h" font-weight="700">### Quillfield Health</text>
+    <text x="206" y="131" class="code">- **Dates:** 2022-03 to present</text>
+    <text x="206" y="169" class="h" font-weight="700">#### QH-02: Subgroup eval</text>
+    <text x="206" y="188" class="code">- **Status:** completed</text>
+    <text x="206" y="207"><tspan class="code">  · </tspan><tspan class="tag">[verified]</tspan><tspan class="code"> · </tspan><tspan class="tag">[public]</tspan></text>
+    <text x="206" y="226" class="code">- **Metrics:** 14 subgroups</text>
+    <text x="206" y="245" class="code">- **Used in:** resume.tex</text>
+
+    <text x="206" y="318" class="h" font-weight="700">#### QH-08: Eval dashboard</text>
+    <text x="206" y="337" class="code">- **Status:** completed 2026-10</text>
+    <text x="206" y="356"><tspan class="code">  · </tspan><tspan class="tag">[reported]</tspan><tspan class="code"> · </tspan><tspan class="tag">[public]</tspan></text>
+    <text x="206" y="375" class="code">- **Outcomes:** clinicians see</text>
+    <text x="206" y="394" class="code">  subgroup recall pre-release</text>
+    <text x="206" y="413" class="code">- **Attribution:** me: backend,</text>
+    <text x="206" y="432" class="code">  metrics; teammate: frontend</text>
+
+    <text x="206" y="489" class="h" font-weight="700">#### QH-05: Readmission model</text>
+    <text x="206" y="508"><tspan class="code">- **Status:** </tspan><tspan class="tag">[ongoing]</tspan></text>
+    <text x="206" y="527" class="code">- **Notes:** not launched;</text>
+    <text x="206" y="546" class="code">  partner names </text>
+    <text x="206" y="565" class="tag">  [confidential]</text>
+  </g>
+  <rect class="badge" x="336" y="440" width="114" height="18" rx="9"/>
+  <text x="393" y="453" class="badgeInk" font-size="11" font-weight="600" text-anchor="middle">added by agent</text>
+
+  <line class="sep" x1="460" y1="56" x2="460" y2="700"/>
+
+  <!-- ================= CENTER: PDF preview ================= -->
+  <rect class="pdfbg" x="460.5" y="56.5" width="400" height="643"/>
+  <rect class="tab" x="461" y="57" width="150" height="30"/>
+  <text x="476" y="77" class="ink mono" font-size="12">resume.pdf</text>
+  <text x="846" y="77" class="muted" font-size="11.5" text-anchor="end">auto-rebuilt on change</text>
+
+  <g transform="translate(490 104)">
+    <rect class="page" width="340" height="440"/>
+    <text x="170" y="34" class="rTitle" font-size="17" font-weight="700" text-anchor="middle">Jordan Rivera</text>
+    <text x="170" y="48" class="rBarDk" font-size="7.5" text-anchor="middle" style="fill:#6B7280">Machine Learning Engineer</text>
+    <rect class="rBar" x="78" y="55" width="184" height="4" rx="2"/>
+
+    <text x="22" y="80" class="rHead" font-size="9" font-weight="700">Summary</text>
+    <line class="rRule" x1="22" y1="84" x2="318" y2="84"/>
+    <rect class="rBar" x="22" y="90" width="292" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="22" y="97" width="220" height="3.5" rx="1.7"/>
+
+    <text x="22" y="118" class="rHead" font-size="9" font-weight="700">Experience</text>
+    <line class="rRule" x1="22" y1="122" x2="318" y2="122"/>
+    <text x="22" y="134" class="rTitle" font-size="7.5" font-weight="700">Senior Machine Learning Engineer <tspan font-weight="400">| Quillfield Health</tspan></text>
+    <rect class="rBar" x="22" y="139" width="80" height="3" rx="1.5"/>
+    <rect class="rBarDk" x="26" y="149" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="148" width="280" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="34" y="155" width="120" height="3.5" rx="1.7"/>
+    <!-- new bullet -->
+    <rect class="rHl" x="20" y="160" width="300" height="21" rx="3"/>
+    <rect class="rBarDk" x="26" y="166" width="3" height="3" rx="1.5"/>
+    <text x="34" y="169.5" class="rTitle" font-size="6.6">Built a clinician-facing dashboard for subgroup recall,</text>
+    <text x="34" y="177.5" class="rTitle" font-size="6.6">reviewed before every model release.</text>
+    <rect class="rBarDk" x="26" y="187" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="186" width="270" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="34" y="193" width="90" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="26" y="203" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="202" width="284" height="3.5" rx="1.7"/>
+
+    <text x="22" y="224" class="rTitle" font-size="7.5" font-weight="700">Machine Learning Engineer <tspan font-weight="400">| Orbitwell Logistics</tspan></text>
+    <rect class="rBar" x="22" y="229" width="80" height="3" rx="1.5"/>
+    <rect class="rBarDk" x="26" y="239" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="238" width="276" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="34" y="245" width="110" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="26" y="255" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="254" width="262" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="26" y="265" width="3" height="3" rx="1.5"/><rect class="rBar" x="34" y="264" width="240" height="3.5" rx="1.7"/>
+
+    <text x="22" y="290" class="rHead" font-size="9" font-weight="700">Projects</text>
+    <line class="rRule" x1="22" y1="294" x2="318" y2="294"/>
+    <rect class="rBarDk" x="22" y="301" width="70" height="3.5" rx="1.7"/><rect class="rBar" x="96" y="301" width="120" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="34" y="310" width="268" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="22" y="322" width="80" height="3.5" rx="1.7"/><rect class="rBar" x="106" y="322" width="90" height="3.5" rx="1.7"/>
+    <rect class="rBar" x="34" y="331" width="250" height="3.5" rx="1.7"/>
+
+    <text x="22" y="356" class="rHead" font-size="9" font-weight="700">Education</text>
+    <line class="rRule" x1="22" y1="360" x2="318" y2="360"/>
+    <rect class="rBarDk" x="22" y="367" width="96" height="3.5" rx="1.7"/><rect class="rBar" x="122" y="367" width="130" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="22" y="377" width="120" height="3.5" rx="1.7"/><rect class="rBar" x="146" y="377" width="110" height="3.5" rx="1.7"/>
+
+    <text x="22" y="400" class="rHead" font-size="9" font-weight="700">Skills</text>
+    <line class="rRule" x1="22" y1="404" x2="318" y2="404"/>
+    <rect class="rBarDk" x="22" y="411" width="40" height="3.5" rx="1.7"/><rect class="rBar" x="66" y="411" width="160" height="3.5" rx="1.7"/>
+    <rect class="rBarDk" x="22" y="420" width="44" height="3.5" rx="1.7"/><rect class="rBar" x="70" y="420" width="200" height="3.5" rx="1.7"/>
+  </g>
+  <rect class="badge" x="588" y="560" width="144" height="22" rx="11"/>
+  <text x="660" y="575" class="badgeInk" font-size="11.5" font-weight="600" text-anchor="middle">Page 1 of 1</text>
+  <text x="660" y="604" class="muted" font-size="11.5" text-anchor="middle">Left: source · Center: live PDF · Right: agent</text>
+
+  <line class="sep" x1="860" y1="56" x2="860" y2="700"/>
+
+  <!-- ================= RIGHT: agent chat ================= -->
+  <rect class="tab" x="861" y="57" width="120" height="30"/>
+  <text x="876" y="77" class="ink" font-size="12.5" font-weight="600">AI agent</text>
+  <text x="1244" y="77" class="muted" font-size="11.5" text-anchor="end">Claude Code · Codex · Cursor</text>
+  <line class="sep" x1="860" y1="87" x2="1260" y2="87"/>
+
+  <!-- user message -->
+  <rect class="user" x="940" y="104" width="300" height="74" rx="12"/>
+  <g class="userInk" font-size="13">
+    <text x="956" y="128">Add this week's eval dashboard work</text>
+    <text x="956" y="147">to my history and update my résumé.</text>
+    <text x="956" y="166">Keep it to one page.</text>
+  </g>
+
+  <!-- agent steps -->
+  <g font-size="12.5">
+    <g transform="translate(878 196)">
+      <rect class="step" width="362" height="34" rx="8"/>
+      <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="21" class="ink">Read <tspan class="mono" font-size="11.5">career-history.md</tspan>, <tspan class="mono" font-size="11.5">profile.md</tspan></text>
+    </g>
+    <g transform="translate(878 238)">
+      <rect class="step" width="362" height="34" rx="8"/>
+      <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="21" class="ink">Added <tspan font-weight="700">QH-08</tspan>; no duplicate of QH-02</text>
+    </g>
+    <g transform="translate(878 280)">
+      <rect class="step" width="362" height="34" rx="8"/>
+      <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="21" class="ink">Edited <tspan class="mono" font-size="11.5">resume.tex</tspan>: replaced 1 bullet</text>
+    </g>
+    <g transform="translate(878 322)">
+      <rect class="step" width="362" height="34" rx="8"/>
+      <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="21" class="ink">Compiled: <tspan class="mono" font-size="11.5">latexmk -pdf</tspan>, 0 errors</text>
+    </g>
+    <g transform="translate(878 364)">
+      <rect class="step" width="362" height="34" rx="8"/>
+      <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="21" class="ink">Verified: 1 page, text reads in order</text>
+    </g>
+  </g>
+
+  <!-- agent reply -->
+  <g font-size="13" class="ink">
+    <text x="880" y="428">Done. The new bullet replaces an older</text>
+    <text x="880" y="447">reporting bullet to keep one page.</text>
+    <text x="880" y="476">One question: do you have a number for</text>
+    <text x="880" y="495">how many releases used the dashboard?</text>
+    <text x="880" y="514">I marked QH-08 <tspan class="tag mono" font-size="12">[reported]</tspan> until then.</text>
+  </g>
+
+  <!-- input -->
+  <rect class="input" x="878" y="628" width="362" height="52" rx="10"/>
+  <text x="894" y="659" class="faint" font-size="13">Ask the agent…</text>
+</svg>
