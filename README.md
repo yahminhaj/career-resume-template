@@ -93,7 +93,7 @@ still there for your next interview.
 
 1. **Create a private copy.** On GitHub, click **Use this template** → **Create a new
    repository** → choose **Private**. Or use the CLI:
-   `gh repo create my-career --private --template <owner>/career-context --clone`
+   `gh repo create my-career --private --template yahminhaj/career-template --clone`
 2. **Clone it** (if you used the website): `git clone <your-private-repo-url>`
 3. **Open it in an AI coding agent**: Claude Code, Codex, Cursor, or another agent.
 4. **Populate** `career-history.md` and `profile.md`. Let the agent interview you (prompt below).
@@ -177,7 +177,7 @@ paths. Details, sources, and the Windows symlink caveat are in
 ## Repository structure
 
 ```text
-career-context/
+career-template/
 ├── career-history.md      ← canonical record of your experience (template)
 ├── profile.md             ← goals and presentation preferences (template)
 ├── resume.tex             ← master résumé (fictional placeholder content)

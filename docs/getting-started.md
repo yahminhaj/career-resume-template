@@ -23,7 +23,7 @@ repository** → set visibility to **Private** → **Create repository**.
 **With the GitHub CLI:**
 
 ```sh
-gh repo create my-career --private --template <owner>/career-context --clone
+gh repo create my-career --private --template yahminhaj/career-template --clone
 cd my-career
 ```
 
