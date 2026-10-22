@@ -1,4 +1,4 @@
-# AGENTS.md: CareerContext operating instructions
+# AGENTS.md: Career Resume Template operating instructions
 
 This repository is a person's **career knowledge base**. You are helping them record their
 professional experience accurately and turn it into résumés and other career documents.

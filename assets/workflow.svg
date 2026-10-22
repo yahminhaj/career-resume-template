@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
-  <title id="t">The continuous CareerContext workflow</title>
+  <title id="t">The continuous Career Resume Template workflow</title>
   <desc id="d">A repeating eight-step loop: accomplish something, describe it to an AI agent, update career-history.md, select relevant accomplishments, generate or update a résumé, audit and validate, apply for opportunities, and keep growing professionally, which starts the loop again.</desc>
   <style>
     .bg{fill:#F8FAFC}.frame{fill:none;stroke:#E2E8F0}

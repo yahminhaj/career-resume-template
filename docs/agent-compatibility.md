@@ -1,6 +1,6 @@
 # Agent compatibility
 
-CareerContext is plain Markdown and LaTeX, so any agent that can read and edit files in a
+Career Resume Template is plain Markdown and LaTeX, so any agent that can read and edit files in a
 repository can use it. Agents differ in what they **discover automatically**.
 
 _Checked against official documentation in November 2026. Agent tools change quickly; please
@@ -70,7 +70,7 @@ session:
 > Read AGENTS.md and follow it for this session. For detailed steps, read
 > .claude/skills/resume-tailor/SKILL.md.
 
-Chat-only assistants without file access can still use CareerContext: paste `AGENTS.md`,
+Chat-only assistants without file access can still use Career Resume Template: paste `AGENTS.md`,
 the relevant `SKILL.md`, `career-history.md`, and `profile.md` into the conversation, then copy
 the result back. Mind what you paste (see [privacy.md](privacy.md)).
 

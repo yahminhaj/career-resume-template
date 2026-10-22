@@ -23,7 +23,7 @@ repository** → set visibility to **Private** → **Create repository**.
 **With the GitHub CLI:**
 
 ```sh
-gh repo create my-career --private --template yahminhaj/career-template --clone
+gh repo create my-career --private --template yahminhaj/career-resume-template --clone
 cd my-career
 ```
 
@@ -127,7 +127,7 @@ On the free plan, use manual download and upload instead.
 
 Open the repository in your agent and paste:
 
-> I'm setting up CareerContext. Read AGENTS.md, then interview me one role at a time to fill in
+> I'm setting up Career Resume Template. Read AGENTS.md, then interview me one role at a time to fill in
 > career-history.md: dates, scope, accomplishments, metrics and where they come from, and what's
 > confidential. Then ask about my preferences for profile.md. Don't edit resume.tex yet.
 

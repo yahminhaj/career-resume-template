@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d">
-  <title id="t">Illustrative CareerContext workspace</title>
+  <title id="t">Illustrative Career Resume Template workspace</title>
   <desc id="d">Illustration, not a product screenshot. A code editor with three panels: on the left, a file explorer and career-history.md with a newly added accomplishment highlighted; in the center, the compiled résumé PDF with the new bullet highlighted; on the right, an AI agent conversation in which the agent reads context, updates the career history and résumé, compiles the PDF, and verifies it is one page.</desc>
   <style>
     .bg{fill:#F1F5F9}.win{fill:#FFFFFF;stroke:#CBD5E1}.bar{fill:#F8FAFC}.sep{stroke:#E2E8F0}

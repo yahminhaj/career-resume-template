@@ -1,6 +1,6 @@
 # Career history guide
 
-`career-history.md` is the heart of CareerContext. It is a complete, honest record of your
+`career-history.md` is the heart of Career Resume Template. It is a complete, honest record of your
 professional work, written so that both you and an AI agent can use it years from now.
 
 ## Principles

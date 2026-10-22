@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="CareerContext: Your career, as context. A persistent, Markdown-first knowledge base of your professional experience that AI agents read, update, and turn into résumés." width="100%">
+  <img src="assets/banner.svg" alt="Career Resume Template: Your career, as context. A persistent, Markdown-first knowledge base of your professional experience that AI agents read, update, and turn into résumés." width="100%">
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 
 ## The solution
 
-CareerContext is a GitHub template that gives you a **persistent, structured, human-readable
+Career Resume Template is a GitHub template that gives you a **persistent, structured, human-readable
 record of your professional experience**, along with instructions that let any AI coding
 agent work from it safely.
 
@@ -93,7 +93,7 @@ still there for your next interview.
 
 1. **Create a private copy.** On GitHub, click **Use this template** → **Create a new
    repository** → choose **Private**. Or use the CLI:
-   `gh repo create my-career --private --template yahminhaj/career-template --clone`
+   `gh repo create my-career --private --template yahminhaj/career-resume-template --clone`
 2. **Clone it** (if you used the website): `git clone <your-private-repo-url>`
 3. **Open it in an AI coding agent**: Claude Code, Codex, Cursor, or another agent.
 4. **Populate** `career-history.md` and `profile.md`. Let the agent interview you (prompt below).
@@ -103,7 +103,7 @@ still there for your next interview.
 Paste this as your first message:
 
 ```text
-I'm setting up CareerContext. Read AGENTS.md, then interview me one role at a time to fill in
+I'm setting up Career Resume Template. Read AGENTS.md, then interview me one role at a time to fill in
 career-history.md: dates, scope, accomplishments, metrics and where they come from, and what's
 confidential. Then ask about my preferences for profile.md. If I have an existing résumé in
 resume.tex, use it as a starting point and mark those facts as [reported]. Don't change resume.tex yet.
@@ -118,7 +118,7 @@ one, you can compile on Overleaf. See [Getting started](docs/getting-started.md)
   <img src="assets/workspace-preview.svg" alt="Illustration (not a product screenshot) of a three-panel editor: career-history.md with a newly added accomplishment on the left, the compiled résumé PDF in the center, and an AI agent conversation on the right showing it reading context, editing, compiling, and verifying one page." width="100%">
 </p>
 
-_Illustration of the intended setup. CareerContext is not an IDE or app; it's a
+_Illustration of the intended setup. Career Resume Template is not an IDE or app; it's a
 configuration for tools you already use._
 
 Open the repository in **VS Code** or **Cursor** and install the recommended
@@ -145,7 +145,7 @@ built and checked with Tectonic. Compare it with the much richer
 ## Agent Skills
 
 [Agent Skills](https://agentskills.io) are reusable instruction files (`SKILL.md`) that
-compatible agents load automatically when a request matches. CareerContext ships six of them in
+compatible agents load automatically when a request matches. Career Resume Template ships six of them in
 [`.claude/skills/`](.claude/skills). **They're optional:** every workflow is also described
 in `AGENTS.md`, so a plain-language request works with any agent. Skills just make results more
 thorough and consistent.
@@ -177,7 +177,7 @@ paths. Details, sources, and the Windows symlink caveat are in
 ## Repository structure
 
 ```text
-career-template/
+career-resume-template/
 ├── career-history.md      ← canonical record of your experience (template)
 ├── profile.md             ← goals and presentation preferences (template)
 ├── resume.tex             ← master résumé (fictional placeholder content)
@@ -205,7 +205,7 @@ career-template/
   employer-confidential information. Leave out employer secrets, proprietary code, restricted
   metrics, credentials, client or patient data, and confidential evidence. Describe your work the
   way you could in an interview.
-- **Your agent may send file contents to its provider.** CareerContext has no servers, but the AI
+- **Your agent may send file contents to its provider.** Career Resume Template has no servers, but the AI
   agent you use may process context remotely, depending on the tool and its settings.
   Check its data policies, and your employer's.
 - **Git remembers.** `.gitignore` doesn't remove anything already committed. Removing a

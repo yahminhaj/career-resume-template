@@ -5,7 +5,7 @@ adding real information.
 
 ## Use a private repository for real data
 
-The public CareerContext template contains only fictional examples. **Your copy should be
+The public Career Resume Template repository contains only fictional examples. **Your copy should be
 private** ([how to create one](getting-started.md#1-create-your-private-copy)). A career
 history can reveal your employer, salary signals, job search, and personal details.
 
@@ -32,7 +32,7 @@ to remember but must never publish. If you're unsure, leave it out.
 
 ## AI agents and external services
 
-CareerContext itself has no server, API, or telemetry. But the AI agent you use may send file
+Career Resume Template itself has no server, API, or telemetry. But the AI agent you use may send file
 contents to its provider's servers to generate responses, depending on the agent, plan,
 and settings. Before using an agent with your real history:
 

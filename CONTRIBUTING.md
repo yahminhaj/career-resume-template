@@ -1,6 +1,6 @@
-# Contributing to CareerContext
+# Contributing to Career Resume Template
 
-Thanks for helping. CareerContext is intentionally small: Markdown, LaTeX, and agent
+Thanks for helping. Career Resume Template is intentionally small: Markdown, LaTeX, and agent
 instructions. Contributions should keep it that way.
 
 ## Good contributions
@@ -40,7 +40,7 @@ pdftoppm -png -r 144 -f 1 -l 1 -singlefile examples/resume.example.pdf assets/re
 
 ## Renaming the project
 
-The name "CareerContext" appears in `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`,
+The name "Career Resume Template" (repository slug `career-resume-template`) appears in `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`,
 the docs, `assets/banner.svg` (as text), and the header comment of `resume.tex`. A
 search-and-replace covers all of them.
 

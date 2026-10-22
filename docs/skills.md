@@ -1,6 +1,6 @@
 # Skills and workflows
 
-CareerContext defines six workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
+Career Resume Template defines six workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
 and in detail in an optional **Agent Skill**, a `SKILL.md` file in `.claude/skills/`.
 
 ## Are skills required?
@@ -19,7 +19,7 @@ each agent discovers them.
 
 To use them outside this repository (for example, in another project), copy the skill folders
 to your agent's personal skills directory, such as `~/.claude/skills/` for Claude Code or
-`~/.agents/skills/` for Codex and Cursor. They assume a CareerContext file layout, so this is
+`~/.agents/skills/` for Codex and Cursor. They assume a Career Resume Template file layout, so this is
 rarely useful.
 
 ## The workflows
