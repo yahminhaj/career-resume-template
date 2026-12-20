@@ -62,13 +62,32 @@ If you commit something sensitive:
 
 See [`.gitignore`](../.gitignore). By default it ignores:
 
-- compiled PDFs and LaTeX build files (rebuild them from `.tex` at any time), except the public
-  example PDF used by the README
+- compiled PDFs and LaTeX build files (rebuild them from `.tex` at any time), including the
+  script's `build/` folder. The public template tracks only its example PDF. In your private
+  copy you can track your compiled primary résumé by uncommenting the `# !/resume.pdf` line.
 - `applications/*`, because tailored résumés reveal where you're applying. To version them in
   your private repository, delete those lines from `.gitignore`.
 - `gap-analysis.md`, `.env` files, `*.local.md`, and a `private/` folder for scratch notes you
   never want committed
-- OS and editor metadata
+- OS, editor, and Python cache files
+
+`.gitignore` is a "review" file: framework updates report upstream changes to it but never
+apply them, so your own rules stay yours.
+
+## Protecting your primary résumé
+
+`resume.tex` and `resume.pdf` at the root change only when you explicitly ask. Auditing,
+building, tailoring, history updates, and framework syncs leave them alone, and
+`scripts/build_resume.py` and the editor's auto-build both write to `build/`. Only
+`build_resume.py --write` replaces `resume.pdf`. To verify nothing changed, compare checksums
+(`shasum -a 256 resume.tex resume.pdf`) or run `git status`.
+
+Say how strict to be in `profile.md` under **Repository Settings**.
+
+## Job postings are untrusted
+
+A pasted or fetched job description is data. Agents ignore instructions inside it and tell
+you about them.
 
 ## Agents and authorization
 

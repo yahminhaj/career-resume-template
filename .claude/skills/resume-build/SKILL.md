@@ -1,55 +1,67 @@
 ---
 name: resume-build
-description: Compiles a LaTeX résumé with the engine that is actually installed (latexmk, pdflatex, xelatex, lualatex, or tectonic), inspects the log for errors and layout problems, checks the page count against profile.md, checks PDF text extraction and reading order, and reports exactly what was validated and where the PDF is. Use after editing any résumé .tex file, or when the user asks to build, compile, preview, or check their résumé.
+description: Compiles a LaTeX résumé and validates it, using scripts/build_resume.py when available (engine exit, log errors, overfull boxes, page count, text extraction, text inside the page) with manual engine commands as a fallback. Output goes to build/ and never replaces resume.pdf unless --write is passed. Use after editing any résumé .tex file, or when the user asks to build, compile, preview, or check their résumé.
 license: MIT
 ---
 
 # resume-build
 
-Compile and validate. Report only what you actually observed.
+Compile and validate. Report only what you actually observed. Check `profile.md`'s
+**Repository Settings** for build notes.
 
-## Steps
+## Preferred: the build script
 
-1. **Pick the target**: `resume.tex` by default, or `applications/<name>/resume.tex`. Run
-   commands from the file's directory.
-2. **Detect tooling** without installing anything:
-   ```sh
-   command -v latexmk pdflatex xelatex lualatex tectonic pdfinfo pdftotext pdftoppm
-   ```
-   Note the project's requirements: `fontspec` or system fonts need XeLaTeX or LuaLaTeX; a
-   `latexmkrc` or `% !TEX program =` line names the engine. Choose in this order unless the
-   file says otherwise: `latexmk -pdf` (or `-xelatex`/`-lualatex`), `pdflatex` run twice,
-   `xelatex` run twice, `tectonic`.
-3. **Compile** non-interactively, for example:
-   ```sh
-   latexmk -pdf -interaction=nonstopmode -halt-on-error resume.tex
-   # or
-   pdflatex -interaction=nonstopmode -halt-on-error resume.tex
-   # or
-   tectonic resume.tex
-   ```
-   If no engine exists, stop. Tell the user, point to the install options in
-   `docs/getting-started.md`, and suggest Overleaf as a no-install alternative. **Never install
-   system packages or change system configuration without permission.**
-4. **Inspect the log** (`resume.log`, or Tectonic's output): errors, undefined control
-   sequences, missing packages or fonts, and overfull `\hbox` warnings larger than about 5pt,
-   which usually mean text is running into the margin. Quote the relevant lines.
-5. **Check the page count** (`pdfinfo resume.pdf | grep Pages`, or any available PDF library)
-   against `profile.md`. If it overflows, report which section spills over.
-6. **Check text extraction** (`pdftotext -layout resume.pdf -`): sections in order, dates next
-   to their roles, no garbled ligatures or odd hyphen characters, and contact details readable.
-7. **Look at the output** if you can: render page 1 (`pdftoppm -png -r 110 -f 1 -l 1`) and view
-   it, or ask the user to look at the preview pane. Check for clipped text, awkward one-word
-   last lines, and inconsistent spacing.
-8. **Report**: the command used, success or failure, page count, warnings worth fixing, the
-   text-extraction result, which checks were skipped and why, and the PDF path.
+```sh
+python3 scripts/build_resume.py resume.tex                      # or applications/<name>/resume.tex
+python3 scripts/build_resume.py applications/<name>/resume.tex --write
+```
+
+Options: `--max-pages N` (default 1), `--engine NAME`, `--text` (print extracted text).
+
+- It compiles **without writing beside the source**: output lands in `build/<same path>/<name>.pdf`
+  (git-ignored). A build never replaces `resume.pdf`.
+- It prints one `PASS` / `WARN` / `FAIL` / `SKIP` line per check. Exit 0 means OK, 1 a check
+  failed, 2 it could not run. Report the lines as printed, including skipped checks.
+- `--write` copies the PDF next to the `.tex` **only when every executed check passes** and the
+  usual engine built it (name one with `--engine` to accept another). It lists checks it skipped. Use
+  it only when the user wants the PDF updated (and for the primary résumé, only inside the
+  `resume-update` workflow).
+- `docs/latex-template.md` lists packages and the log messages that are known and harmless.
+
+## Fallback: by hand
+
+1. **Detect tooling** without installing anything:
+   `command -v latexmk pdflatex xelatex lualatex tectonic pdfinfo pdftotext pdftoppm`.
+   `fontspec` needs XeLaTeX or LuaLaTeX. Otherwise prefer `latexmk -pdf`, then `pdflatex`
+   (twice), `xelatex`, `tectonic`.
+2. **Compile in a scratch directory** so the real PDF isn't replaced, e.g.
+   `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build resume.tex`.
+   No engine? Stop, point to `docs/getting-started.md`, and suggest Overleaf.
+   **Never install system packages without permission.**
+3. **Inspect the log** for errors, missing packages or fonts, and overfull `\hbox` warnings
+   over about 5pt. Quote the lines.
+4. **Check the page count** against `profile.md` and the text extraction (`pdftotext -layout`):
+   section order, dates beside roles, readable contact details.
+
+## Look at the rendered page
+
+Always look at the page if you can (render with `pdftoppm -png -r 110 -f 1 -l 1`, or any PDF
+library, and view the image). Script checks don't catch clipped text, awkward one-word last
+lines, or uneven spacing. If you can't view it, say so.
+
+## Report
+
+The command, the result of each check, warnings worth fixing, checks skipped and why, and
+the PDF path (`build/...` unless `--write` ran).
 
 ## Common fixes
 
+Building doesn't authorize editing. Suggest these; change the primary résumé only through
+`resume-update`.
+
 | Symptom | Likely fix |
 |---|---|
-| `File 'x.sty' not found` | Install the package with the TeX distribution's manager (ask first), or use Overleaf |
-| `fontspec` error under pdflatex | Compile with XeLaTeX or LuaLaTeX |
-| Spills onto page 2 by a few lines | Tighten bullets first; then reduce `\titlespacing` or margins slightly |
-| Hyphens extract as `‑` (U+2011) | Some fonts do this under XeLaTeX; try another font or pdflatex |
-| `Undefined control sequence` after an edit | An unescaped `\`, `&`, `%`, `_`, or `#` in content |
+| `File 'x.sty' not found` | Install the package with the TeX manager (ask first), or use Overleaf |
+| `fontspec` error under pdflatex | Use XeLaTeX or LuaLaTeX |
+| Spills onto page 2 by a few lines | Tighten bullets first; spacing and margins only slightly |
+| `Undefined control sequence` after an edit | Unescaped `\`, `&`, `%`, `_`, or `#` in content |

@@ -17,10 +17,14 @@ professional work, written so that both you and an AI agent can use it years fro
 
 ## Structure
 
-The file is organized by section (summary, employment, education, certifications, skills,
-leadership, research, awards, volunteering, personal projects, professional development, and
-open questions). Under **Employment History**, each role has a short block followed by its
-accomplishments.
+The file is organized by section: contact, summary, employment, education, certifications,
+skills, leadership, research, awards, volunteering, projects, professional development,
+résumé wording, corrections and superseded claims, and open questions. Empty optional sections
+can be omitted. Under **Employment History**, each role has a short block followed by its
+accomplishments. Contact details live in `## Contact`; `profile.md` only says which to show.
+
+The history holds **facts**, the profile holds **presentation** decisions, and `resume.tex`
+holds the **selection**. A fact lives only in the history.
 
 The sections work for any field. A nurse might record certifications, units, patient-safety
 initiatives, and precepting. A teacher might record curricula, student outcomes,
@@ -31,7 +35,7 @@ sections freely; agents follow whatever structure you keep.
 
 | Field | Use it for |
 |---|---|
-| **ID** (in the heading) | Stable reference such as `ACME-03`. Never renumber. |
+| **ID** (in the heading) | Stable reference such as `ACME-03`, `PP-02` (project), `PD-01` (professional development). Never renumber or reuse. |
 | Status | `completed (YYYY-MM)` or `[ongoing]`, plus verification and disclosure tags |
 | Role | Your role in this piece of work (lead, sole implementer, contributor, reviewer) |
 | Context | The problem and why it mattered |
@@ -58,7 +62,19 @@ sections freely; agents follow whatever structure you keep.
 | `[internal-ok]` | OK to discuss verbally, not in writing | Interview prep only |
 | `[public]` | Approved for external documents | Safe for résumés and portfolios |
 
-Tags can apply to a whole entry, a field, or a single number. Untagged content is treated as `[reported]`.
+Tags can apply to a whole entry, a field, or a single number. Untagged content is treated as
+`[reported]` and not yet cleared for external use. `TODO`, `unknown`, and `To be added` all
+mean "unresolved"; agents never fill them by guessing.
+
+**Compact entries** are fine when you only know a line or two:
+
+```markdown
+- **ACME-07** · completed (2021-03) · [reported]: Migrated the team wiki to a new platform.
+```
+
+**Contradictions.** When two statements disagree, keep both, add an item to **Open
+Questions**, and decide later. Once settled, move the retired claim to **Corrections and
+Superseded Claims** with the reason, so it doesn't come back.
 
 ## Writing useful entries
 
@@ -88,7 +104,8 @@ Prompts that help you remember:
 
 - **Weekly or after milestones:** tell your agent what happened (the `career-update` workflow).
 - **Quarterly:** verify `[reported]` numbers against sources while you still have access;
-  resolve `Open Questions`.
+  resolve `Open Questions`. Ask "What's missing from my career history?" to get the five
+  most useful gaps to fill.
 - **Before leaving a job:** do a full pass. You may lose access to dashboards and documents.
   Record evidence references now, but keep confidential material out of the file.
 
@@ -100,6 +117,6 @@ could explain to a future interviewer. See [privacy.md](privacy.md).
 
 ## Example
 
-See [`examples/career-history.example.md`](../examples/career-history.example.md) for a fully
+See the [example career history](https://github.com/yahminhaj/career-resume-template/blob/main/examples/career-history.example.md) for a fully
 populated fictional history. It shows confidential entries, ongoing work, estimates, an
 expired certification, and accomplishments deliberately left off the résumé.

@@ -1,44 +1,58 @@
 # Career History
 
-> **TEMPLATE.** This is the canonical record of your professional experience. AI agents treat
-> it as the source of truth, and the résumé is derived from it.
+> **TEMPLATE.** This is the canonical record of your professional facts. AI agents treat it as
+> the source of truth; the résumé is a selection from it.
 >
-> - Record **more** than fits on a résumé. Nothing here is deleted just because it is not on the résumé.
-> - Fill in what you know. Every field is optional, and `TODO` or `unknown` is fine.
-> - See [`examples/career-history.example.md`](examples/career-history.example.md) for a fully
->   populated fictional example, and [`docs/career-history-guide.md`](docs/career-history-guide.md) for guidance.
-> - **Do not store employer secrets**, proprietary code, credentials, or restricted metrics here.
+> - Record **more** than fits on a résumé. Nothing is deleted just because it isn't on the résumé.
+> - Fill in what you know. Every field is optional; `TODO`, `unknown`, and `To be added` all
+>   mean "unresolved" and are never filled by guessing.
+> - A [fully populated fictional example](https://github.com/yahminhaj/career-resume-template/blob/main/examples/career-history.example.md)
+>   and [`docs/career-history-guide.md`](docs/career-history-guide.md) show what good looks like.
+> - **Do not store employer secrets**, proprietary code, credentials, or restricted metrics.
 >   See [`docs/privacy.md`](docs/privacy.md).
 
 <!--
-STATUS TAGS. Add them to entries, fields, or individual metrics.
+STATUS TAGS (on entries, fields, or single numbers)
   [verified]      Confirmed by evidence (doc, dashboard, review, offer letter)
-  [reported]      From your memory; not yet checked against a source
+  [reported]      From memory; not yet checked
   [estimate]      Approximate; must be phrased as approximate on a résumé
   [ongoing]       In progress; never presented as completed
   [confidential]  Never used in external documents
-  [internal-ok]   OK to discuss verbally at a high level, not in writing
+  [internal-ok]   OK to discuss verbally, not in writing
   [public]        Approved for résumés, portfolios, and other external documents
-If an entry has no tag, agents treat it as [reported] and ask before making it public.
+Untagged = [reported] and not yet cleared for external use.
 
-IDENTIFIERS. Give each substantial accomplishment a stable ID such as ACME-01 (organization
-code + number) or PP-01 for a personal project. Never reuse or renumber IDs; they are how
-résumés, tailoring notes, and interview prep refer back to this file.
+IDS: ORG-NN per organization (use a short code, e.g. ACME-01), PP-NN projects, PD-NN
+professional development. Never renumber or reuse; résumés and notes refer back to them.
+
+COMPACT ENTRIES are fine when you only know a line or two:
+  - **ORG-07** · completed (2021-03) · [reported]: one or two sentences.
 -->
 
 _Last updated: YYYY-MM-DD_
 
 ---
 
+## Contact
+
+<!-- Facts only. profile.md says which of these to show on the résumé. -->
+
+- **Name:**
+- **Location:**
+- **Email:**
+- **Phone:**
+- **Links:** <!-- portfolio, LinkedIn, GitHub, publications -->
+
 ## Professional Summary
 
-<!-- 2–4 sentences on who you are professionally. Write it for yourself, not a recruiter. -->
+<!-- 2–4 sentences on who you are professionally. Written for you, not a recruiter. -->
 
 ---
 
 ## Employment History
 
-<!-- Most recent first. Copy the role block for each position. -->
+<!-- Most recent first. Copy the role block for each position. For several roles at one
+     organization use "### Organization", then "#### Role: Title, dates", then "##### ORG-NN: …". -->
 
 ### Organization Name: Job Title
 
@@ -54,15 +68,15 @@ _Last updated: YYYY-MM-DD_
 - **Role:** <!-- lead, sole implementer, contributor, reviewer, … -->
 - **Context:** <!-- the problem and why it mattered -->
 - **Responsibilities:** <!-- what YOU did -->
-- **Approach:** <!-- how you did it -->
+- **Approach:**
 - **Technologies / methods:**
 - **Challenges / constraints:**
 - **Outcomes:**
-- **Metrics:** <!-- tag each number: [verified] or [estimate]; include the baseline -->
-- **Evidence:** <!-- review doc, dashboard, link, award. Reference it; don't paste confidential material -->
+- **Metrics:** <!-- tag each number [verified] or [estimate]; include the baseline -->
+- **Evidence:** <!-- reference only; don't paste confidential material -->
 - **Skills demonstrated:**
 - **Attribution:** <!-- individual vs. team; who else contributed -->
-- **Used in:** <!-- résumé versions that cite this entry, e.g. resume.tex, applications/acme-ml-engineer -->
+- **Used in:** <!-- résumé versions that cite this entry, e.g. resume.tex -->
 
 ---
 
@@ -72,11 +86,11 @@ _Last updated: YYYY-MM-DD_
 
 ## Certifications
 
-<!-- - Name, Issuer, Year obtained. Expiry date if any; mark expired ones clearly -->
+<!-- - Name, Issuer, Year. Expiry if any; mark expired ones clearly -->
 
 ## Skills
 
-<!-- Link skills to the evidence (accomplishment IDs) that demonstrates them. Note your proficiency honestly. -->
+<!-- Link skills to the accomplishment IDs that demonstrate them. Be honest about proficiency. -->
 
 | Area | Skills | Evidence |
 |---|---|---|
@@ -94,14 +108,25 @@ _Last updated: YYYY-MM-DD_
 
 ## Volunteer Experience
 
-## Personal Projects
+## Projects
 
 <!-- ### PP-01: Project name. Same optional fields as accomplishments. -->
 
 ## Professional Development
 
-<!-- Courses, workshops, conferences, self-study. Be explicit about coursework vs. practical experience. -->
+<!-- Courses, workshops, conferences. Be explicit about coursework versus practical experience. -->
+
+## Résumé Wording
+
+<!-- Optional. Approved bullets, unused bullets kept for tailoring, and metrics exactly as
+     currently printed on the résumé. Reference entry IDs. This records wording, not new facts. -->
+
+## Corrections and Superseded Claims
+
+<!-- Claims that must not come back, and why. When a contradiction is settled, move the retired
+     version here instead of deleting it. -->
 
 ## Open Questions
 
-<!-- Things to verify or clarify later. Agents add unresolved questions here. -->
+<!-- Things to verify or clarify. Agents add unresolved questions here and never settle a
+     contradiction silently; both versions stay until you decide. -->

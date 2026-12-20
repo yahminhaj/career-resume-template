@@ -73,6 +73,7 @@ session:
 Chat-only assistants without file access can still use Career Resume Template: paste `AGENTS.md`,
 the relevant `SKILL.md`, `career-history.md`, and `profile.md` into the conversation, then copy
 the result back. Mind what you paste (see [privacy.md](privacy.md)).
+They can't run the helper scripts, so use the by-hand steps in the skills instead.
 
 ## Skill format
 
@@ -80,4 +81,6 @@ All skills follow the [Agent Skills specification](https://agentskills.io/specif
 
 - one folder per skill whose name matches the `name` field (lowercase letters, digits, hyphens)
 - a `SKILL.md` with YAML frontmatter containing `name` and `description` (≤ 1024 characters)
-- a plain-Markdown body with no scripts, so the skills are readable by any agent or person.
+- a plain-Markdown body with no bundled scripts, so the skills are readable by any agent or
+  person. Skills may mention the repository's optional helpers (`scripts/*.py`), always with a
+  by-hand fallback.

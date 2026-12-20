@@ -7,6 +7,8 @@ license: MIT
 # career-gap-analysis
 
 Help the user see where they stand against the roles they want, honestly and practically.
+Read `profile.md`'s **Repository Settings** and **Claim Limits** for local rules. Read-only except
+for the saved analysis.
 
 ## Steps
 
@@ -22,9 +24,11 @@ Help the user see where they stand against the roles they want, honestly and pra
    - **Knowledge gap:** the user hasn't learned it yet (coursework, reading, or practice fixes it)
    - **Experience gap:** the user may know it but hasn't done it in a real setting at the
      required scope (needs projects, responsibilities, or time)
-   Never assume proficiency from a course, adjacent tool, or job title alone.
+   Never assume proficiency from a course, adjacent tool, or job title alone. Don't count
+   claims listed under **Corrections and Superseded Claims** as evidence.
 4. **Recommend actions**, prioritized by the user's goals and by effort versus impact:
-   - Résumé changes for underrepresented items (point to the IDs)
+   - Résumé changes for underrepresented items (point to the IDs; wording follows
+     `docs/writing-standards.md`). Suggest only; don't edit `resume.tex`.
    - Concrete projects, at work or personal, that would create real evidence
    - Learning resources: prefer well-known, stable sources (official documentation,
      established courses, or books). Don't invent titles or URLs; if you aren't sure a

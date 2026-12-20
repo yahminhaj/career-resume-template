@@ -1,14 +1,16 @@
 # Getting started
 
 This guide covers setup, importing an existing résumé, live preview, and compilation
-troubleshooting. For an overview of the project, see the [README](../README.md).
+troubleshooting. For an overview of the project, see the
+[README](https://github.com/yahminhaj/career-resume-template#readme).
 
 - [1. Create your private copy](#1-create-your-private-copy)
 - [2. Install a LaTeX engine (optional but recommended)](#2-install-a-latex-engine)
 - [3. Set up the live preview (VS Code or Cursor)](#3-set-up-the-live-preview)
 - [4. Bring in your existing résumé](#4-bring-in-your-existing-résumé)
 - [5. Your first agent session](#5-your-first-agent-session)
-- [6. Troubleshooting compilation](#6-troubleshooting-compilation)
+- [6. Build and troubleshoot](#6-build-and-troubleshoot)
+- [7. Getting framework updates](#7-getting-framework-updates)
 
 ---
 
@@ -37,9 +39,9 @@ engine lets the agent compile and check your résumé after every edit.
 
 | OS | Option | Notes |
 |---|---|---|
-| macOS | [MacTeX](https://tug.org/mactex/) (~5 GB) or `brew install --cask basictex` (smaller) | BasicTeX may need extra packages: `sudo tlmgr install latexmk enumitem titlesec roboto fontaxes mweights xkeyval` |
+| macOS | [MacTeX](https://tug.org/mactex/) (~5 GB) or `brew install --cask basictex` (smaller) | BasicTeX needs extra packages; see [latex-template.md](latex-template.md) |
 | Windows | [MiKTeX](https://miktex.org/) or [TeX Live](https://tug.org/texlive/) | MiKTeX installs missing packages on first use. latexmk needs Perl (e.g. Strawberry Perl). |
-| Linux | `sudo apt install texlive-latex-extra texlive-fonts-extra latexmk` (Debian/Ubuntu) or your distribution's TeX Live packages | `texlive-fonts-extra` provides Roboto |
+| Linux | `sudo apt install texlive-latex-extra texlive-fonts-extra latexmk` (Debian/Ubuntu) or your distribution's TeX Live packages | |
 | Any | [Tectonic](https://tectonic-typesetting.github.io/) (`brew install tectonic`, `cargo install tectonic`, or a release binary) | Single binary; downloads packages automatically on first build |
 
 Check what you have:
@@ -48,12 +50,16 @@ Check what you have:
 command -v latexmk pdflatex xelatex tectonic
 ```
 
-Optional PDF tools let agents check page count and text extraction. [Poppler](https://poppler.freedesktop.org/)
-provides `pdfinfo`, `pdftotext`, and `pdftoppm` (`brew install poppler`, `apt install poppler-utils`).
+The build script also finds TinyTeX, MacTeX, and TeX Live in their usual folders when they aren't
+on `PATH`, so `python3 scripts/build_resume.py resume.tex` is the surer test.
 
-The template uses engine-aware font setup (`iftex`) and is written to compile with pdfLaTeX,
-XeLaTeX, LuaLaTeX, and Tectonic. The example PDF in this repository was built and checked with
-Tectonic; please report problems with other engines.
+The required packages, supported engines, and known harmless log messages are listed in
+[latex-template.md](latex-template.md); don't install from memory.
+
+Optional: Python 3.9+ runs the helper scripts (standard library only), and PDF tools such as
+[Poppler](https://poppler.freedesktop.org/) (`brew install poppler`, `apt install poppler-utils`)
+or PyMuPDF add text-extraction and rendering checks. The build script skips checks it has no
+tool for and says so.
 
 ## 3. Set up the live preview
 
@@ -64,7 +70,7 @@ The repository includes [`.vscode/settings.json`](../.vscode/settings.json) and
 1. Open the repository folder.
 2. Install the recommended extension when prompted: **LaTeX Workshop** (`James-Yu.latex-workshop`).
 3. Open `resume.tex` and run **LaTeX Workshop: View LaTeX PDF file** (the preview icon at the
-   top right, or <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>). The PDF opens in a tab; drag it beside the source.
+   top right, or <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>). The PDF opens in a tab beside the source.
 4. Open your AI agent (the Cursor agent panel, Claude Code in the integrated terminal, or the
    Codex extension or CLI).
 
@@ -128,30 +134,48 @@ On the free plan, use manual download and upload instead.
 Open the repository in your agent and paste:
 
 > I'm setting up Career Resume Template. Read AGENTS.md, then interview me one role at a time to fill in
-> career-history.md: dates, scope, accomplishments, metrics and where they come from, and what's
-> confidential. Then ask about my preferences for profile.md. Don't edit resume.tex yet.
+> career-history.md: contact details, dates, scope, accomplishments, metrics and where they come
+> from, and what's confidential. Then ask about my preferences for profile.md. Don't edit resume.tex yet.
 
 After that, typical requests are:
 
 - "Add this week's work to my career history: …"
-- "Update my résumé with my latest accomplishments, keep it to one page, and compile it."
+- "What's missing from my career history?"
+- "Update my main résumé with my latest accomplishments, keep it to one page, and check it."
 - "Tailor my résumé to this job description: …"
 - "Audit my résumé."
 
 See [skills.md](skills.md) for what each workflow does.
 
-## 6. Troubleshooting compilation
+## 6. Build and troubleshoot
+
+```sh
+python3 scripts/build_resume.py resume.tex
+```
+
+This compiles into `build/` and checks the log, page count, and text extraction. It never
+replaces `resume.pdf`; add `--write` to copy a passing PDF next to the source. The editor
+preview also builds into `build/`. After you edit `resume.tex` yourself, run the script with
+`--write` so the PDF you send matches the source; a plain run warns when they differ. Git ignores
+`resume.pdf` until you uncomment the `# !/resume.pdf` line in `.gitignore`.
 
 | Problem | What to try |
 |---|---|
-| `command not found: latexmk` | Install a TeX distribution (step 2), or switch the recipe to Tectonic |
-| `! LaTeX Error: File 'roboto.sty' not found` | Install the Roboto package (`tlmgr install roboto fontaxes`, or `texlive-fonts-extra`), or change the font line in `resume.tex` to `\usepackage{lmodern}` |
+| `command not found: latexmk` | Install a TeX distribution (step 2), or let the build script use Tectonic |
+| `! LaTeX Error: File 'x.sty' not found` | Install the missing package (`tlmgr install x`, or your distribution's extra packages); the list is in [latex-template.md](latex-template.md) |
 | `fontspec` errors with pdflatex | Your résumé needs XeLaTeX or LuaLaTeX; pick the XeLaTeX recipe |
 | Résumé spills onto a second page | Ask the agent to tighten bullets first; adjust margins in the `geometry` line only slightly |
 | Preview doesn't refresh | Check that `autoBuild.run` is `onFileChange` and look at the LaTeX Workshop output panel |
 | Overleaf shows different line breaks | Overleaf may use a different TeX Live version or engine; set the compiler in Overleaf's **Menu** to match your local engine |
-| Copied text from the PDF has odd hyphens | Font-specific; see the font note at the top of `resume.tex` |
+| Odd log messages that don't stop the build | Check the known-harmless list in [latex-template.md](latex-template.md) |
 
 Agents should report build failures with the actual log lines (see `resume-build` in
 [skills.md](skills.md)). If an agent says the résumé "compiled successfully" without showing
 the command and output, ask it to run the build again.
+
+## 7. Getting framework updates
+
+Your copy doesn't update itself. To see what changed upstream and pull in shared files
+(skills, docs, scripts, tests, `AGENTS.md`), follow [framework-updates.md](framework-updates.md),
+including the first sync for a copy made before `framework.json` existed. Your history,
+profile, and résumé are never touched.

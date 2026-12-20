@@ -1,18 +1,10 @@
 # Career Profile
 
-> **TEMPLATE.** This file tells AI agents how to **present** your experience: your goals,
-> audience, and style. It never changes the facts; those live in
-> [`career-history.md`](career-history.md). Every field is optional. Delete what you don't need.
-> Example: [`examples/profile.example.md`](examples/profile.example.md).
-
-## Contact (optional)
-
-<!-- Only what you want on a résumé. You can leave this empty and keep contact details only in resume.tex. -->
-
-- **Name:**
-- **Location shown on résumé:** <!-- e.g. "City, ST" or "Remote" -->
-- **Email:**
-- **Links:** <!-- portfolio, LinkedIn, GitHub, publications -->
+> **TEMPLATE.** This file tells AI agents how to **present** your experience: goals, audience,
+> and style. It never holds facts (those live in [`career-history.md`](career-history.md),
+> including your contact details) and never relaxes the rules in `AGENTS.md`; it may only add
+> stricter ones. Every field is optional. Example:
+> [`profile.example.md`](https://github.com/yahminhaj/career-resume-template/blob/main/examples/profile.example.md).
 
 ## Targets
 
@@ -23,22 +15,48 @@
 - **Geographic preferences:**
 - **Work arrangement:** <!-- remote / hybrid / on-site; relocation; travel -->
 
+## Positioning
+
+<!-- How you want to be read: the one-sentence pitch and the themes to repeat. -->
+
 ## Résumé Preferences
 
-- **Length:** 1 page <!-- or 2 pages, CV-style, etc. -->
+- **Length:** 1 page
 - **Paper size:** letter <!-- or A4 -->
-- **Sections and order:** <!-- e.g. Summary, Experience, Projects, Education, Skills -->
-- **Formatting rules:** <!-- e.g. bold metrics only; max 4 bullets per role; no summary section -->
-- **Writing style:** <!-- e.g. plain, direct, past tense, no first person, no buzzwords -->
+- **Sections and order:** Education, Technical Skills, Work Experience, Projects <!-- the reference design -->
+- **Contact items shown:** <!-- which of the history's Contact items appear, e.g. name, email, LinkedIn -->
+- **Formatting:** <!-- e.g. bold metrics only; no summary section -->
+- **Bullet limits:** <!-- e.g. max 4 per role, 1–2 lines each -->
+- **Date format:** <!-- e.g. Mon YYYY -->
+
+## Writing Preferences
+
+<!-- Bullet rules are in docs/writing-standards.md; add only what is personal. -->
+
+- **Style:** <!-- e.g. plain, direct, past tense -->
+- **Preferred terms:** <!-- e.g. "machine learning" not "AI" -->
+- **Avoid:** <!-- words or phrasings you never want -->
+- **Style examples:** <!-- one or two bullets you like -->
 
 ## Emphasis
 
 - **Emphasize:** <!-- skills or experiences to foreground -->
 - **De-emphasize:** <!-- older or off-target work to compress -->
-- **Preferred terminology:** <!-- e.g. "machine learning" not "AI"; "clinicians" not "users" -->
-- **Avoid:** <!-- words or claims you never want used -->
+
+## Claim Limits
+
+<!-- What must never be implied (e.g. "don't call it production unless the history says so"),
+     and what needs your clearance before it appears (e.g. client names, revenue). -->
+
+## Repository Settings
+
+- **Primary résumé protection:** `resume.tex` and `resume.pdf` change only when I explicitly ask.
+- **Tracked PDF:** <!-- is resume.pdf committed? see .gitignore -->
+- **Application tracking:** `applications/` is git-ignored. <!-- say so if you track it instead -->
+- **Build notes:** <!-- engine, quirks -->
+- **Layout notes:** <!-- anything agents must keep when editing resume.tex -->
 
 ## Constraints
 
-<!-- e.g. non-compete or NDA topics to avoid, visa/work authorization notes, a current employer
-     who must not see job-search activity, publication approvals required. -->
+<!-- e.g. NDA topics to avoid, work-authorization notes, a current employer who must not see
+     job-search activity, publication approvals required. -->

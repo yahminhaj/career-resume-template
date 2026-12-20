@@ -1,12 +1,10 @@
 @AGENTS.md
 
-<!--
-Claude Code reads CLAUDE.md. The import line above pulls in AGENTS.md, so all agents share one
-set of instructions. Put Claude-specific notes below; keep everything else in AGENTS.md.
--->
-
 ## Claude Code notes
 
-- Optional skills live in `.claude/skills/`. They are invoked automatically when relevant, or
-  explicitly with `/career-update`, `/resume-update`, `/resume-tailor`, `/resume-audit`,
-  `/career-gap-analysis`, and `/resume-build`.
+<!-- The import above gives every agent the same instructions. Keep only Claude-specific notes here. -->
+
+- Project skills live in `.claude/skills/`. Claude uses them when a request matches, or you can run
+  them directly: `/career-update`, `/resume-update`, `/resume-tailor`, `/resume-audit`,
+  `/career-gap-analysis`, `/resume-build`.
+- This file is shared framework text. Personal preferences belong in `profile.md`.
