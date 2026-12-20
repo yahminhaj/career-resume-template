@@ -128,7 +128,8 @@ def parse_log(text):
         pages = int(match.group(1))
     errors = [line[:200] for line in text.splitlines() if line.startswith("!")]
     errors += [line[:200] for line in text.splitlines()
-               if re.match(r"^(error:|[^\s:][^:]*\.(tex|sty|cls):\d+: )", line)]
+               if re.match(r"^(error:|[^\s:][^:]*\.(tex|sty|cls):\d+: )", line)
+               and "==> Fatal error" not in line]
     big, small = [], 0
     for match in re.finditer(r"Overfull \\hbox \(([\d.]+)pt too wide\)[^\n]*?lines? (\d+)", text):
         if float(match.group(1)) > OVERFULL_LIMIT_PT:

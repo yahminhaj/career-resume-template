@@ -482,6 +482,7 @@ def run_apply(dest, source, manifest, lock, plan, takes, seen, hint):
     if commit:
         new_lock["commit"] = commit
     write_json_atomic(Path(dest) / LOCK, new_lock)
+    print("Before this update:\n")
     print_report(plan, lock.get("version"), manifest["version"], hint)
     print("\nWritten (%d):" % len(written))
     for rel in written or ["(none)"]:

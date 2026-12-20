@@ -91,7 +91,7 @@
     <text x="206" y="226" class="code">- **Metrics:** 14 subgroups</text>
     <text x="206" y="245" class="code">- **Used in:** resume.tex</text>
 
-    <text x="206" y="318" class="h" font-weight="700">#### QH-08: Eval dashboard</text>
+    <text x="206" y="318" class="h" font-weight="700">#### QH-12: Eval dashboard</text>
     <text x="206" y="337" class="code">- **Status:** completed 2026-10</text>
     <text x="206" y="356"><tspan class="code">  · </tspan><tspan class="tag">[reported]</tspan><tspan class="code"> · </tspan><tspan class="tag">[public]</tspan></text>
     <text x="206" y="375" class="code">- **Outcomes:** clinicians see</text>
@@ -219,7 +219,7 @@
     <g transform="translate(878 238)">
       <rect class="step" width="362" height="34" rx="8"/>
       <circle class="ok" cx="18" cy="17" r="8"/><path d="M14 17 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="36" y="21" class="ink">Added <tspan font-weight="700">QH-08</tspan>; no duplicate of QH-02</text>
+      <text x="36" y="21" class="ink">Added <tspan font-weight="700">QH-12</tspan>; no duplicate of QH-02</text>
     </g>
     <g transform="translate(878 280)">
       <rect class="step" width="362" height="34" rx="8"/>
@@ -244,7 +244,7 @@
     <text x="880" y="447">reporting bullet to keep one page.</text>
     <text x="880" y="476">One question: do you have a number for</text>
     <text x="880" y="495">how many releases used the dashboard?</text>
-    <text x="880" y="514">I marked QH-08 <tspan class="tag mono" font-size="12">[reported]</tspan> until then.</text>
+    <text x="880" y="514">I marked QH-12 <tspan class="tag mono" font-size="12">[reported]</tspan> until then.</text>
   </g>
 
   <!-- input -->

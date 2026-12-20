@@ -160,6 +160,7 @@ class EngineTests(unittest.TestCase):
         self.assertIn("FAIL  log error", out)
         self.assertIn("ndefined control sequence", out)
         self.assertEqual(out.count("FAIL  engine"), 1, out)
+        self.assertEqual(out.count("FAIL  log error"), 1, out)
         self.assertFalse((self.root / "resume.pdf").exists())
 
     def test_failed_build_leaves_no_stale_pdf(self):
