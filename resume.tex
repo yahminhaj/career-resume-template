@@ -1,49 +1,61 @@
 %% ===========================================================================
-%% Career Resume Template résumé template
+%% Career Resume Template: one-page résumé
 %% ---------------------------------------------------------------------------
-%% TEMPLATE FILE. Every name, employer, date, and metric below is FICTIONAL
-%% placeholder content ("Jordan Rivera") that demonstrates the layout.
-%% Replace it with content drawn from your own career-history.md, or replace
-%% this whole file with your existing résumé (e.g. from Overleaf).
+%% TEMPLATE FILE. Every name, employer, date and number below is FICTIONAL
+%% ("Jordan Rivera"). Replace the content with facts from your own
+%% career-history.md, or paste your existing résumé body into this layout.
 %%
-%% Written for pdfLaTeX, XeLaTeX, LuaLaTeX, and Tectonic, locally or on
-%% Overleaf (the example PDF was built with Tectonic). Single column, standard headings, real text (no images) so that
-%% PDF text extraction and applicant tracking systems read it in order.
+%% LaTeX lineage: the command definitions descend from Jake Gutierrez's résumé
+%% template (https://github.com/jakegut/resume, MIT, (c) 2020 Jake Gutierrez),
+%% which is based on Sourabh Bajaj's (https://github.com/sb2nov/resume, MIT,
+%% (c) Sourabh Bajaj). Their licenses are in THIRD_PARTY_NOTICES.md.
 %%
-%% Customize:
-%%   - Margins / page size ........ \usepackage[...]{geometry}
-%%   - Accent color ............... \definecolor{accent}{...}
-%%   - Font ....................... see "Typography" below
-%%   - Section spacing ............ \titlespacing / \sectionskip
+%% Checked with pdfLaTeX, XeLaTeX and Tectonic. Single column, real text (no
+%% images), one reading order, so ATS parsers and copy/paste read it cleanly.
+%% See docs/latex-template.md for the macro table and how to customise.
+%%
+%% Customise:
+%%   - Paper ......... documentclass option below (letterpaper or a4paper)
+%%   - Margins ....... \usepackage[...]{geometry} below
+%%   - Font .......... the \usepackage{charter} line below
+%%   - Sections ...... each section is a self-contained block; move blocks to
+%%                     reorder, delete a block to remove it
+%%   - Optional ...... set a switch below to \...true to add Summary,
+%%                     Certifications or Publications (they add length)
+%%   - Fit ........... cut or shorten content before touching type size
 %% ===========================================================================
-\documentclass[10.5pt,letterpaper]{extarticle}
-%% For A4 paper, change "letterpaper" to "a4paper" above.
+\documentclass[letterpaper,11pt]{article}
+%% For A4, change "letterpaper" to "a4paper". The margins below are explicit,
+%% so the text block keeps its width and only the page height changes.
 
-%% --- Engine-aware font setup ------------------------------------------------
+%% Optional sections (off by default). Change false to true to include one.
+\newif\ifresumeSummary        \resumeSummaryfalse
+\newif\ifresumeCertifications \resumeCertificationsfalse
+\newif\ifresumePublications   \resumePublicationsfalse
+
+%% --- Engine-aware setup -----------------------------------------------------
 \usepackage{iftex}
+\usepackage[T1]{fontenc}
 \ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
   \input{glyphtounicode}
   \pdfgentounicode=1   % maps glyphs to Unicode for clean text extraction
+  \usepackage{microtype}
 \fi
 
-%% Typography: Roboto (TeX Live / MiKTeX / Overleaf).
-%% Alternatives: \usepackage[sfdefault]{FiraSans}  or  \usepackage{lmodern}
-%% Tip: after changing fonts, check that copied text keeps plain hyphens.
-%% Some fonts (e.g. Source Sans Pro under XeLaTeX) extract "-" as U+2011.
-\usepackage[sfdefault]{roboto}
+%% --- Typography -------------------------------------------------------------
+%% Charter. To change it, replace this line, e.g. \usepackage[sfdefault]{roboto}
+%% (pdfLaTeX, XeLaTeX) or \usepackage{lmodern}, then re-check the page count.
+%% After changing fonts, check that copied text keeps plain hyphens.
+\usepackage{charter}
 
-%% --- Layout -----------------------------------------------------------------
-\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
-\usepackage[dvipsnames]{xcolor}
+%% --- Page and structure -----------------------------------------------------
+\usepackage[left=0.4in,right=0.4in,top=0.3in,bottom=0.3in,noheadfoot]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
 
-\definecolor{accent}{HTML}{3B4BA8}   % restrained indigo
-\definecolor{muted}{HTML}{55595F}
-
+%% PDF metadata (shown in viewers and read by some ATS). Use your own name.
 \hypersetup{
   pdftitle={Jordan Rivera - Resume},
   pdfauthor={Jordan Rivera},
@@ -51,112 +63,183 @@
 }
 
 \pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\linespread{1.04}
-\raggedright
+\raggedbottom
+\setlength{\tabcolsep}{0in}
 
-%% Section headings: plain text, small caps feel, thin rule. ATS-friendly.
-\titleformat{\section}
-  {\large\bfseries\color{accent}}
-  {}{0pt}{}[\vspace{1pt}{\color{accent!35}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{9pt}{5pt}
+%% Section headings: bold small caps with a rule. The spacing before a heading
+%% is set here, so a block carries no spacing of its own except a trailing
+%% \kern where its content needs one.
+\titleformat{\section}{%
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule\vspace{-5pt}]
+\titlespacing*{\section}{0pt}{16.5pt}{10.8pt}
 
-%% Bullet lists
-\setlist[itemize]{leftmargin=1.1em, label={\color{muted}\textbullet}, topsep=2pt, itemsep=1.5pt, parsep=0pt, partopsep=0pt}
+%% --- Résumé commands --------------------------------------------------------
+%% Bullet text, one accomplishment per \resumeItem.
+\newcommand{\resumeItem}[1]{\item\small{#1}\vspace{-2pt}}
 
-%% --- Résumé commands ---------------------------------------------------------
-%% Dates sit on the left-aligned meta line (not a right-hand column) so that
-%% text extraction and ATS parsers read each entry in a predictable order.
-%%
-%% \role{Title}{Organization}{Dates}{Location (optional)}
-\newcommand{\role}[4]{%
-  \par\vspace{4pt}%
-  \textbf{#1}\ \textcolor{muted}{|}\ #2\par
-  {\small\textcolor{muted}{#3\ifx\relax#4\relax\else\ \ |\ \ #4\fi}}\par
+%% \resumeSubheading{Organization}{Location}{Title}{Dates}
+%% For education use {School}{Dates}{Degree}{Location}.
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}%
 }
-%% \project{Name}{Short descriptor / stack}{Date or link}
-\newcommand{\project}[3]{%
-  \par\vspace{4pt}%
-  \textbf{#1}\ \textcolor{muted}{|}\ #2\ \textcolor{muted}{|}\ {\small\textcolor{muted}{#3}}\par
+
+%% \resumeSubRole{Title}{Dates}: a further role at the same organization.
+\newcommand{\resumeSubRole}[2]{%
+  \vspace{-3pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small #1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}%
 }
-%% \degree{Degree}{Institution, Location}{Year}{Optional detail}
-\newcommand{\degree}[4]{%
-  \par\vspace{2pt}%
-  \textbf{#1}\ \textcolor{muted}{|}\ #2\ \textcolor{muted}{|}\ {\small\textcolor{muted}{#3}}%
-  \ifx\relax#4\relax\else\par{\small\textcolor{muted}{#4}}\fi\par
+
+%% \resumeProjectHeading{\textbf{Name} $|$ \emph{Stack}}{Dates}
+\newcommand{\resumeProjectHeading}[2]{%
+  \vspace{-3pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \textbf{\small #2} \\
+    \end{tabular*}\vspace{-7pt}%
 }
-%% \sep: separator used in the contact line
-\newcommand{\sep}{\hspace{0.45em}\textcolor{muted}{|}\hspace{0.45em}}
-\newcommand{\skillrow}[2]{\textbf{#1:}\ #2\par\vspace{1.5pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{%
+  \begin{itemize}[leftmargin=0.0in, label={}, topsep=0pt, partopsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[parsep=0pt, itemsep=1pt, topsep=1pt, partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
 
 \begin{document}
 
-%% --- Header -----------------------------------------------------------------
+%% --- Header -------------------------------------------------------------------
+%% Keep every link as real text; \underline marks the clickable ones.
 \begin{center}
-  {\fontsize{22}{26}\selectfont\bfseries Jordan Rivera}\par
-  \vspace{3pt}
-  {\color{muted}Machine Learning Engineer}\par
-  \vspace{3pt}
-  {\small
-    Portland, OR\sep
-    \href{mailto:jordan.rivera@example.com}{jordan.rivera@example.com}\sep
-    (555) 010-0142\sep
-    \href{https://example.com/in/jordan-rivera}{example.com/in/jordan-rivera}\sep
-    \href{https://example.com/jordan-rivera}{example.com/jordan-rivera}%
-  }
+    {\Huge \scshape Jordan Rivera} \\ \vspace{1pt}
+    \small \raisebox{-0.1\height}\faPhone\ 503-555-0142 ~
+    \href{mailto:jordan.rivera@example.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{jordan.rivera@example.com}} ~
+    \href{https://example.com/in/jordan-rivera}{\raisebox{-0.2\height}\faLinkedin\ \underline{example.com/in/jordan-rivera}} ~
+    \href{https://example.com/jordan-rivera}{\raisebox{-0.2\height}\faGlobe\ \underline{example.com/jordan-rivera}}
+    \vspace{-7.8pt}
 \end{center}
 
-%% --- Summary (optional; delete if you prefer) -----------------------------------------
+%% --- Summary (optional) -------------------------------------------------------
+\ifresumeSummary
 \section{Summary}
-Machine learning engineer with 6 years of experience building production ML systems in healthcare and logistics. Focused on reliable model serving, rigorous evaluation, and data quality that operators can trust.
-
-%% --- Experience -------------------------------------------------------------
-\section{Experience}
-
-\role{Senior Machine Learning Engineer}{Quillfield Health}{Mar 2022 -- Present}{Remote}
-\begin{itemize}
-  \item Rebuilt the clinical triage model's serving path, cutting \textbf{p95 latency from 820\,ms to 310\,ms} and enabling real-time use during nurse intake.
-  \item Designed an offline evaluation harness covering \textbf{14 patient subgroups}; it surfaced a recall gap the team closed before the 2024 release.
-  \item Led a 3-engineer migration of batch feature pipelines to Airflow, cutting failed nightly runs from about \textbf{9 a month to 1}.
-  \item Mentored 2 junior engineers through their first production launches and wrote the model review checklist now used for every release.
+\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt]
+  \item\small Machine learning engineer with 7 years of experience building production ML in healthcare and logistics, focused on model serving, evaluation design and data quality
 \end{itemize}
+\kern-4pt
+\fi
 
-\role{Machine Learning Engineer}{Orbitwell Logistics}{Jun 2019 -- Feb 2022}{Seattle, WA}
-\begin{itemize}
-  \item Built a delivery-time forecasting model used by dispatch at \textbf{40+ regional depots}, lowering mean absolute error \textbf{18\%} versus the prior heuristic.
-  \item Added data validation checks on upstream GPS feeds that catch schema drift before it reaches production models.
-  \item Partnered with operations analysts on service-level metrics and a weekly model health report adopted by 3 teams.
-\end{itemize}
-
-\role{Data Analyst Intern}{Westbrook University Transportation Lab}{Summers 2017 and 2018}{Westbrook, OR}
-\begin{itemize}
-  \item Cleaned and analyzed 2 years of transit ridership data; findings informed a published route-planning study.
-\end{itemize}
-
-%% --- Projects ---------------------------------------------------------------
-\section{Projects}
-
-\project{tidyeval}{Open-source Python library for model evaluation reports}{2023 -- Present}
-\begin{itemize}
-  \item Maintain a library that builds subgroup performance reports from prediction logs; contributors from 4 organizations.
-\end{itemize}
-
-\project{Routing Visualizer}{TypeScript, D3, PostGIS}{2021}
-\begin{itemize}
-  \item Built an internal map tool comparing predicted and actual delivery routes, used in weekly operations reviews.
-\end{itemize}
-
-%% --- Education --------------------------------------------------------------
+%% --- Education ----------------------------------------------------------------
 \section{Education}
-\degree{M.S., Computer Science}{Westbrook University, Westbrook, OR}{2019}{Thesis: Calibrating delivery-time forecasts under distribution shift}
-\degree{B.S., Applied Mathematics, Minor in Statistics}{Westbrook University, Westbrook, OR}{2017}{}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Westbrook University}{September 2017 -- June 2019}
+      {M.S. Computer Science; Thesis: Calibrating Delivery-Time Forecasts under Distribution Shift}{Westbrook, OR}
+    \resumeSubheading
+      {Westbrook University}{September 2013 -- June 2017}
+      {B.S. Applied Mathematics; Minor: Statistics}{Westbrook, OR}
+  \resumeSubHeadingListEnd
 
-%% --- Skills -----------------------------------------------------------------
-\section{Skills}
-\skillrow{Languages}{Python, SQL, TypeScript, Bash}
-\skillrow{ML \& Data}{PyTorch, scikit-learn, XGBoost, pandas, Airflow, dbt, MLflow}
-\skillrow{Infrastructure}{Docker, Kubernetes, AWS (SageMaker, S3, ECS), PostgreSQL, Terraform}
-\skillrow{Practices}{Model evaluation, subgroup analysis, data validation, ML system design, mentoring}
+%% --- Technical Skills ---------------------------------------------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt]
+  \item\small
+    \textbf{Languages:} Python, SQL, TypeScript, Bash \\
+    \textbf{ML \& Data:} PyTorch, scikit-learn, XGBoost, pandas, MLflow, Airflow, dbt \\
+    \textbf{Serving \& Quality:} FastAPI, Redis, ONNX Runtime, OpenTelemetry, Great Expectations \\
+    \textbf{Infrastructure:} Docker, Kubernetes, AWS (SageMaker, S3, ECS), PostgreSQL, Terraform \\
+    \textbf{Practices:} Evaluation design, subgroup analysis, data validation, ML system design, mentoring
+\end{itemize}
+\kern-2pt
+
+%% --- Work Experience ----------------------------------------------------------
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+        {Quillfield Health}{Remote (US)}
+        {Senior Machine Learning Engineer}{January 2024 -- Present}
+    \resumeItemListStart
+        \resumeItem{Designed an offline evaluation harness that scores the clinical triage model across 14 patient subgroups, surfacing a recall gap the team closed before the 2024 release}
+        \resumeItem{Added shadow-traffic canary checks to model releases, blocking 3 regressed candidates before deployment}
+        \resumeItem{Consolidated six low-traffic models onto shared serving nodes, cutting hosting cost by about 25\% while holding every model to its existing latency targets}
+        \resumeItem{Set up weekly input-drift monitoring on 30 key triage-model features, routing alerts to the on-call owner}
+        \resumeItem{Defined latency and availability objectives for the triage API with clinical operations, and added alerting that pages on-call when an objective is at risk}
+    \resumeItemListEnd
+
+    \resumeSubRole{Machine Learning Engineer}{March 2022 -- December 2023}
+    \resumeItemListStart
+        \resumeItem{Rebuilt the triage model's serving path around a precomputed feature cache, cutting p95 latency from 820\,ms to 310\,ms and restoring real-time scoring during nurse intake}
+        \resumeItem{Led a 3-engineer migration of 22 batch feature jobs to Airflow, cutting failed nightly runs from about 9 a month to about 1}
+        \resumeItem{Rewrote 12 on-call runbooks so new engineers handle a first shift without shadowing for a full rotation}
+        \resumeItem{Wrote the model review checklist that every release has followed since mid-2023}
+        \resumeItem{Mentored 2 junior engineers through their first production launches}
+    \resumeItemListEnd
+
+    \resumeSubheading
+        {Orbitwell Logistics}{Seattle, WA}
+        {Machine Learning Engineer}{June 2019 -- February 2022}
+    \resumeItemListStart
+        \resumeItem{Built a delivery-time forecasting model with quantile outputs, used by dispatch at 40+ depots, lowering mean absolute error 18\% against the distance-based heuristic}
+        \resumeItem{Added schema and range checks on upstream GPS feeds that catch drift before it reaches production models}
+        \resumeItem{Replaced hand-maintained route lookups with a PostGIS feature service, cutting forecast feature build time from about 45 minutes to about 10 and ending a weekly manual refresh}
+        \resumeItem{Defined service-level metrics with operations analysts for a weekly model health report adopted by 3 teams}
+    \resumeItemListEnd
+
+    \resumeSubheading
+        {Westbrook University Transportation Lab}{Westbrook, OR}
+        {Data Analyst Intern}{Summers 2017 and 2018}
+    \resumeItemListStart
+        \resumeItem{Cleaned and analyzed 2 years of transit ridership data for a university route-planning study}
+        \resumeItem{Wrote a Python script that standardized ridership exports from 3 transit agencies into one schema}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%% --- Projects -----------------------------------------------------------------
+\section{Projects}
+    \vspace{-2pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{tidyeval} $|$ \emph{Python, pandas, GitHub Actions}}{2023 -- Present}
+          \resumeItemListStart
+            \resumeItem{Maintain an open-source library for subgroup performance reports, with contributors from 4 organizations}
+            \resumeItem{Added bootstrap confidence intervals to every report and a test suite covering 92\% of the codebase}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Routing Visualizer} $|$ \emph{TypeScript, D3, PostGIS}}{2021}
+          \resumeItemListStart
+            \resumeItem{Built an internal map tool that overlays predicted and actual delivery routes, used in weekly operations reviews}
+            \resumeItem{Cut route-review preparation from about 2 hours to about 20 minutes by replacing manual spreadsheet comparisons}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%% --- Certifications (optional) ------------------------------------------------
+\ifresumeCertifications
+\section{Certifications}
+    \vspace{-2pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Certified Kubernetes Application Developer} $|$ \emph{Cloud Native Computing Foundation}}{2024 -- 2027}
+    \resumeSubHeadingListEnd
+\kern4pt
+\fi
+
+%% --- Publications (optional) --------------------------------------------------
+\ifresumePublications
+\section{Publications}
+    \vspace{-2pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Calibrating Delivery-Time Forecasts under Distribution Shift} $|$ \emph{M.S. thesis, Westbrook University}}{2019}
+    \resumeSubHeadingListEnd
+\kern4pt
+\fi
 
 \end{document}
