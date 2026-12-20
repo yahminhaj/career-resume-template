@@ -1,0 +1,37 @@
+{
+  "name": "career-resume-template",
+  "version": "1.0.0",
+  "upstream": "https://github.com/yahminhaj/career-resume-template.git",
+  "shared": [
+    "framework.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".agents/skills",
+    ".claude/skills/career-gap-analysis/SKILL.md",
+    ".claude/skills/career-update/SKILL.md",
+    ".claude/skills/resume-audit/SKILL.md",
+    ".claude/skills/resume-build/SKILL.md",
+    ".claude/skills/resume-tailor/SKILL.md",
+    ".claude/skills/resume-update/SKILL.md",
+    "docs/agent-compatibility.md",
+    "docs/career-history-guide.md",
+    "docs/framework-updates.md",
+    "docs/getting-started.md",
+    "docs/latex-template.md",
+    "docs/privacy.md",
+    "docs/skills.md",
+    "docs/writing-standards.md",
+    "scripts/build_resume.py",
+    "scripts/new_application.py",
+    "scripts/sync_framework.py",
+    "tests/test_build_resume.py",
+    "tests/test_new_application.py",
+    "tests/test_repository.py",
+    "tests/test_sync_framework.py"
+  ],
+  "review": [
+    ".gitignore",
+    ".vscode/extensions.json",
+    ".vscode/settings.json"
+  ]
+}

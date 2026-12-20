@@ -4,9 +4,12 @@
 
   // Rebuild whenever a .tex file changes on disk, including edits made by an AI agent.
   "latex-workshop.latex.autoBuild.run": "onFileChange",
-  // Open the PDF in an editor tab, which you can drag beside the source.
+  // Open the PDF in a tab to the right of the source.
   "latex-workshop.view.pdf.viewer": "tab",
-  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+  // Build into build/ so the preview never replaces a finished resume.pdf.
+  // scripts/build_resume.py --write is what updates resume.pdf.
+  "latex-workshop.latex.outDir": "%DIR%/build",
   // Use the first recipe below. Reorder the recipes to change the default engine.
   "latex-workshop.latex.recipe.default": "first",
   "latex-workshop.latex.recipes": [
@@ -28,7 +31,7 @@
     {
       "name": "tectonic",
       "command": "tectonic",
-      "args": ["--synctex", "--keep-logs", "%DOC%.tex"]
+      "args": ["--synctex", "--keep-logs", "--outdir", "%OUTDIR%", "%DOC%.tex"]
     }
   ],
   // Show the build status message instead of a popup for every warning.
