@@ -1,0 +1,94 @@
+# What jobs to look for. Every run reads this file. Blank lists and values are yours to fill in.
+# Your setup lives outside the repository, so none of this is committed.
+target_roles: []          # job titles, e.g. [Machine Learning Engineer, AI Engineer]
+exclude_title_words:      # a title with any of these is cut
+  - Senior
+  - Staff
+  - Principal
+  - Manager
+  - Director
+  - Intern
+seniority: junior         # internship | new-grad | junior | mid | senior
+term: ""                  # internships only, e.g. Summer 2027
+term_missing: pass
+role_fit:
+  title_overrides: []
+  tailored_title_words: []  # related titles worth a closer look, e.g. [Data Scientist, Inference]
+  cut_title_words: []       # role types you never want, e.g. [Sales, Support]
+screen:                   # read by discover.py
+  highest_degree: bachelor  # bachelor | master | phd. Postings that need more are left out
+  max_years_asked: 4        # postings whose lowest figure is above this are left out
+  flag_words: []            # words to point out in a posting, never a reason to cut it
+pay_floor:
+  amount: 0               # compared with the middle of the posted range
+  unit: year              # year | hour
+  missing_pay: allow      # allow | cut | check_live
+  lookup: none
+  step_up_route: false
+locations: []             # matched as plain text in the posting, e.g. [San Francisco, New York]
+remote_ok: true           # discover.py counts "Remote" and "Remote US"
+relocate_ok: true
+work_mode:
+  remote_requires_prestige: false
+prestige:
+  require: false
+sectors_and_interests: []
+companies_to_skip: []     # include your current employer if it should not see you applying
+max_posting_age_days: 90
+freshness:
+  employer_max_days: 90   # the company's own posting date
+  exempt_sources: []
+caps:
+  daily_submit_cap: 0     # the agent never submits
+  per_company_default: 3
+  best_per_company: 2
+tailoring:
+  coverage_target: 0      # this repository's own résumé build is used, not the plugin's keyword gate
+python_cmd: python3
+master_resume: "{{RESUME}}"
+resume_format: latex
+prior_check:
+  fail_closed: true
+  sources: [tracker]
+sources:
+  jobright:
+    enabled: false        # discover.py is used instead; it needs no account
+    feed_url: ""
+    use_open_tab: false
+  indeed:
+    enabled: false
+    queries: []
+  extra: []
+browser:
+  mode: dedicated         # a separate Chrome profile, never your everyday one
+  port: 9333
+  auto_allow: false
+  max_parallel_tabs: 1
+  max_forms_per_run: 10
+portal_accounts:          # you sign in, create accounts and type codes yourself
+  allow_sso: false
+  allow_saved_login: false
+  email: ""
+  credential_mode: false
+  allow_sign_in: false
+  allow_create: false
+  allow_password_reset: false
+  sms_codes: false
+notify:
+  method: none
+  parked: summary
+tracker:
+  backend: csv
+  csv_path: "{{TRACKER}}"
+  rows_for_unsubmitted: true
+email:
+  receipts: none          # gmail once you connect Gmail. Read only
+  mock_inbox: ""
+auto_submit: false        # leave these two as they are: you submit every application
+dry_run: true
+genai_restriction: flag
+written_answers: draft
+schedule:
+  every_hours: 0
+  jitter_minutes: 15
+  lock_stale_hours: 3

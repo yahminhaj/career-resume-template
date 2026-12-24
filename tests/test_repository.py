@@ -53,9 +53,9 @@ def doc_files():
 
 
 class SkillTests(unittest.TestCase):
-    def test_there_are_six_skills(self):
+    def test_there_are_seven_skills(self):
         self.assertEqual([p.parent.name for p in skill_files()],
-                         ["career-gap-analysis", "career-update", "resume-audit", "resume-build",
+                         ["career-gap-analysis", "career-update", "job-search", "resume-audit", "resume-build",
                           "resume-tailor", "resume-update"])
 
     def test_frontmatter_is_valid(self):

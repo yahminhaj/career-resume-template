@@ -20,6 +20,8 @@ non-negotiable rules below.
 | `docs/writing-standards.md` | How bullets are written and reviewed. | Read before writing or judging résumé content. |
 | `docs/latex-template.md` | The résumé's LaTeX commands, layout, and known log messages. | Read before editing a `.tex` file. |
 | `scripts/` | Optional helpers: build, new application, framework sync. | Python 3 standard library. Every workflow also works by hand. |
+| `scripts/job_search/` | The optional job search: find, record, track, and the submit guard. | Read `docs/job-search.md` first. |
+| `~/.job-agent/` and the vault folder | Job search settings, form answers, tracker and notes. | Personal. Outside the repository; never copy them in. |
 | `framework.json` | Which files are shared framework files. | See "Framework files" below. |
 
 If `career-history.md` or `profile.md` contain only template placeholders, say so and offer the
@@ -34,7 +36,7 @@ fictional; never mix it into real files.
    `resume.pdf` as a side effect: check builds go to `build/`.
 2. **Never invent anything.** No made-up skills, metrics, responsibilities, titles, dates,
    employers, credentials, or outcomes. If it isn't in `career-history.md` or stated by the person
-   in this session, it doesn't go on a résumé.
+   in this session, it doesn't go on a résumé or an application form.
 3. **Keep claims honest.**
    - Separate **individual** contributions from **team** outcomes, following each entry's attribution.
    - Never imply that someone built, shipped, or led something when their part was support, inputs,
@@ -115,7 +117,21 @@ skill; otherwise read `.claude/skills/<name>/SKILL.md` directly.
 | **resume-tailor** | "Tailor my résumé to this job description: …" | Create a new `applications/` folder with the job description, tailored résumé, PDF, and notes on matches and genuine gaps. The primary résumé stays byte-for-byte unchanged. |
 | **resume-audit** | "Review my résumé." · "Fact-check my résumé." | Check every claim against the history, then quality, consistency, ATS readability, and confidentiality. **Read-only.** No ATS scores or guarantees. |
 | **career-gap-analysis** | "What am I missing for senior research engineer roles?" | Separate underrepresented skills from knowledge gaps and experience gaps, and recommend next steps. |
+| **job-search** | "Find me new jobs and fill in the best three." · "Fill in this one: …" · "I submitted those." | Find and judge postings, fill in forms and stop before submitting, then track them. See "Applying to jobs". |
 | **resume-build** | "Compile my résumé and check it." | Build into `build/`, run the checks, look at the page, and report exactly what was validated. |
+
+### Applying to jobs
+
+Optional, and set up with `docs/agent-setup.md`. The steps are in the **job-search** skill.
+
+- **The person submits every application.** Fill in the form, read every field back, stop, and say what to
+  check. Being asked to "apply" means this, not pressing Submit.
+- **Leave to the person:** accounts, passwords, codes, CAPTCHAs, signatures, legal attestations, privacy
+  agreements, government ID, Social Security number and date of birth.
+- **Never work around the submit guard** or a site's bot check. Fill in forms only in Claude Code, where the
+  guard runs.
+- Rules 2, 3 and 4 above cover form answers too. A blank saved answer means unknown: ask.
+- Call an application submitted only after a confirmation page, an email receipt, or the person's word.
 
 ### Onboarding
 
