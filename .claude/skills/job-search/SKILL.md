@@ -56,7 +56,7 @@ then run its `check`. Upload only that file.
 1. Start the job search Chrome with the plugin's `job-setup/scripts/launch_chrome.py`. Open the form's
    own address in a new tab, one tab per job.
 2. Read [application-forms.md](../../../docs/application-forms.md) for how each job site behaves.
-3. Upload the résumé first, then fill in the fields. New written answers are drafts in the style of
+3. Upload the résumé first, then fill in the fields, skills boxes included. New written answers are drafts in the style of
    `profile.md`; tell the person which ones to review.
 4. Read back every field on every page before moving on. Fix what the site filled in wrongly.
 5. Stop at the last page. Leave the tab open.
@@ -75,9 +75,18 @@ Save every answer the person gives in `standing-answers.yaml` under `learned`, a
 
 ## Check for replies
 
-Only if the person connected Gmail and asked for it. Search and read; never send, label or delete.
-Match receipts, assessments, interviews and rejections to tracker rows, update them with
-`record.py`, and lead your report with deadlines. Check that a sender is real before you trust a link.
+Only if the person connected Gmail and asked for it, or scheduled it. If it isn't connected, show them the
+message in step 7 of [agent-setup.md](../../../docs/agent-setup.md).
+
+1. Search and read only. Never send, label or delete. Start from the date in
+   `~/.job-agent/state/last-email-check.txt`, or the first application if there is none.
+2. Match receipts, assessments, interviews, offers and rejections to tracker rows by company and role. When
+   two rows fit, ask.
+3. Update each with `record.py`: the new status, `receipt_id` as `gmail:<message id>`, and any deadline in
+   `notes`. That refreshes the Obsidian notes too.
+4. Write today's date to `last-email-check.txt`.
+5. Report deadlines first, then other replies, then what is still unanswered. Check that a sender is real
+   before you trust a link, and don't open sign-in or verification links yourself.
 
 ## Report
 

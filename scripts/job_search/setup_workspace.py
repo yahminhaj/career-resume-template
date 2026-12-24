@@ -28,6 +28,10 @@ REPO = HERE.parent.parent
 SETTINGS = REPO / ".claude/settings.local.json"
 TOOLS = "mcp__job-agent-dedicated__.*"
 PLUGIN_BROWSER = "mcp__plugin_job-agent_job-agent-browser"  # drives everyday Chrome and skips the guard
+GMAIL_WRITES = ["mcp__claude_ai_Gmail__" + name for name in (  # replies are searched and read, nothing else
+    "send_message", "reply", "forward", "create_draft", "update_draft", "delete_draft", "trash_message", "trash_thread",
+    "mark_message_spam", "mark_thread_spam", "label_message", "label_thread", "unlabel_message", "unlabel_thread",
+    "update_message_labels", "apply_sensitive_message_label", "apply_sensitive_thread_label", "create_label", "update_label", "delete_label")]
 HEADER = "company,role,req_id,link,date,resume_used,status,receipt_id,notes,applied_at,pay,location\n"
 # "|| exit 2": if Python or the guard file is missing, the browser call is blocked instead of allowed.
 GUARD = "python3 %s || exit 2" % shlex.quote(str(HERE / "submit_guard.py"))
@@ -45,14 +49,13 @@ def put(path, text):
 
 
 def guard_settings(settings):
-    """Add the guard hooks and the deny rule. Everything else in the settings stays."""
+    """Add the guard hooks and the deny rules. Everything else in the settings stays."""
     hooks = settings.setdefault("hooks", {})
     for event in ("PreToolUse", "PostToolUse"):
         groups = [g for g in hooks.get(event, []) if "submit_guard.py" not in json.dumps(g)]
         hooks[event] = groups + [{"matcher": TOOLS, "hooks": [{"type": "command", "command": GUARD, "timeout": 20}]}]
     deny = settings.setdefault("permissions", {}).setdefault("deny", [])
-    if PLUGIN_BROWSER not in deny:
-        deny.append(PLUGIN_BROWSER)
+    deny += [tool for tool in [PLUGIN_BROWSER] + GMAIL_WRITES if tool not in deny]
     return settings
 
 

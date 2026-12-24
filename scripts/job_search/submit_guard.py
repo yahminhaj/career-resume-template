@@ -4,6 +4,8 @@
 After each browser call it remembers the label of every element (uid) in the page snapshot.
 Before each call it denies: clicks on submit-like controls or on elements it has not seen, consent
 and signature boxes, Enter, scripts that click or send, and browser tools it does not know.
+One exception: Workday's skills box only searches on Enter, so typing there may end with one Enter,
+and only straight after a snapshot that shows the cursor in that box on a Workday page.
 Your own clicks in Chrome are not affected. Any error in the guard also blocks the call.
 
 It is a safety net on top of the written rules, not a guarantee: a site can give a submit button a
@@ -28,6 +30,8 @@ LEGAL = re.compile(r"certif|attest|\bi (have read|agree|acknowledge|consent|unde
 LINE = re.compile(r'uid=(\S+)\s+(\S+)(?:\s+"((?:[^"\\]|\\.)*)")?')
 SCRIPT = re.compile(r"\.\s*click|submit|dispatchEvent|\[\s*['\"`]|KeyboardEvent|MouseEvent|PointerEvent|fetch"
                     r"|XMLHttpRequest|sendBeacon|\beval\b|(?-i:\bFunction\s*\()|atob\s*\(\s*[^)'\"]*\+", re.I)
+SKILLS = re.compile(r'^\s*uid=\S+ textbox "Type to Add Skills"(?=.*\sfocused\b)', re.M)
+WORKDAY = re.compile(r'RootWebArea\b.*\burl="https://[\w.-]+\.myworkdayjobs\.com/')
 # Tools that only look, wait, or handle tabs and files.
 HARMLESS = re.compile(r"^(list|get|take|wait|performance|lighthouse)_|^(select|resize|close)_page$"
                       r"|^(hover|emulate|upload_file)$")
@@ -45,12 +49,16 @@ def remember(data, tool, args, memory, labels):
     if tool == "take_snapshot" and args.get("filePath"):  # saved to a file: read the labels there
         text += "\n" + Path(args["filePath"]).read_text(encoding="utf-8")
     labels.update({m[0]: [m[1], m[2]] for m in LINE.findall(text)})
+    if tool == "take_snapshot":
+        plain = re.sub(r'(description|value)="(?:[^"\\]|\\.)*"', "", text)  # page text cannot fake "focused"
+        ready = WORKDAY.search(text) and SKILLS.search(plain)
+        labels["@skills"] = str(args.get("pageId")) if ready else ""
     MEMORY.mkdir(parents=True, exist_ok=True)
     memory.write_text(json.dumps(labels), encoding="utf-8")
 
 
-def refusal(tool, args, labels):
-    """Why this call is not allowed, or None."""
+def refusal(tool, args, labels, skills_page=""):
+    """Why this call is not allowed, or None. skills_page: the page whose cursor is in Workday's skills box."""
     if tool in ("click", "drag"):
         uids = [v for k, v in args.items() if k in ("uid", "from_uid", "to_uid")]
         if not uids:
@@ -78,6 +86,9 @@ def refusal(tool, args, labels):
         if re.search(r"enter|return", str(args.get("key", "")), re.I):
             return "Enter can submit a form; click the option instead"
     elif tool == "type_text":
+        one_line = not re.search(r"[\r\n]", str(args.get("text", "")))
+        if skills_page and skills_page == str(args.get("pageId")) and args.get("submitKey") == "Enter" and one_line:
+            return None
         if args.get("submitKey") or re.search(r"[\r\n]$", str(args.get("text", ""))):
             return "typing with a submit key can send the form"
     elif tool == "evaluate_script":
@@ -101,7 +112,11 @@ def main():
     labels = json.loads(memory.read_text(encoding="utf-8")) if memory.exists() else {}
     if data.get("hook_event_name") == "PostToolUse":
         return remember(data, tool, args, memory, labels)
-    return refusal(tool, args, labels)
+    skills_page = labels.get("@skills", "")
+    if skills_page:  # good for the very next action only
+        labels["@skills"] = ""
+        memory.write_text(json.dumps(labels), encoding="utf-8")
+    return refusal(tool, args, labels, skills_page)
 
 
 if __name__ == "__main__":

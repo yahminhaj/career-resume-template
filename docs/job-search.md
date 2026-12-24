@@ -53,7 +53,32 @@ that click. If the guard itself fails, the action is blocked too.
 It has limits. It judges buttons by their label, so a site that labels its submit button "Next" could
 slip through. It only covers the `job-agent-dedicated` browser tools, in this repository, in Claude Code.
 Other agents have no guard here, so let them find and prepare jobs but fill in the forms yourself.
-Sometimes it blocks something harmless; click that yourself.
+Sometimes it blocks something harmless; click that yourself. The Enter key has one exception: Workday's skills
+box, which can't be filled in without it.
+
+## Which agents can do what
+
+| | Claude Code | Codex, Cursor and others |
+|---|---|---|
+| Career history, profile and résumé | Yes | Yes |
+| Find and judge jobs | Yes | Yes |
+| Tracker and Obsidian notes | Yes | Yes |
+| Check Gmail for replies | Yes | If the agent has a Gmail connection |
+| Fill in forms | Yes, with the guard | No. It gives you the answers to paste |
+
+Only Claude Code has been tested for the job search. Other agents need their own copy of the plugin's
+scripts: `git clone https://github.com/azizu06/job-agent ~/.job-agent/plugin`.
+
+## Keeping track
+
+**Obsidian** is where you see everything. Open your vault folder in it: `Home.md` shows what is waiting for
+you, and every application has a note with its status, pay, posting date and link. Set **Set status** on a
+row and the next sync moves it into the tracker. Without Obsidian, `tracker.csv` and the notes open in any editor.
+
+**Gmail** is how the agent notices replies. Ask "Check my email for replies" and it looks for receipts,
+assessments, interviews and rejections, updates the tracker and notes, and tells you about deadlines. It
+only searches and reads. For Claude's Gmail connector, the setup script also blocks sending, labelling and
+deleting in this repository. For the connection steps, see [agent-setup.md](agent-setup.md#7-connect-gmail-and-obsidian).
 
 ## Before you rely on it
 

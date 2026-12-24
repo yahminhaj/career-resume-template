@@ -12,7 +12,7 @@ It's just Markdown, LaTeX and a few Python scripts. No server and no API keys.
 
 ## Set it up with your AI agent
 
-Paste this into Claude Code (or Codex or Cursor, for the résumé part):
+Paste this into Claude Code. Codex, Cursor and others work too, for everything except filling in forms:
 
 ```text
 Set up https://github.com/yahminhaj/career-resume-template for me.
@@ -59,6 +59,17 @@ flowchart LR
 | "Fill in this one: *link*" | The same, for a job you found |
 | "I submitted those. Any replies?" | Tracker updated, and email checked if you connected Gmail |
 
+## Keep track of your applications
+
+Connect these two once and the agent can tell you what happened after you applied:
+
+- **Obsidian** shows every application with its status, pay and link. Open your job search folder as a vault
+  and start at `Home.md`.
+- **Gmail** lets the agent spot replies. Connect it in Claude under Settings → Connectors, then say "Check my
+  email for replies." It only searches and reads.
+
+The steps are in the [setup guide](docs/agent-setup.md#7-connect-gmail-and-obsidian).
+
 ## The rules it follows
 
 - **It never makes things up.** If it isn't in your history, it doesn't go on a résumé or a form.
@@ -74,7 +85,11 @@ The full list is in [AGENTS.md](AGENTS.md).
 | For | You need |
 |---|---|
 | The history and résumé | Git, Python 3.9+ and an AI coding agent. A LaTeX engine to build the PDF, or use Overleaf |
-| The job search (optional) | Claude Code, Chrome, Node.js 20.19+ and the free [job-agent plugin](https://github.com/azizu06/job-agent) by Aziz Umarov. Tested on macOS |
+| Filling in forms (optional) | Claude Code, Chrome, Node.js 20.19+ and the free [job-agent plugin](https://github.com/azizu06/job-agent) by Aziz Umarov. Tested on macOS |
+
+**Which agent?** Any agent can do the history, résumé, job finding and tracking. Only Claude Code fills in forms,
+because the guard that stops it from submitting only runs there.
+[More on that](docs/job-search.md#which-agents-can-do-what).
 
 ## What's in here
 

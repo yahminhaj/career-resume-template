@@ -77,6 +77,25 @@ class GuardTests(unittest.TestCase):
             self.assertEqual(call(json.dumps(dict(base, tool_input={"uid": "1_2"}))), 0)
             self.assertEqual(call("not json"), 2)
 
+    def test_enter_only_in_the_focused_workday_skills_box(self):
+        url = "https://fernway.wd1.myworkdayjobs.com/x"
+        box = 'uid=1_1 textbox "Type to Add Skills" focusable focused'
+        cases = [(url, box, 1, "Python", 0), ("https://example.com", box, 1, "Python", 2), (url, box, 2, "Python", 2),
+                 (url, box.replace(" focused", ""), 1, "Python", 2), (url, box, 1, "a\nb", 2),
+                 (url, 'uid=1_1 textbox "Type to Add Skills" value="is focused now"', 1, "Python", 2),
+                 (url, box.replace("Type to Add Skills", "School"), 1, "Python", 2)]
+        for address, line, page, text, expected in cases:
+            with self.subTest(address=address, line=line, page=page, text=text), tempfile.TemporaryDirectory() as folder:
+                def call(event, tool, **more):
+                    data = dict(session_id="t", hook_event_name=event, tool_name="mcp__job-agent-dedicated__" + tool, **more)
+                    return subprocess.run([sys.executable, str(SCRIPTS / "submit_guard.py")], input=json.dumps(data), text=True,
+                                          capture_output=True, env=dict(os.environ, JOB_AGENT_HOME=folder)).returncode
+                call("PostToolUse", "take_snapshot", tool_input={"pageId": 1},
+                     tool_response=[{"type": "text", "text": 'uid=1_0 RootWebArea "Apply" url="%s"\n  %s' % (address, line)}])
+                enter = dict(tool_input={"pageId": page, "text": text, "submitKey": "Enter"})
+                self.assertEqual(call("PreToolUse", "type_text", **enter), expected)
+                self.assertEqual(call("PreToolUse", "type_text", **enter), 2)  # used up after one action
+
     def test_registered_command_blocks_when_the_guard_is_missing(self):
         command = setup_workspace.GUARD.replace("submit_guard.py", "missing.py")
         self.assertEqual(subprocess.run(["sh", "-c", command], input="{}", text=True, capture_output=True).returncode, 2)
@@ -115,7 +134,7 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(once, twice)
         self.assertEqual(once["model"], "m")
         self.assertEqual(once["hooks"]["PreToolUse"][0]["matcher"], "Bash")
-        self.assertEqual(once["permissions"]["deny"], ["X", setup_workspace.PLUGIN_BROWSER])
+        self.assertEqual(once["permissions"]["deny"], ["X", setup_workspace.PLUGIN_BROWSER] + setup_workspace.GMAIL_WRITES)
 
     def test_templates_never_enable_submitting(self):
         text = (SCRIPTS / "templates/preferences.yaml").read_text(encoding="utf-8")

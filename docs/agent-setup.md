@@ -70,6 +70,11 @@ plugin is a separate open-source project by another author: tell the person, and
 <https://github.com/azizu06/job-agent>. Don't run its own `/job-agent:setup`; it sets up a different
 browser and tracker.
 
+**Not Claude Code?** Skip the two `claude plugin` lines and run
+`git clone https://github.com/azizu06/job-agent ~/.job-agent/plugin` instead. You can find jobs, prepare answers and
+track applications, but not fill in forms: the submit guard only runs in Claude Code. The guard, browser and
+Chrome lines of `--check` will stay TO DO.
+
 Then the person restarts Claude Code in this folder, which loads the plugin, the guard and the browser
 connection. After the restart, continue here.
 
@@ -80,15 +85,36 @@ connection. After the restart, continue here.
 - **`~/.job-agent/profile/standing-answers.yaml`:** take education and work history from
   `career-history.md`. Ask for the rest in one short batch: contact details, work authorization, start date,
   the three years-of-experience answers and expected pay. The demographic answers are optional; ask
-  whether they want them saved at all.
+  whether they want them saved at all. Fill in `skills` from `career-history.md` and have the person confirm the
+  list: it is what goes into skills boxes, such as Workday's.
 - **`~/.job-agent/profile/job-sources.json`:** the lists in it suit new graduates in software and data
   in the US. For other fields, swap in company boards that fit. Then run
   `python3 scripts/job_search/discover.py boards` to add about a thousand companies.
 
-## 7. Connect Gmail (optional)
+## 7. Connect Gmail and Obsidian
 
-Only if the person wants replies tracked. They connect Gmail themselves in Claude's connector settings.
-Set `receipts: gmail` in `preferences.yaml`. Use it to search and read, nothing else.
+Both are optional, but they are how the person sees what happened after applying. Offer them, and tell the
+person exactly this:
+
+> **To keep track of your applications, connect two things:**
+>
+> 1. **Obsidian**, to see them. Install it from <https://obsidian.md>, choose **Open folder as vault**, and pick
+>    your job search folder. Open `Home.md`. If the tables don't show, turn on **Bases** under Settings → Core
+>    plugins.
+> 2. **Gmail**, so I can spot replies. In Claude, open Settings → Connectors, find **Gmail**, connect it and
+>    sign in yourself with the address you apply with. Then type `/mcp` in Claude Code to check that it's connected.
+>
+> I only search and read your email. I never send, label or delete anything.
+
+Then:
+
+- Set `receipts: gmail` in `preferences.yaml`, and try one search for a recent application receipt.
+- Other agents: use a Gmail MCP server the person trusts, with read-only access. The setup script's email
+  blocks only cover Claude's own Gmail connector.
+- To let the agent work better with Obsidian files, the person can add the optional
+  [obsidian-skills](https://github.com/kepano/obsidian-skills) plugin. The notes work without it.
+- Offer a daily check. In Claude Code, "Check my email for replies every morning" schedules one, but it may
+  only run while that session is open. Schedule it only if they say yes.
 
 ## 8. Try it with one job
 
