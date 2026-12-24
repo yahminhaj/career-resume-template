@@ -1,0 +1,26 @@
+{
+ "_help": "Where jobs are found. kind: greenhouse | ashby | lever (board = the name in the company's job board address), simplify, github_table (a README with a job table), amazon (search words in queries). enabled: false pauses a source. `discover.py boards` adds many company boards in extra-boards.json.",
+ "sources": [
+  {"name": "SimplifyJobs New Grad list", "kind": "simplify", "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json", "enabled": true},
+  {"name": "JobRight SWE list", "kind": "github_table", "url": "https://raw.githubusercontent.com/jobright-ai/2026-Software-Engineer-New-Grad/HEAD/README.md", "enabled": true},
+  {"name": "JobRight Data list", "kind": "github_table", "url": "https://raw.githubusercontent.com/jobright-ai/2026-Data-Analysis-New-Grad/HEAD/README.md", "enabled": true},
+  {"name": "JobRight Engineering list", "kind": "github_table", "url": "https://raw.githubusercontent.com/jobright-ai/2026-Engineering-New-Grad/HEAD/README.md", "enabled": true},
+  {"name": "Zapply New Grad list", "kind": "github_table", "url": "https://raw.githubusercontent.com/zapplyjobs/New-Grad-Jobs-2027/HEAD/README.md", "enabled": true},
+  {"name": "Zapply Data Science list", "kind": "github_table", "url": "https://raw.githubusercontent.com/zapplyjobs/New-Grad-Data-Science-Jobs-2027/HEAD/README.md", "enabled": true},
+  {"name": "Zapply SWE list", "kind": "github_table", "url": "https://raw.githubusercontent.com/zapplyjobs/New-Grad-Software-Engineering-Jobs-2027/HEAD/README.md", "enabled": true},
+  {"name": "Kevin New Grad list", "kind": "github_table", "url": "https://raw.githubusercontent.com/kevin-2023-code/New-Grad-2027-Tech-Jobs/HEAD/README.md", "ignore": "trueinterview", "enabled": true},
+  {"name": "ApplyGuy list", "kind": "github_table", "url": "https://raw.githubusercontent.com/ApplyGuy/2027-New-Grad-Jobs/HEAD/README.md", "ignore": "applyguy", "enabled": true},
+  {"name": "aprameyak list", "kind": "github_table", "url": "https://raw.githubusercontent.com/aprameyak/2027-tech-jobs/HEAD/README.md", "enabled": true},
+  {"name": "SpeedyApply AI list", "kind": "github_table", "url": "https://raw.githubusercontent.com/speedyapply/2027-AI-College-Jobs/HEAD/NEW_GRAD_USA.md", "enabled": true},
+  {"name": "vanshb03 list", "kind": "github_table", "url": "https://raw.githubusercontent.com/vanshb03/New-Grad-2027/HEAD/README.md", "enabled": true},
+  {"name": "Lampzi US list", "kind": "github_table", "url": "https://raw.githubusercontent.com/lampzi/New-Grad-Jobs-US/HEAD/README.md", "ignore": "lampzi", "enabled": true},
+  {"name": "SpeedyApply SWE list", "kind": "github_table", "url": "https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/HEAD/NEW_GRAD_USA.md", "enabled": true},
+  {"name": "DereC4 list", "kind": "github_table", "url": "https://raw.githubusercontent.com/DereC4/internships-and-newgrad/HEAD/README.md", "enabled": true},
+  {"name": "quant-scraper AI list", "kind": "github_table", "url": "https://raw.githubusercontent.com/quant-scraper/AI-ML-Internships-New-Grad-2027/HEAD/README.md", "enabled": true},
+  {"name": "Amazon", "kind": "amazon", "queries": ["software engineer new grad"], "country": "USA", "enabled": false},
+  {"name": "Stripe", "kind": "greenhouse", "board": "stripe", "enabled": true},
+  {"name": "Figma", "kind": "greenhouse", "board": "figma", "enabled": true},
+  {"name": "Notion", "kind": "ashby", "board": "notion", "enabled": true},
+  {"name": "Ramp", "kind": "ashby", "board": "ramp", "enabled": true}
+ ]
+}

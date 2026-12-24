@@ -74,6 +74,17 @@ See [`.gitignore`](../.gitignore). By default it ignores:
 `.gitignore` is a "review" file: framework updates report upstream changes to it but never
 apply them, so your own rules stay yours.
 
+## Job search data
+
+The optional [job search](job-search.md) keeps your settings, form answers, saved postings and a separate
+Chrome profile in `~/.job-agent`, and the tracker and notes in a folder you choose. Both are outside this
+repository, so Git never sees them. Keep it that way, and mind where that folder syncs to.
+
+- Don't save passwords, government ID or Social Security numbers, or your date of birth in the answers file.
+  Type them into the form yourself, after checking the address of the page.
+- Demographic answers are optional. Leave them blank to answer them yourself.
+- Your agent reads these files, so its provider may receive them (see above).
+
 ## Protecting your primary résumé
 
 `resume.tex` and `resume.pdf` at the root change only when you explicitly ask. Auditing,

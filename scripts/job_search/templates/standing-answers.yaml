@@ -1,0 +1,63 @@
+# Answers the agent reuses on every form. Blank means unknown: it leaves the field and asks you.
+# Never put passwords, government ID or Social Security numbers, your date of birth, or your
+# current pay in here.
+contact:
+  full_name: ""
+  preferred_name: ""
+  email: ""
+  phone: ""
+  phone_type: Mobile
+  location: ""             # City, State, Country
+  address: ""              # only used when a form requires it
+  zip: ""
+links:
+  linkedin: ""
+  github: ""
+  website: ""
+work_authorization:
+  authorized_to_work: ""
+  needs_sponsorship_now_or_future: ""
+  willing_to_relocate: ""
+  willing_to_travel: ""
+  onsite_ok: ""
+  available_from: ""       # YYYY-MM-DD
+  non_compete_or_similar_agreement: ""
+  government_conflict_noncompete: ""
+education:                 # newest first; same facts as career-history.md
+  - school: ""
+    degree: ""
+    major: ""
+    start: ""              # YYYY-MM
+    end: ""
+    gpa: ""
+work_history:              # newest first; titles and dates exactly as on the résumé
+  - employer: ""
+    title: ""
+    location: ""
+    start: ""
+    end: ""                # blank for a current job
+years_of_experience:       # forms count differently, so decide each one once
+  total: ""                # everything, internships included
+  full_time: ""            # full-time work, when nothing is said about internships
+  excluding_internships: ""
+pay_expectation: posted_midpoint
+pay_minimum: ""            # never answer below this
+pay_when_none_posted: ""
+how_heard_default: Company careers page
+referral: none
+previously_employed_here: ""
+skills: []                 # only what career-history.md supports
+languages: []
+eeo:                       # optional, your choice; blank means the agent leaves the question to you
+  gender: ""
+  race_ethnicity: ""
+  hispanic_or_latino: ""
+  veteran_status: ""
+  disability_status: ""
+  sexual_orientation: ""
+  transgender: ""
+  pronouns: ""
+consent_boxes: ask
+optional_sections: fill
+screeners: []
+learned: {}                # answers you give later, saved so you are asked once

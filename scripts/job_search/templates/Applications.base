@@ -1,0 +1,60 @@
+filters:
+  and:
+    - file.inFolder("Applications")
+properties:
+  note.set_status:
+    displayName: Set status
+  note.follow_up:
+    displayName: Follow up
+views:
+  - type: table
+    name: Waiting for me
+    filters:
+      or:
+        - status == "Ready"
+        - status == "Needs you"
+    order:
+      - file.name
+      - status
+      - needs
+      - set_status
+      - match
+      - location
+      - pay
+      - posted
+      - link
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - match
+      - location
+      - pay
+      - posted
+      - discovered
+      - applied
+      - follow_up
+      - set_status
+      - link
+    columnSize:
+      note.match: 100
+      note.location: 121
+  - type: table
+    name: Submitted
+    filters:
+      not:
+        - or:
+            - status == "Ready"
+            - status == "Needs you"
+            - status == "Discovered"
+    order:
+      - file.name
+      - status
+      - posted
+      - applied
+      - follow_up
+      - set_status
+      - link

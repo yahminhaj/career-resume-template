@@ -1,6 +1,6 @@
 # Skills and workflows
 
-Career Resume Template defines six workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
+Career Resume Template defines seven workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
 and in detail in an optional **Agent Skill**, a `SKILL.md` file in `.claude/skills/`.
 
 ## Are skills required?
@@ -104,6 +104,15 @@ Manual engine commands remain as a fallback. A build never replaces `resume.pdf`
 does, and only after every check passes. It looks at the rendered page when it can and never
 installs software without asking. Known harmless log messages are in
 [latex-template.md](latex-template.md).
+
+### `job-search`: find, fill in and track applications
+
+> "Find me new jobs and fill in the best three."
+
+Optional; needs the setup in [agent-setup.md](agent-setup.md). Finds recent postings, says honestly how well
+each one fits, fills in the forms in a separate Chrome window, and stops. **You press Submit.** It records
+every application in a tracker and a note, and can check Gmail for replies if you connect it. How it
+works and its limits: [job-search.md](job-search.md).
 
 ## Try them on the example
 

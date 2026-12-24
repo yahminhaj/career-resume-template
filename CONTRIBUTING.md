@@ -18,11 +18,14 @@ instructions. Contributions should keep it that way.
 1. **No real personal data.** Use fictional people and organizations and `example.com`
    addresses. Never contribute from your personal career repository. Use a clean fork of the template.
 2. **No new mandatory dependencies.** No required runtimes, services, API keys, or paid tools.
-   Optional helpers must degrade gracefully.
+   Optional helpers must degrade gracefully. The job search may need Claude Code, Chrome, Node.js and
+   the job-agent plugin, because it is optional; the résumé workflows may not.
 3. **Agent-agnostic first.** Anything a skill does must also be described in `AGENTS.md`.
    Scripts are conveniences: Python 3.9+, standard library only, and every workflow must also
    work by hand.
-4. **Don't overclaim.** Only document compatibility you can source or have tested.
+4. **The agent never submits an application.** Don't add an option to. Changes to
+   `scripts/job_search/submit_guard.py` need a test, and any error must still block the action.
+5. **Don't overclaim.** Only document compatibility you can source or have tested.
 
 ## Checklist before opening a pull request
 

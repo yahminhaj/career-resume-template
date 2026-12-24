@@ -6,5 +6,5 @@
 
 - Project skills live in `.claude/skills/`. Claude uses them when a request matches, or you can run
   them directly: `/career-update`, `/resume-update`, `/resume-tailor`, `/resume-audit`,
-  `/career-gap-analysis`, `/resume-build`.
+  `/career-gap-analysis`, `/resume-build`, `/job-search`.
 - This file is shared framework text. Personal preferences belong in `profile.md`.

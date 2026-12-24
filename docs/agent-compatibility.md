@@ -18,6 +18,9 @@ open an issue or PR if something here is out of date._
 "Native" means the documentation says the tool discovers the file automatically. Every
 workflow also works without skills, because `AGENTS.md` describes all of them.
 
+The one exception is filling in application forms: the guard that stops an agent from submitting runs only
+in **Claude Code**. Other agents can find jobs and prepare answers. See [job-search.md](job-search.md).
+
 ## Claude Code
 
 - **Instructions:** Claude Code loads `CLAUDE.md`. This repository's `CLAUDE.md` contains the

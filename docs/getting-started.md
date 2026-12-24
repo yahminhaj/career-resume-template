@@ -11,6 +11,7 @@ troubleshooting. For an overview of the project, see the
 - [5. Your first agent session](#5-your-first-agent-session)
 - [6. Build and troubleshoot](#6-build-and-troubleshoot)
 - [7. Getting framework updates](#7-getting-framework-updates)
+- [8. Add the job search (optional)](#8-add-the-job-search-optional)
 
 ---
 
@@ -179,3 +180,9 @@ Your copy doesn't update itself. To see what changed upstream and pull in shared
 (skills, docs, scripts, tests, `AGENTS.md`), follow [framework-updates.md](framework-updates.md),
 including the first sync for a copy made before `framework.json` existed. Your history,
 profile, and résumé are never touched.
+
+## 8. Add the job search (optional)
+
+To have the agent find jobs, fill in applications and track them, follow steps 5 to 8 of
+[agent-setup.md](agent-setup.md), or ask your agent to. It needs Claude Code, Chrome and Node.js. What it
+does and where its limits are: [job-search.md](job-search.md).
