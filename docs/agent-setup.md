@@ -43,6 +43,10 @@ Follow **Onboarding** in `AGENTS.md`. If they have a résumé, start from it. In
 time and write to `career-history.md`, then fill in `profile.md`: target titles, places, seniority, style
 and claim limits.
 
+Suggest voice input first (`/voice` in Claude Code): people give more detail when they talk. Ask one short
+question at a time, follow up on numbers, baselines and who did what, and read back names and figures,
+because speech recognition gets them wrong.
+
 ## 4. Make the résumé
 
 Ask first, then write `resume.tex` from the history and build it:

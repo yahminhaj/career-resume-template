@@ -15,6 +15,18 @@ professional work, written so that both you and an AI agent can use it years fro
 - **Practical over complete.** No field is required. A title, a date, and one outcome is a
   useful entry.
 
+## Talk instead of typing
+
+The easiest way to get a rich history is a conversation. Turn on your agent's voice input (`/voice` in
+Claude Code) and ask it to interview you, one question at a time.
+
+- **Tell the story.** What was broken, what you tried, what surprised you, how it ended. Don't try to
+  sound like a résumé; the agent sorts it out.
+- **Let it follow up.** Good questions are "how many?", "compared with what?" and "which part did you do?"
+- **Say when you're unsure.** "About 9 a month, from memory" is useful, and gets tagged as an estimate.
+- **Check what it wrote.** Speech recognition mishears names, tools and numbers.
+- **Leave out secrets.** Your audio may be sent to a provider to be transcribed.
+
 ## Structure
 
 The file is organized by section: contact, summary, employment, education, certifications,

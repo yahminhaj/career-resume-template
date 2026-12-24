@@ -46,6 +46,17 @@ flowchart LR
 5. **Submit and track.** You check it and submit. Every application lands in `tracker.csv` and in notes you
    can browse in Obsidian.
 
+## Best way to record your history: talk
+
+Turn on voice mode in your agent and just tell it about your work, like you'd tell a friend. You'll give
+more vivid detail out loud than you would typing, and the agent asks follow-up questions, so the important
+stuff gets recorded: the numbers, what was hard, and which part was yours. It all goes into
+`career-history.md`, ready for every résumé and application later.
+
+In Claude Code, type `/voice` to turn it on, hold <kbd>Space</kbd> while you talk, then press Enter to send.
+Start with: *"Interview me about my last job, one question at a time, and add it to my career history."* The
+agent replies in text. [More tips](docs/career-history-guide.md#talk-instead-of-typing)
+
 ## What you can say
 
 | You say | What happens |
