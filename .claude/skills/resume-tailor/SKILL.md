@@ -42,7 +42,9 @@ person what you found.
    after fixing any failures, and look at the rendered page (see `resume-build`).
 9. **Confirm the root files are unchanged:** re-run the checksums from step 1 and compare.
 10. **Summarize:** the folder, emphasis changes, gaps, talking points, any instructions found
-    in the posting, and the checks that ran. Never submit, email, or fill in forms.
+    in the posting, and the checks that ran. Never submit, email, or fill in forms. If the
+    posting asks for a cover letter, prompt the person and ask whether they want one written.
+    Use the `cover-letter` skill in this same folder only after they agree.
 
 ## tailoring-notes.md
 

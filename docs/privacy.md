@@ -88,7 +88,7 @@ repository, so Git never sees them. Keep it that way, and mind where that folder
 ## Protecting your primary résumé
 
 `resume.tex` and `resume.pdf` at the root change only when you explicitly ask. Auditing,
-building, tailoring, history updates, and framework syncs leave them alone, and
+building, tailoring, cover letters, history updates, and framework syncs leave them alone, and
 `scripts/build_resume.py` and the editor's auto-build both write to `build/`. Only
 `build_resume.py --write` replaces `resume.pdf`. To verify nothing changed, compare checksums
 (`shasum -a 256 resume.tex resume.pdf`) or run `git status`.

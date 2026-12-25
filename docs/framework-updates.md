@@ -10,7 +10,7 @@ Updates only ever flow one way: framework to your copy. Nothing is sent back.
 
 `framework.json` lists the shared files by name. There are no wildcards. Roughly:
 
-- **Shared:** `AGENTS.md`, `CLAUDE.md`, the seven skills in `.claude/skills/`, the `.agents/skills`
+- **Shared:** `AGENTS.md`, `CLAUDE.md`, the eight skills in `.claude/skills/`, the `.agents/skills`
   symlink, everything in `docs/`, `scripts/` and `tests/`, and `framework.json` itself.
 - **Review only:** `.gitignore` and the `.vscode/` files. Each repository has its own. The sync
   tells you when the framework version changed. It never writes them.

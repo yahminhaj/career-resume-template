@@ -64,6 +64,7 @@ agent replies in text. [More tips](docs/career-history-guide.md#talk-instead-of-
 | "Add what I did this week to my career history: …" | A new entry, with questions about anything unclear |
 | "Update my résumé with my latest work." | The main résumé changes, only when you ask |
 | "Tailor my résumé to this job: …" | A separate copy in `applications/` |
+| "Write a cover letter for this job: …" | A letter from your history, profile, and that application |
 | "Fact-check my résumé." | Every claim compared with your history |
 | "What am I missing for senior roles?" | Skills to show, learn or get experience in |
 | "Find me new jobs and fill in the best three." | Forms filled in and waiting for you |
@@ -83,7 +84,7 @@ The steps are in the [setup guide](docs/agent-setup.md#7-connect-gmail-and-obsid
 
 ## The rules it follows
 
-- **It never makes things up.** If it isn't in your history, it doesn't go on a résumé or a form.
+- **It never makes things up.** If it isn't in your history, it doesn't go on a résumé, a cover letter, or a form.
 - **It never submits.** In Claude Code, a [guard](docs/job-search.md#why-it-cant-submit-for-you) also blocks
   submit buttons, signatures and consent boxes. It's a safety net, so still check every form.
 - **It leaves the sensitive parts to you:** passwords, codes, CAPTCHAs, ID checks and legal agreements.

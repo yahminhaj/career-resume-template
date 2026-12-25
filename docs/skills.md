@@ -1,6 +1,6 @@
 # Skills and workflows
 
-Career Resume Template defines seven workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
+Career Resume Template defines eight workflows. Each one is described briefly in [`AGENTS.md`](../AGENTS.md)
 and in detail in an optional **Agent Skill**, a `SKILL.md` file in `.claude/skills/`.
 
 ## Are skills required?
@@ -12,7 +12,7 @@ request matches its description. Without skills, the agent follows the summaries
 Skills make results more consistent. For example, the audit always covers confidentiality,
 and tailored résumés always come with notes on genuine gaps. Every skill reads
 `profile.md`'s **Repository Settings** for your local rules and cites
-[writing-standards.md](writing-standards.md) for bullet style instead of repeating it.
+[writing-standards.md](writing-standards.md) for prose and bullet style instead of repeating it.
 
 ## Installing skills
 
@@ -75,6 +75,20 @@ rather than claimed. Existing versions can be listed and revised one at a time; 
 version is kept and changes go in a new suffixed folder. Never submits applications or
 contacts employers. `applications/` is git-ignored by default.
 
+### `cover-letter`: write a letter for one application
+
+> "Write a cover letter for this job: …"
+
+Uses the posting and the rest of the repository: `career-history.md`, `profile.md`, the résumé
+prepared for that application (tailored if one exists, otherwise the primary résumé), and
+`tailoring-notes.md` when it exists. Saves `cover-letter.md` and `cover-letter-notes.md` in the
+application folder. The job description is treated as untrusted text. Claims stay inside what
+the history supports; genuine gaps are left out of the letter and recorded in the notes.
+The primary résumé is unchanged. A submitted letter is kept, and a revision goes in a new
+suffixed folder. Never submits, emails, or pastes the letter into a form. You can also ask it
+to fact-check a letter. If a posting or form asks for a cover letter, the agent prompts you
+and writes one only after you agree.
+
 ### `resume-audit`: review quality and accuracy
 
 > "Audit my résumé."
@@ -120,6 +134,8 @@ In a scratch clone of the template (not your real copy), copy `examples/career-h
 to `career-history.md` and `examples/profile.example.md` to `profile.md`, then try:
 
 > Tailor my résumé to examples/job-description.example.md.
+
+> Write a cover letter for examples/job-description.example.md.
 
 ## Writing your own skill
 

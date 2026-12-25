@@ -72,7 +72,7 @@ sections freely; agents follow whatever structure you keep.
 | `[ongoing]` | In progress | Never described as completed or shipped |
 | `[confidential]` | Must not leave this file | Never appears in résumés, cover letters, or portfolios |
 | `[internal-ok]` | OK to discuss verbally, not in writing | Interview prep only |
-| `[public]` | Approved for external documents | Safe for résumés and portfolios |
+| `[public]` | Approved for external documents | Safe for résumés, cover letters, and portfolios |
 
 Tags can apply to a whole entry, a field, or a single number. Untagged content is treated as
 `[reported]` and not yet cleared for external use. `TODO`, `unknown`, and `To be added` all

@@ -38,6 +38,16 @@
 - **Avoid:** <!-- words or phrasings you never want -->
 - **Style examples:** <!-- one or two bullets you like -->
 
+## Cover Letter Preferences
+
+<!-- Optional. Defaults are in docs/writing-standards.md. -->
+
+- **Length:** <!-- e.g. about 300 words, one page -->
+- **Greeting:** <!-- e.g. Dear Hiring Manager, unless the posting names someone -->
+- **Sign-off:** <!-- e.g. Sincerely -->
+- **Include:** <!-- e.g. one sentence on why this company, only when the posting supports it -->
+- **Avoid:** <!-- phrasings you never want in a letter -->
+
 ## Emphasis
 
 - **Emphasize:** <!-- skills or experiences to foreground -->

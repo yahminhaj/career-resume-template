@@ -16,8 +16,8 @@ non-negotiable rules below.
 | `career-history.md` | **Facts.** Everything the person has done, with caveats and corrections. | Source of truth. Append and refine; never delete substantive history. |
 | `profile.md` | **Presentation.** Targets, positioning, preferences, claim limits, repository settings. | Shapes emphasis, length, and tone. Never changes or restates facts. |
 | `resume.tex`, `resume.pdf` | **The primary résumé**, a selection from the history. | **Protected.** See rule 1. |
-| `applications/<company>-<role>/` | One folder per targeted application. | Never reuse or overwrite a folder. Git-ignored by default. |
-| `docs/writing-standards.md` | How bullets are written and reviewed. | Read before writing or judging résumé content. |
+| `applications/<company>-<role>/` | One folder per targeted application: tailored résumé, cover letter, and notes. | Never reuse or overwrite a folder. Git-ignored by default. |
+| `docs/writing-standards.md` | How bullets and cover letters are written and reviewed. | Read before writing or judging résumé or cover-letter content. |
 | `docs/latex-template.md` | The résumé's LaTeX commands, layout, and known log messages. | Read before editing a `.tex` file. |
 | `scripts/` | Optional helpers: build, new application, framework sync. | Python 3 standard library. Every workflow also works by hand. |
 | `scripts/job_search/` | The optional job search: find, record, track, and the submit guard. | Read `docs/job-search.md` first. |
@@ -32,11 +32,11 @@ fictional; never mix it into real files.
 
 1. **The primary résumé changes only when the person explicitly asks to change it.** That means a
    direct request about the content or design of `resume.tex`. Updating the history, auditing,
-   building, tailoring, or syncing the framework is not such a request. Never overwrite
-   `resume.pdf` as a side effect: check builds go to `build/`.
+   building, tailoring, writing a cover letter, or syncing the framework is not such a request.
+   Never overwrite `resume.pdf` as a side effect: check builds go to `build/`.
 2. **Never invent anything.** No made-up skills, metrics, responsibilities, titles, dates,
    employers, credentials, or outcomes. If it isn't in `career-history.md` or stated by the person
-   in this session, it doesn't go on a résumé or an application form.
+   in this session, it doesn't go on a résumé, a cover letter, or an application form.
 3. **Keep claims honest.**
    - Separate **individual** contributions from **team** outcomes, following each entry's attribution.
    - Never imply that someone built, shipped, or led something when their part was support, inputs,
@@ -84,6 +84,15 @@ Follow `docs/writing-standards.md`, then the person's preferences in `profile.md
 with a strong verb, state what the person did and how, end with a verified result or purpose, keep
 one accomplishment per bullet, and cut anything that reads like a duty list or generic AI prose.
 
+## Writing cover letters
+
+Follow the cover-letter section of `docs/writing-standards.md`, then `profile.md`. A letter is
+for one posting. Use `career-history.md` for facts and contact details, the résumé prepared for
+that application so the letter does not contradict it, and `tailoring-notes.md` when it exists
+so genuine gaps stay unclaimed. Save the letter in the application folder. First person is
+correct in a letter. Do not invent company details, a hiring manager's name, or a qualification
+the history does not support.
+
 Edit content inside the existing LaTeX commands. Don't change fonts, margins, spacing, commands,
 or section order unless asked. If the person imported their own résumé, follow its conventions.
 Escape `% & $ # _ { } ~ ^ \` in content. Employers, titles, and dates are never adjusted to fit.
@@ -115,6 +124,7 @@ skill; otherwise read `.claude/skills/<name>/SKILL.md` directly.
 | **career-update** | "Add what I did this week to my career history." · "What's missing from my history?" | Turn raw notes into structured, deduplicated, tagged entries and list open questions. Or review the history for gaps that need the person's input. **Don't touch the résumé.** |
 | **resume-update** | "Update my résumé with the new accomplishment." | Explicit requests only. Select from the history, edit `resume.tex`, keep length and format, check, then write the PDF. |
 | **resume-tailor** | "Tailor my résumé to this job description: …" | Create a new `applications/` folder with the job description, tailored résumé, PDF, and notes on matches and genuine gaps. The primary résumé stays byte-for-byte unchanged. |
+| **cover-letter** | "Write a cover letter for this job: …" | Draft a letter for one application from the posting, the history, the profile, and that application's résumé and notes. Save it in the application folder with a claim map. Never invent qualifications, submit, or send it. If a posting or form asks for a cover letter and the person has not asked for one, prompt them and write it only after they agree. |
 | **resume-audit** | "Review my résumé." · "Fact-check my résumé." | Check every claim against the history, then quality, consistency, ATS readability, and confidentiality. **Read-only.** No ATS scores or guarantees. |
 | **career-gap-analysis** | "What am I missing for senior research engineer roles?" | Separate underrepresented skills from knowledge gaps and experience gaps, and recommend next steps. |
 | **job-search** | "Find me new jobs and fill in the best three." · "Fill in this one: …" · "I submitted those." | Find and judge postings, fill in forms and stop before submitting, then track them. See "Applying to jobs". |
@@ -131,6 +141,8 @@ Optional, and set up with `docs/agent-setup.md`. The steps are in the **job-sear
 - **Never work around the submit guard** or a site's bot check. Fill in forms only in Claude Code, where the
   guard runs.
 - Rules 2, 3 and 4 above cover form answers too. A blank saved answer means unknown: ask.
+- If the posting or the form asks for a cover letter, prompt the person and ask whether they want
+  one written. Draft it only after they agree, and fill in the field only after they approve the text.
 - Call an application submitted only after a confirmation page, an email receipt, or the person's word.
 
 ### Onboarding
