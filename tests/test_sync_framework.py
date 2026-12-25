@@ -98,7 +98,8 @@ class ProtectionTests(SyncTestCase):
            "framework-lock.json", "LICENSE", "applications/acme/resume.tex", "Private/a.md",
            "examples/x.md", ".git/config", ".GIT/hooks/x", ".env", ".env.local", "a/.env.prod",
            "notes.local.md", "docs/Notes.LOCAL.md", ".claude/settings.json",
-           ".claude/Settings.local.json", "docs/../resume.tex", "/etc/passwd", "../outside.md",
+           ".claude/Settings.local.json", ".cursor/hooks.json", ".cursor/mcp.json",
+           ".codex/hooks.json", ".codex/config.toml", "docs/../resume.tex", "/etc/passwd", "../outside.md",
            "docs\\..\\resume.tex", "C:/x.md", "docs/*.md", "scripts//../../x"]
 
     def test_protected_paths_refused_in_shared_and_review(self):
