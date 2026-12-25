@@ -1,6 +1,6 @@
 {
   // Live résumé preview with LaTeX Workshop (VS Code and Cursor).
-  // Requires a LaTeX distribution: see docs/getting-started.md.
+  // Requires a LaTeX distribution: see docs/setup/getting-started.md.
 
   // Rebuild whenever a .tex file changes on disk, including edits made by an AI agent.
   "latex-workshop.latex.autoBuild.run": "onFileChange",

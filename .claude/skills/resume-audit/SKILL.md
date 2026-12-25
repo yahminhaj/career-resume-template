@@ -38,7 +38,7 @@ history or a Corrections entry). Check:
 
 ## Pass 2: quality
 
-Bullet style is defined in `docs/writing-standards.md`; judge against it rather than a
+Bullet style is defined in `docs/resume/writing-standards.md`; judge against it rather than a
 private checklist. Also look for strong history entries missing from the résumé (especially
 ones relevant to `profile.md` Targets) and outdated positioning.
 
@@ -46,7 +46,7 @@ ones relevant to `profile.md` Targets) and outdated positioning.
 
 Page count versus `profile.md`; inconsistent dates, punctuation, or tense; non-standard
 headings, multi-column layouts, text in images; text-extraction order and `--text` output
-from the build script; overfull boxes. See `docs/latex-template.md` for known harmless log lines.
+from the build script; overfull boxes. See `docs/resume/latex-template.md` for known harmless log lines.
 
 ## Report
 

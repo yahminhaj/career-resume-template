@@ -12,7 +12,7 @@ import re
 import subprocess
 import sys
 
-from common import STATE, norm, plugin, tracker_path
+from common import CORE, STATE, norm, tracker_path
 
 MARK = "## My notes"
 SENT = ("Submitted", "Assessment", "Interview", "Offer", "Rejected", "Ghosted")
@@ -43,7 +43,7 @@ def take_statuses(tracker, folder):
         want = prop(path.read_text(encoding="utf-8"), "set_status") if path.exists() else ""
         if not want or want == row["status"]:
             continue
-        command = [sys.executable, str(plugin() / "tracker/scripts/tracker_csv.py"), "--file", str(tracker), "update",
+        command = [sys.executable, str(CORE / "tracker_csv.py"), "--file", str(tracker), "update",
                    "--company", row["company"], "--req-id", row["req_id"], "--role", row["role"], "--status", want]
         if want == "Submitted":
             notes = " | ".join(n for n in (row["notes"], "marked as submitted in the notes") if n)

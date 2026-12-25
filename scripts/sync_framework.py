@@ -8,7 +8,7 @@ One-way only: upstream -> this repository. Nothing here ever copies files up.
     python3 scripts/sync_framework.py apply [--take FILE ...] [--source PATH]
 
 For a copy that predates this script, run a framework checkout's script with --root (see
-docs/framework-updates.md).
+docs/setup/framework-updates.md).
 
 ``framework.json`` (from the source) lists the shared files explicitly. For each one the script
 compares three versions: the last synced one (``framework-lock.json``), the local one, and the
@@ -92,6 +92,10 @@ def is_protected(rel):
         return True
     if len(low) == 2 and low[0] == ".claude":
         return low[1].startswith("settings") and low[1].endswith(".json")
+    if len(low) == 2 and low[0] == ".cursor" and low[1] in ("hooks.json", "mcp.json"):
+        return True
+    if len(low) == 2 and low[0] == ".codex" and low[1] in ("hooks.json", "config.toml"):
+        return True
     return False
 
 

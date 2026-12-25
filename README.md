@@ -1,145 +1,100 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Career Resume Template: my work history in Markdown, a LaTeX résumé, and AI coding agents that keep the two in sync." width="100%">
+  <img src="assets/banner.svg" alt="Career Resume Template: your work history in Markdown, a LaTeX résumé, and AI coding agents that keep them in sync." width="100%">
 </p>
 
 # Career Resume Template
 
-A repo where your **entire** work history lives in a Markdown file, and an AI agent uses it to write
-your résumé, find jobs, fill in applications and keep track of them. You check everything and press
-Submit yourself.
+Keep your full career history in one Markdown file, and let an AI coding agent turn it into
+honest résumés, cover letters, and pre-filled job applications — while you review everything and
+press Submit yourself.
 
-It's just Markdown, LaTeX and a few Python scripts. No server and no API keys.
+Everything runs locally with Markdown, LaTeX, and standard-library Python. No server, no API keys,
+and no external job-search plugin required.
 
-## Set it up with your AI agent
+## Quick start
 
-Paste this into Claude Code. Codex, Cursor and others work too, for everything except filling in forms:
+Paste this into Claude Code, Cursor, or Codex:
 
 ```text
 Set up https://github.com/yahminhaj/career-resume-template for me.
-Read docs/agent-setup.md in that repo and follow it step by step.
+Read docs/setup/agent-setup.md and follow it step by step.
 ```
 
-The agent makes you a **private** copy, interviews you about your work, builds the résumé, and sets up the
-job search if you want it. Prefer to do it by hand? See [docs/getting-started.md](docs/getting-started.md).
+The agent creates a **private** copy for you, interviews you about your work, builds your résumé,
+and optionally sets up the local job search. Prefer manual setup? See
+[docs/setup/getting-started.md](docs/setup/getting-started.md).
 
-## How it works
+## How each part works
 
-```mermaid
-flowchart LR
-    H["career-history.md<br/>everything you've done"] --> R["resume.tex<br/>one page"]
-    P["profile.md<br/>your goals and style"] --> R
-    P --> F["Find jobs<br/>public job boards"]
-    F --> J["Judge the fit<br/>honestly"]
-    J --> A["Fill in the form<br/>separate Chrome window"]
-    R --> A
-    A --> Y["You check it<br/>and submit"]
-    Y --> T["Tracker and notes"]
-```
-
-1. **Tell it what you did.** The agent adds it to `career-history.md` with the numbers, who did what, and
-   what's confidential. Nothing gets lost because it didn't fit on a page.
-2. **Get a résumé.** `resume.tex` is a short pick from that history. The agent can also make a tailored
-   copy for one job.
-3. **Find jobs.** It reads public job boards, filters by your titles, places and pay, and tells you which
-   ones are a real match and which are long shots.
-4. **Fill in applications.** It fills in the form from your saved answers, then stops.
-5. **Submit and track.** You check it and submit. Every application lands in `tracker.csv` and in notes you
-   can browse in Obsidian.
-
-## Best way to record your history: talk
-
-Turn on voice mode in your agent and just tell it about your work, like you'd tell a friend. You'll give
-more vivid detail out loud than you would typing, and the agent asks follow-up questions, so the important
-stuff gets recorded: the numbers, what was hard, and which part was yours. It all goes into
-`career-history.md`, ready for every résumé and application later.
-
-In Claude Code, type `/voice` to turn it on, hold <kbd>Space</kbd> while you talk, then press Enter to send.
-Start with: *"Interview me about my last job, one question at a time, and add it to my career history."* The
-agent replies in text. [More tips](docs/career-history-guide.md#talk-instead-of-typing)
+| Feature | What it does | Guide |
+|---|---|---|
+| **Career history & résumé** | Record everything you've done in `career-history.md`, style it with `profile.md`, and compile a clean one-page LaTeX résumé (`resume.tex`). | [docs/resume/README.md](docs/resume/README.md) |
+| **Tailoring & cover letters** | Target a specific posting in its own `applications/<company>-<role>/` folder with a tailored résumé, cover letter, and fact-checked notes — without touching your main résumé. | [docs/resume/README.md](docs/resume/README.md) |
+| **Job search & form filling** | Scan public job boards, filter against your rules, fill application forms in a separate Chrome window through a hard submit guard, and track replies in CSV, Obsidian, and Gmail. | [docs/job-search/README.md](docs/job-search/README.md) |
+| **Agent skills** | Eight reusable workflows (`/career-update`, `/resume-update`, `/resume-tailor`, `/cover-letter`, `/resume-audit`, `/career-gap-analysis`, `/resume-build`, `/job-search`) discovered natively by Claude Code, Cursor, and Codex. | [docs/skills/README.md](docs/skills/README.md) |
+| **Scripts & automation** | Standard-library Python helpers for LaTeX builds, application folders, framework updates, job discovery, guarded browser filling, and tracking. | [scripts/README.md](scripts/README.md) |
 
 ## What you can say
 
 | You say | What happens |
 |---|---|
-| "Add what I did this week to my career history: …" | A new entry, with questions about anything unclear |
-| "Update my résumé with my latest work." | The main résumé changes, only when you ask |
-| "Tailor my résumé to this job: …" | A separate copy in `applications/` |
-| "Write a cover letter for this job: …" | A letter from your history, profile, and that application |
-| "Fact-check my résumé." | Every claim compared with your history |
-| "What am I missing for senior roles?" | Skills to show, learn or get experience in |
-| "Find me new jobs and fill in the best three." | Forms filled in and waiting for you |
-| "Fill in this one: *link*" | The same, for a job you found |
-| "I submitted those. Any replies?" | Tracker updated, and email checked if you connected Gmail |
+| "Add what I did this week to my career history: …" | Structured, deduplicated entry with status tags and follow-up questions |
+| "Update my résumé with my latest work." | Updates `resume.tex` and builds `resume.pdf` (only when you ask) |
+| "Tailor my résumé to this job: …" | New folder under `applications/` with tailored PDF and gap notes |
+| "Write a cover letter for this job: …" | Drafts `cover-letter.md` + claim map in the application folder |
+| "Fact-check my résumé." | Compares every bullet, number, and date against `career-history.md` |
+| "What am I missing for senior roles?" | Separates missing visibility from real knowledge or experience gaps |
+| "Find me new jobs and fill in the best three." | Scans, filters, fills forms in a dedicated Chrome window, and stops at Submit |
+| "I submitted those. Any replies?" | Updates your tracker and checks read-only Gmail if connected |
 
-## Keep track of your applications
+**Tip:** Turn on voice mode (`/voice` in Claude Code) and talk through your past roles like you'd
+tell a friend. The agent asks for numbers, baselines, and what part was yours, then writes clean
+entries into `career-history.md`.
 
-Connect these two once and the agent can tell you what happened after you applied:
+## Safety rules
 
-- **Obsidian** shows every application with its status, pay and link. Open your job search folder as a vault
-  and start at `Home.md`.
-- **Gmail** lets the agent spot replies. Connect it in Claude under Settings → Connectors, then say "Check my
-  email for replies." It only searches and reads.
+- **Never invents facts.** Nothing enters a résumé, cover letter, or form unless it is in
+  `career-history.md` or stated by you in the session.
+- **Never submits.** A submit guard blocks Submit buttons, consent/signature boxes, Enter, and
+  click-scripts — both inside the cross-agent `browser_fill.py` CLI and via native hooks for
+  Claude Code, Cursor, and Codex. You always review and press Submit.
+- **Leaves sensitive steps to you:** passwords, sign-ins, 2FA codes, CAPTCHAs, IDs, SSN, DOB,
+  and legal agreements.
+- **Protects confidential work.** `[confidential]` stays in your history and never leaves it.
 
-The steps are in the [setup guide](docs/agent-setup.md#7-connect-gmail-and-obsidian).
+Full operating rules live in [AGENTS.md](AGENTS.md).
 
-## The rules it follows
-
-- **It never makes things up.** If it isn't in your history, it doesn't go on a résumé, a cover letter, or a form.
-- **It never submits.** In Claude Code, a [guard](docs/job-search.md#why-it-cant-submit-for-you) also blocks
-  submit buttons, signatures and consent boxes. It's a safety net, so still check every form.
-- **It leaves the sensitive parts to you:** passwords, codes, CAPTCHAs, ID checks and legal agreements.
-- **It keeps confidential work out.** Anything you mark `[confidential]` stays in your history.
-
-The full list is in [AGENTS.md](AGENTS.md).
-
-## What you need
-
-| For | You need |
-|---|---|
-| The history and résumé | Git, Python 3.9+ and an AI coding agent. A LaTeX engine to build the PDF, or use Overleaf |
-| Filling in forms (optional) | Claude Code, Chrome, Node.js 20.19+ and the free [job-agent plugin](https://github.com/azizu06/job-agent) by Aziz Umarov. Tested on macOS |
-
-**Which agent?** Any agent can do the history, résumé, job finding and tracking. Only Claude Code fills in forms,
-because the guard that stops it from submitting only runs there.
-[More on that](docs/job-search.md#which-agents-can-do-what).
-
-## What's in here
+## Repository layout
 
 ```text
-career-history.md     everything you've done (the facts)
-profile.md            your goals, style and limits
-resume.tex            the résumé
-applications/         tailored résumés (not in Git)
-AGENTS.md             the rules every agent follows
-.claude/skills/       step-by-step instructions for each task
-scripts/              résumé builder, updater and job_search/
-docs/                 the guides
-examples/             a made-up person, Jordan Rivera
+career-history.md      Your full professional record (the source of truth)
+profile.md             Your targets, tone, claim limits, and settings
+resume.tex             Your primary one-page LaTeX résumé
+applications/          Per-job tailored résumés, cover letters, and notes (git-ignored)
+AGENTS.md / CLAUDE.md  Rules every AI agent follows
+.claude/skills/        The 8 agent workflows (symlinked at .agents/skills/)
+docs/                  Feature READMEs and guides (setup, resume, job-search, skills)
+scripts/               Python helpers (résumé build, framework sync, self-contained job search)
+examples/              Fictional sample person (Jordan Rivera) to try workflows safely
+tests/                 Automated test suite (python3 -m unittest discover -s tests)
 ```
 
-Your job search settings, form answers and tracker live outside the repo, in `~/.job-agent` and a folder
-you choose.
+Personal job-search settings, standing form answers, the dedicated Chrome profile, and your
+tracker vault live **outside** this repo in `~/.job-agent/` and a folder you choose.
 
 <p align="center">
-  <a href="examples/resume.example.pdf"><img src="assets/resume-preview.png" alt="Page 1 of the example résumé for the fictional Jordan Rivera: a one-page single-column layout with Education, Technical Skills, Work Experience, and Projects." width="520"></a>
+  <a href="examples/resume.example.pdf"><img src="assets/resume-preview.png" alt="Page 1 of the example résumé for the fictional Jordan Rivera" width="520"></a>
 </p>
 
-## Guides
+## Requirements
 
-- [Setup for AI agents](docs/agent-setup.md) and [setup by hand](docs/getting-started.md)
-- [The job search](docs/job-search.md) and [filling in forms](docs/application-forms.md)
-- [Writing the career history](docs/career-history-guide.md), [writing standards](docs/writing-standards.md)
-  and [the LaTeX layout](docs/latex-template.md)
-- [All the skills](docs/skills.md) and [which agents work](docs/agent-compatibility.md)
-- [Getting updates](docs/framework-updates.md) and [privacy](docs/privacy.md)
+| For | Needed |
+|---|---|
+| History, résumé, cover letters | Git, Python 3.9+, any AI coding agent, and a LaTeX engine (or Overleaf) |
+| Job search & guarded form filling | Add Google Chrome (works in Claude Code, Cursor, Codex, and other agents via `browser_fill.py`; optional MCP mode uses Node.js 20.19+) |
 
-## Privacy
+## Privacy & License
 
-Keep your copy **private**: it holds your real work history. Even there, leave out employer secrets. Your
-AI agent may send what it reads to its provider. More in [docs/privacy.md](docs/privacy.md).
-
-## License
-
-[MIT](LICENSE). The résumé layout builds on templates by Jake Gutierrez and Sourabh Bajaj, and the job
-search on the job-agent plugin; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Want to help? See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Keep your personal copy **private** — see [docs/setup/privacy.md](docs/setup/privacy.md).
+MIT licensed ([LICENSE](LICENSE)); third-party credits in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).

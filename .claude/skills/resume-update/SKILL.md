@@ -8,7 +8,7 @@ license: MIT
 
 The primary résumé (`resume.tex`, `resume.pdf`) changes **only** on an explicit request to
 change it. Read `profile.md`'s **Repository Settings** (protection, tracked PDF, build notes)
-first. Style rules for bullets are in `docs/writing-standards.md`; follow them, don't copy them.
+first. Style rules for bullets are in `docs/resume/writing-standards.md`; follow them, don't copy them.
 
 ## Steps
 

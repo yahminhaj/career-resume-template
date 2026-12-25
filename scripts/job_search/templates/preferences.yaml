@@ -43,7 +43,7 @@ caps:
   per_company_default: 3
   best_per_company: 2
 tailoring:
-  coverage_target: 0      # this repository's own résumé build is used, not the plugin's keyword gate
+  coverage_target: 0      # this repository's own résumé build is used
 python_cmd: python3
 master_resume: "{{RESUME}}"
 resume_format: latex

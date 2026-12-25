@@ -66,9 +66,15 @@ SOFTWARE.
 
 ## azizu06/job-agent
 
-The optional job search calls the [job-agent plugin](https://github.com/azizu06/job-agent), which is
-installed separately and not included here. The settings files in `scripts/job_search/templates/` follow
-the format of its example files.
+The self-contained job-search pipeline in `scripts/job_search/core/` (`prefs_yaml.py`,
+`posting_time.py`, `gate.py`, `apply_queue.py`, `tracker_csv.py`, `mock_inbox.py`,
+`sync_status.py`, `run_state.py`, `notify.py`, `writecheck.py`), `scripts/job_search/browser/`
+(`launch_chrome.py`, `upload_guard.py`), the template files in `scripts/job_search/templates/`,
+and the ATS and written-answer reference guides (`docs/job-search/application-forms.md`,
+`docs/resume/written-answers.md`) include code and documentation adapted from
+[azizu06/job-agent](https://github.com/azizu06/job-agent) under the MIT License below.
+Auto-submit, everyday-Chrome attachment, and credential/SMS automation from that project are
+intentionally excluded here.
 
 ```text
 MIT License

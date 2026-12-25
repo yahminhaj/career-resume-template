@@ -28,7 +28,7 @@ for the saved analysis.
    claims listed under **Corrections and Superseded Claims** as evidence.
 4. **Recommend actions**, prioritized by the user's goals and by effort versus impact:
    - Résumé changes for underrepresented items (point to the IDs; wording follows
-     `docs/writing-standards.md`). Suggest only; don't edit `resume.tex`.
+     `docs/resume/writing-standards.md`). Suggest only; don't edit `resume.tex`.
    - Concrete projects, at work or personal, that would create real evidence
    - Learning resources: prefer well-known, stable sources (official documentation,
      established courses, or books). Don't invent titles or URLs; if you aren't sure a

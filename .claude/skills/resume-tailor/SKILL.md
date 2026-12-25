@@ -35,7 +35,7 @@ person what you found.
 6. **Select and rewrite** in the folder's `resume.tex`, keeping its preamble and macros.
    Adjust emphasis, order, and terminology only where the fact supports it. Employment facts
    (employer, title, dates) are never altered. Keep `[confidential]` and `[internal-ok]`
-   material out. Bullet style is in `docs/writing-standards.md`.
+   material out. Bullet style is in `docs/resume/writing-standards.md`.
 7. **Record** decisions in `tailoring-notes.md`. Unsupported or missing qualifications go under
    "Unsupported or missing qualifications"; they are never claimed.
 8. **Compile:** `python3 scripts/build_resume.py applications/<name>/resume.tex --write`,
@@ -74,4 +74,4 @@ The script creates this file empty; fill in every section before you finish.
 - **Once a version has been submitted**, keep it as is and make a new suffixed folder
   (`...-2`) for changes. Ask if you're unsure whether it was sent.
 
-`applications/` is git-ignored by default; see `docs/privacy.md` for tracking it.
+`applications/` is git-ignored by default; see `docs/setup/privacy.md` for tracking it.

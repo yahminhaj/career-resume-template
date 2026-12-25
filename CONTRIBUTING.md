@@ -9,7 +9,7 @@ instructions. Contributions should keep it that way.
   education, design, research, trades, public sector), or an A4 or two-page variant.
 - **Skills:** clearer steps, better checks, or a new workflow (see "Maybe later" in the README).
   Keep skills as portable Markdown and follow the [Agent Skills specification](https://agentskills.io/specification).
-- **Compatibility:** corrections or additions to [docs/agent-compatibility.md](docs/agent-compatibility.md).
+- **Compatibility:** corrections or additions to [docs/setup/agent-compatibility.md](docs/setup/agent-compatibility.md).
   **Please link the official documentation** or describe how you tested it.
 - **Documentation:** fixes, clarifications, and troubleshooting entries.
 
@@ -18,13 +18,14 @@ instructions. Contributions should keep it that way.
 1. **No real personal data.** Use fictional people and organizations and `example.com`
    addresses. Never contribute from your personal career repository. Use a clean fork of the template.
 2. **No new mandatory dependencies.** No required runtimes, services, API keys, or paid tools.
-   Optional helpers must degrade gracefully. The job search may need Claude Code, Chrome, Node.js and
-   the job-agent plugin, because it is optional; the résumé workflows may not.
+   Optional helpers must degrade gracefully. The optional job search uses Google Chrome (and
+   optionally Node.js for MCP browser mode); the résumé workflows may not require them.
 3. **Agent-agnostic first.** Anything a skill does must also be described in `AGENTS.md`.
    Scripts are conveniences: Python 3.9+, standard library only, and every workflow must also
    work by hand.
 4. **The agent never submits an application.** Don't add an option to. Changes to
-   `scripts/job_search/submit_guard.py` need a test, and any error must still block the action.
+   `scripts/job_search/browser/submit_guard.py` or `scripts/job_search/browser/browser_fill.py`
+   need tests, and any error must still block the action.
 5. **Don't overclaim.** Only document compatibility you can source or have tested.
 
 ## Checklist before opening a pull request

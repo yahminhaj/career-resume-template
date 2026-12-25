@@ -31,7 +31,7 @@ Repeat three themes: production serving, evaluation rigor, and standards the tea
 
 ## Writing Preferences
 
-- **Style:** Plain and specific; past tense for completed work; no first person.
+- **Style:** Plain and specific; past tense for completed work; no first person in résumé bullets (first person is fine in cover letters).
 - **Preferred terms:** "machine learning" over "AI" unless a job description uses "AI";
   "clinicians" rather than "end users" for healthcare roles
 - **Avoid:** "spearheaded", "synergy", "rockstar", "passionate"

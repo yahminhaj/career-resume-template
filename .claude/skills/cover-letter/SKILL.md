@@ -8,7 +8,7 @@ license: MIT
 
 Write an honest cover letter for one opportunity. Facts come from `career-history.md`.
 Presentation comes from `profile.md` and the cover-letter rules in
-`docs/writing-standards.md`. The root `resume.tex` and `resume.pdf` are never modified.
+`docs/resume/writing-standards.md`. The root `resume.tex` and `resume.pdf` are never modified.
 Read `profile.md`'s **Repository Settings**, **Writing Preferences**, **Claim Limits**,
 **Constraints**, and any **Cover Letter Preferences** first.
 
@@ -36,7 +36,7 @@ Use every source that exists. Do not invent a fact because a source is missing.
 | `profile.md` | Positioning, preferred terms, claim limits, tone, length |
 | `applications/<folder>/resume.tex` if present, otherwise `resume.tex` | What this application already emphasizes. The letter must not contradict it |
 | `applications/<folder>/tailoring-notes.md` if present | Requirement mapping, genuine gaps, softened wording. Gaps stay unclaimed |
-| `docs/writing-standards.md` | Accuracy, numbers, and cover-letter prose |
+| `docs/resume/writing-standards.md` | Accuracy, numbers, and cover-letter prose |
 
 Do not read `~/.job-agent/` or vault notes unless the person asks. Never state current pay.
 Do not use `[confidential]` or `[internal-ok]` material. Use a `[public]` entry freely. For an
@@ -68,7 +68,7 @@ letter, unless the person already cleared that material for this application. Ch
    this application when they fit; pull a stronger history entry only when it is cleared for
    outside use. Never infer proficiency from adjacent experience. Leave genuine gaps out of
    the letter and record them in the notes.
-7. **Write** `cover-letter.md` in that folder, following `docs/writing-standards.md`. First
+7. **Write** `cover-letter.md` in that folder, following `docs/resume/writing-standards.md`. First
    person is correct here. Contact details come from the history. Show only the contact items
    `profile.md` says to show when that field is set. Address a named person only when the
    posting or the person gives the name; otherwise use `Dear Hiring Manager,`. Do not invent
@@ -79,6 +79,8 @@ letter, unless the person already cleared that material for this application. Ch
 9. **Read the letter back** against the history, the résumé for this application, `Claim
    Limits`, and the posting. Soften or cut anything the history does not support. Keep it
    within the length in the writing standards, or the limit the posting or `profile.md` sets.
+   Optionally run `python3 scripts/job_search/core/writecheck.py check <cover-letter.md>`
+   (and see `docs/resume/written-answers.md`) to catch dashes, curly quotes, or AI filler.
 10. **Confirm the root files are unchanged:** re-run the checksums from step 1 and compare.
 11. **Summarize:** the folder, which accomplishments the letter uses (by ID), gaps left out,
     claims softened, open questions (missing contact details, unclear disclosure, no hiring
@@ -151,7 +153,7 @@ interview.
 - If the folder already has a cover letter and the request is only to write one, ask whether
   to revise that letter or keep it and start a new version.
 
-`applications/` is git-ignored by default; see `docs/privacy.md` for tracking it.
+`applications/` is git-ignored by default; see `docs/setup/privacy.md` for tracking it.
 
 ## Don't
 

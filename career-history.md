@@ -7,9 +7,9 @@
 > - Fill in what you know. Every field is optional; `TODO`, `unknown`, and `To be added` all
 >   mean "unresolved" and are never filled by guessing.
 > - A [fully populated fictional example](https://github.com/yahminhaj/career-resume-template/blob/main/examples/career-history.example.md)
->   and [`docs/career-history-guide.md`](docs/career-history-guide.md) show what good looks like.
+>   and [`docs/resume/career-history-guide.md`](docs/resume/career-history-guide.md) show what good looks like.
 > - **Do not store employer secrets**, proprietary code, credentials, or restricted metrics.
->   See [`docs/privacy.md`](docs/privacy.md).
+>   See [`docs/setup/privacy.md`](docs/setup/privacy.md).
 
 <!--
 STATUS TAGS (on entries, fields, or single numbers)
