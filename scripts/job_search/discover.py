@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find jobs on public job boards and write a scan file for the job-agent plugin.
+"""Find jobs on public job boards and write a scan file for core/gate.py.
 
   discover.py boards                      collect company boards from the SimplifyJobs list (run once)
   discover.py scan [--limit 25] [--all]   fetch, filter, check each posting, write state/scan-*.json
@@ -24,7 +24,7 @@ import urllib.request
 import urllib.robotparser
 from pathlib import Path
 
-from common import HOME, PREFS, STATE, plugin_modules
+from common import HOME, PREFS, STATE, core_modules
 
 UA = {"User-Agent": "job-search-helper/1.0"}
 UTC = dt.timezone.utc
@@ -292,7 +292,7 @@ def load(path, default):
 
 
 def scan(args):
-    gate, prefs_yaml, tracker_csv = plugin_modules()
+    gate, prefs_yaml, tracker_csv = core_modules()
     prefs = prefs_yaml.load(PREFS)
     if not prefs.get("target_roles") or not (prefs.get("locations") or prefs.get("remote_ok")):
         sys.exit(f"Fill in target_roles and locations in {PREFS} first.")

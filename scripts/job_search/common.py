@@ -1,10 +1,13 @@
-"""Paths and small helpers shared by the job search scripts. Standard library only."""
+"""Paths and small helpers shared by the job-search scripts. Standard library only."""
 
-import glob
 import os
 import re
 import sys
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CORE = HERE / "core"
+BROWSER = HERE / "browser"
 
 HOME = Path(os.environ.get("JOB_AGENT_HOME") or Path.home() / ".job-agent").expanduser()
 STATE = HOME / "state"
@@ -15,28 +18,10 @@ def norm(text):
     return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
 
 
-def plugin():
-    """Folder of the job-agent plugin's skills: $JOB_AGENT_PLUGIN, Claude Code's cache, or a clone."""
-    def version(path):
-        return [int(x) if x.isdigit() else 0 for x in Path(path).parent.name.split(".")]
-
-    options = []
-    if os.environ.get("JOB_AGENT_PLUGIN"):
-        options.append(Path(os.environ["JOB_AGENT_PLUGIN"]).expanduser() / "skills")
-    cache = str(Path.home() / ".claude/plugins/cache/job-agent/job-agent/*/skills")
-    options += [Path(p) for p in sorted(glob.glob(cache), key=version, reverse=True)]
-    options.append(HOME / "plugin" / "skills")
-    for path in options:
-        if (path / "tracker/scripts/tracker_csv.py").exists():
-            return path
-    sys.exit("The job-agent plugin was not found. See docs/agent-setup.md, step 5.")
-
-
-def plugin_modules():
-    """The plugin's filter, settings reader and tracker, used as they are."""
-    skills = plugin()
-    for name in ("job-gate", "tracker"):
-        sys.path.insert(0, str(skills / name / "scripts"))
+def core_modules():
+    """Return this repository's built-in filter, YAML reader, and tracker modules."""
+    if str(CORE) not in sys.path:
+        sys.path.insert(0, str(CORE))
     import gate
     import prefs_yaml
     import tracker_csv
