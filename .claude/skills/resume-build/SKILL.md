@@ -26,7 +26,7 @@ Options: `--max-pages N` (default 1), `--engine NAME`, `--text` (print extracted
   usual engine built it (name one with `--engine` to accept another). It lists checks it skipped. Use
   it only when the user wants the PDF updated (and for the primary résumé, only inside the
   `resume-update` workflow).
-- `docs/latex-template.md` lists packages and the log messages that are known and harmless.
+- `docs/resume/latex-template.md` lists packages and the log messages that are known and harmless.
 
 ## Fallback: by hand
 
@@ -36,7 +36,7 @@ Options: `--max-pages N` (default 1), `--engine NAME`, `--text` (print extracted
    (twice), `xelatex`, `tectonic`.
 2. **Compile in a scratch directory** so the real PDF isn't replaced, e.g.
    `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build resume.tex`.
-   No engine? Stop, point to `docs/getting-started.md`, and suggest Overleaf.
+   No engine? Stop, point to `docs/setup/getting-started.md`, and suggest Overleaf.
    **Never install system packages without permission.**
 3. **Inspect the log** for errors, missing packages or fonts, and overfull `\hbox` warnings
    over about 5pt. Quote the lines.

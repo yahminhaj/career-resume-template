@@ -11,7 +11,7 @@ line. The three unused entries (QH-05, QH-07, OL-05), the details, and the confi
 stay here for tailored résumés, interview stories, performance reviews, and promotion packets.
 
 <!--
-Status tags (see docs/career-history-guide.md):
+Status tags (see docs/resume/career-history-guide.md):
   [verified]      Confirmed by evidence (doc, dashboard, review, offer letter)
   [reported]      Stated by Jordan from memory; not yet checked
   [estimate]      Approximate number; must be phrased as approximate ("about", "~")

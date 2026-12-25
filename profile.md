@@ -31,7 +31,7 @@
 
 ## Writing Preferences
 
-<!-- Bullet rules are in docs/writing-standards.md; add only what is personal. -->
+<!-- Bullet rules are in docs/resume/writing-standards.md; add only what is personal. -->
 
 - **Style:** <!-- e.g. plain, direct, past tense -->
 - **Preferred terms:** <!-- e.g. "machine learning" not "AI" -->
@@ -40,7 +40,7 @@
 
 ## Cover Letter Preferences
 
-<!-- Optional. Defaults are in docs/writing-standards.md. -->
+<!-- Optional. Defaults are in docs/resume/writing-standards.md. -->
 
 - **Length:** <!-- e.g. about 300 words, one page -->
 - **Greeting:** <!-- e.g. Dear Hiring Manager, unless the posting names someone -->

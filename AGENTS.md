@@ -17,10 +17,11 @@ non-negotiable rules below.
 | `profile.md` | **Presentation.** Targets, positioning, preferences, claim limits, repository settings. | Shapes emphasis, length, and tone. Never changes or restates facts. |
 | `resume.tex`, `resume.pdf` | **The primary résumé**, a selection from the history. | **Protected.** See rule 1. |
 | `applications/<company>-<role>/` | One folder per targeted application: tailored résumé, cover letter, and notes. | Never reuse or overwrite a folder. Git-ignored by default. |
-| `docs/writing-standards.md` | How bullets and cover letters are written and reviewed. | Read before writing or judging résumé or cover-letter content. |
-| `docs/latex-template.md` | The résumé's LaTeX commands, layout, and known log messages. | Read before editing a `.tex` file. |
+| `docs/resume/writing-standards.md` | How bullets and cover letters are written and reviewed. | Read before writing or judging résumé or cover-letter content. |
+| `docs/resume/written-answers.md` | How free-text form answers and cover-letter prose are checked. | Read before drafting written application answers. |
+| `docs/resume/latex-template.md` | The résumé's LaTeX commands, layout, and known log messages. | Read before editing a `.tex` file. |
 | `scripts/` | Optional helpers: build, new application, framework sync. | Python 3 standard library. Every workflow also works by hand. |
-| `scripts/job_search/` | The optional job search: find, record, track, and the submit guard. | Read `docs/job-search.md` first. |
+| `scripts/job_search/` | Self-contained job search: discover, filter, guarded browser fill, track. | Read `docs/job-search/README.md` first. |
 | `~/.job-agent/` and the vault folder | Job search settings, form answers, tracker and notes. | Personal. Outside the repository; never copy them in. |
 | `framework.json` | Which files are shared framework files. | See "Framework files" below. |
 
@@ -80,18 +81,18 @@ Batch the questions and keep them short.
 
 ## Writing résumé content
 
-Follow `docs/writing-standards.md`, then the person's preferences in `profile.md`. In short: start
+Follow `docs/resume/writing-standards.md`, then the person's preferences in `profile.md`. In short: start
 with a strong verb, state what the person did and how, end with a verified result or purpose, keep
 one accomplishment per bullet, and cut anything that reads like a duty list or generic AI prose.
 
 ## Writing cover letters
 
-Follow the cover-letter section of `docs/writing-standards.md`, then `profile.md`. A letter is
-for one posting. Use `career-history.md` for facts and contact details, the résumé prepared for
-that application so the letter does not contradict it, and `tailoring-notes.md` when it exists
-so genuine gaps stay unclaimed. Save the letter in the application folder. First person is
-correct in a letter. Do not invent company details, a hiring manager's name, or a qualification
-the history does not support.
+Follow the cover-letter section of `docs/resume/writing-standards.md` (and `docs/resume/written-answers.md`),
+then `profile.md`. A letter is for one posting. Use `career-history.md` for facts and contact
+details, the résumé prepared for that application so the letter does not contradict it, and
+`tailoring-notes.md` when it exists so genuine gaps stay unclaimed. Save the letter in the
+application folder. First person is correct in a letter. Do not invent company details, a hiring
+manager's name, or a qualification the history does not support.
 
 Edit content inside the existing LaTeX commands. Don't change fonts, margins, spacing, commands,
 or section order unless asked. If the person imported their own résumé, follow its conventions.
@@ -132,14 +133,16 @@ skill; otherwise read `.claude/skills/<name>/SKILL.md` directly.
 
 ### Applying to jobs
 
-Optional, and set up with `docs/agent-setup.md`. The steps are in the **job-search** skill.
+Optional, self-contained, and set up with `docs/setup/agent-setup.md`. Steps are in the
+**job-search** skill.
 
 - **The person submits every application.** Fill in the form, read every field back, stop, and say what to
   check. Being asked to "apply" means this, not pressing Submit.
 - **Leave to the person:** accounts, passwords, codes, CAPTCHAs, signatures, legal attestations, privacy
   agreements, government ID, Social Security number and date of birth.
-- **Never work around the submit guard** or a site's bot check. Fill in forms only in Claude Code, where the
-  guard runs.
+- **Never work around the submit guard** or a site's bot check. Fill in forms only through the
+  guarded `scripts/job_search/browser/browser_fill.py` CLI or the guarded `job-agent-dedicated`
+  MCP server (with hooks registered for Claude Code, Cursor, or Codex).
 - Rules 2, 3 and 4 above cover form answers too. A blank saved answer means unknown: ask.
 - If the posting or the form asks for a cover letter, prompt the person and ask whether they want
   one written. Draft it only after they agree, and fill in the field only after they approve the text.
@@ -158,7 +161,7 @@ Files listed under `shared` in `framework.json` come from the upstream template.
 (one that has `framework-lock.json`), don't edit them for personal preferences, because that blocks
 future updates: put preferences in `profile.md`. `python3 scripts/sync_framework.py check` reports
 available updates without changing anything; run `apply` only when the person asks. Nothing personal
-ever goes back to the public template. See `docs/framework-updates.md`.
+ever goes back to the public template. See `docs/setup/framework-updates.md`.
 
 ## End every session with a summary
 
