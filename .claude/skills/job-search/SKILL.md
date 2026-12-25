@@ -51,6 +51,9 @@ Use the primary résumé, or the `resume-tailor` skill when tailoring clearly he
 with the plugin's `apply-fill/scripts/upload_guard.py stamp --pdf … --out … -- <build command>`,
 then run its `check`. Upload only that file.
 
+If the form asks for a cover letter, draft it with the `cover-letter` skill and leave the draft
+for the person to review. Do not paste or upload it until they approve the text.
+
 ## Fill in the form
 
 1. Start the job search Chrome with the plugin's `job-setup/scripts/launch_chrome.py`. Open the form's

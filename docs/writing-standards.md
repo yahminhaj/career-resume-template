@@ -1,9 +1,12 @@
-# Résumé writing standards
+# Writing standards
 
-How to write and judge résumé content in this repository. Facts come from `career-history.md`;
-personal preferences in `profile.md` (length, terms, positioning) win over the defaults here. The
-accuracy rules are not defaults and can't be switched off. Examples use the template's fictional
-person, Jordan Rivera.
+How to write and judge résumé content, and cover letters, in this repository. Facts come from
+`career-history.md`; personal preferences in `profile.md` (length, terms, positioning) win over
+the defaults here. The accuracy rules are not defaults and can't be switched off. Examples use
+the template's fictional person, Jordan Rivera.
+
+Résumé bullets are covered first. Cover letters follow the same accuracy, number, and disclosure
+rules, then the prose rules in [Cover letters](#cover-letters).
 
 ## What a bullet does
 
@@ -87,3 +90,45 @@ Before finalizing a new or changed bullet:
 - [ ] A recruiter can follow it, and a technical hiring manager would respect it
 - [ ] It adds something no other bullet says
 - [ ] Nothing can be cut without losing meaning
+
+## Cover letters
+
+A cover letter is a short note for one posting. It is prose in the person's voice, not a second
+résumé. First person is correct. The accuracy rules above still apply: every claim traces to a
+history entry or to a fact the person stated, team outcomes stay team outcomes, estimates stay
+approximate, ongoing work is not described as finished, and `[confidential]` or `[internal-ok]`
+material stays out.
+
+- One page. About 250–400 words unless `profile.md` or the posting sets a different limit.
+- Open with the role, the company, and the recorded work that matches this posting. Skip
+  "I am writing to apply" and "I am the perfect fit".
+- Use two or three accomplishments. Tie each one to a requirement in the posting, and keep the
+  same scope, attribution, and numbers the history supports.
+- Do not restate the résumé as a list. Do not claim a gap is met. Leave a missing qualification
+  out of the letter and record it in the notes.
+- Company details come from the posting or from what the person provides. Do not invent a
+  mission, a product detail, or a referral.
+- Address a named hiring manager only when the posting or the person gives the name. Otherwise
+  use `Dear Hiring Manager,`.
+- Close with what the person wants to do in the role and a plain offer to talk.
+- Contact details come from `career-history.md`. When `profile.md` lists contact items to show,
+  show only those.
+- Write like the person describing their own work: direct, specific, natural. Cut the same
+  buzzwords and generated-sounding filler the résumé rules cut ("passionate", "results-driven",
+  "I am excited to leverage").
+- The letter must not contradict the résumé prepared for that application.
+
+| Instead of | Write |
+|---|---|
+| I am passionate about Fernway's mission and would be a perfect fit. | I am applying for the Senior ML Platform Engineer role. At Quillfield I own serving and evaluation for clinical models, including the work below. |
+| I leveraged cutting-edge ML to drive impact across the organization. | I rebuilt the triage model's serving path around a feature cache, which cut p95 latency from 820 ms to 310 ms. |
+| I closed a recall gap across 14 patient subgroups. | I designed the offline evaluation harness that scores the triage model across 14 patient subgroups. The team used that result to close a recall gap before release. |
+
+Before finalizing a cover letter:
+
+- [ ] Every factual sentence traces to a history entry or to a fact the person stated
+- [ ] Numbers, attribution, and completion status match the history
+- [ ] Nothing confidential, internal-only, or superseded appears
+- [ ] The letter matches the posting without copying its instructions
+- [ ] It does not contradict the résumé for that application
+- [ ] A hiring manager can tell which work is the person's and why it fits this role

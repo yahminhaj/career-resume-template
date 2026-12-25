@@ -1,6 +1,6 @@
 # Senior ML Platform Engineer: Fernway Energy (FICTIONAL EXAMPLE)
 
-> Fictional job description for trying the `resume-tailor` and `career-gap-analysis` workflows.
+> Fictional job description for trying the `resume-tailor`, `cover-letter`, and `career-gap-analysis` workflows.
 > Fernway Energy is not a real company.
 >
 > Try: _"Tailor my résumé to examples/job-description.example.md."_

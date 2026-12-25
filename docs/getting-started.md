@@ -144,6 +144,7 @@ After that, typical requests are:
 - "What's missing from my career history?"
 - "Update my main résumé with my latest accomplishments, keep it to one page, and check it."
 - "Tailor my résumé to this job description: …"
+- "Write a cover letter for this job description: …"
 - "Audit my résumé."
 
 See [skills.md](skills.md) for what each workflow does.

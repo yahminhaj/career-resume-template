@@ -45,5 +45,5 @@ If the guard refuses, the cursor isn't in the box. Do this before leaving the My
 
 - A CAPTCHA, a sign-in, a code, a signature or an identity check: record `Needs you: <reason>`.
 - A form that asks you to certify that you personally filled it in: don't fill it. Give the person the
-  answers. The same goes for employers that ask for no AI help with written answers.
+  answers. The same goes for employers that ask for no AI help with written answers, including a cover letter.
 - A site that refuses automated access: leave it to the person. Don't look for a way around it.

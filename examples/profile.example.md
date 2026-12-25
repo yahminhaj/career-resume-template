@@ -38,6 +38,14 @@ Repeat three themes: production serving, evaluation rigor, and standards the tea
 - **Style examples:** "Rebuilt the triage model's serving path around a precomputed feature
   cache, cutting p95 latency from 820 ms to 310 ms"
 
+## Cover Letter Preferences
+
+- **Length:** About 300 words, one page
+- **Greeting:** Dear Hiring Manager, unless the posting names someone
+- **Sign-off:** Sincerely
+- **Include:** The role, two or three matching accomplishments, and a plain close
+- **Avoid:** "passionate", "perfect fit", "I am writing to apply"
+
 ## Emphasis
 
 - **Emphasize:** Production serving, evaluation rigor, technical leadership
