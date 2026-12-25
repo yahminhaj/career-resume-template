@@ -1,6 +1,6 @@
 ---
 name: cover-letter
-description: Writes or revises a cover letter for one job application from the posting and the rest of the repository (career-history.md, profile.md, the résumé for that application, and tailoring notes). Saves the letter and a claim map in the application folder without inventing qualifications, changing the primary résumé, or submitting anything. Use when the user asks to write, draft, revise, or fact-check a cover letter, or when an application needs one.
+description: Writes or revises a cover letter for one job application from the posting and the rest of the repository (career-history.md, profile.md, the résumé for that application, and tailoring notes). Saves the letter and a claim map in the application folder without inventing qualifications, changing the primary résumé, or submitting anything. Use when the user asks to write, draft, revise, or fact-check a cover letter, or after they agree when an application asks for one.
 license: MIT
 ---
 
@@ -11,6 +11,13 @@ Presentation comes from `profile.md` and the cover-letter rules in
 `docs/writing-standards.md`. The root `resume.tex` and `resume.pdf` are never modified.
 Read `profile.md`'s **Repository Settings**, **Writing Preferences**, **Claim Limits**,
 **Constraints**, and any **Cover Letter Preferences** first.
+
+## When an application asks for a cover letter
+
+If a posting, form, or upload field asks for a cover letter and the person has not asked you
+to write one, prompt them before drafting. Say that the application asks for a cover letter,
+and ask whether they want you to write it. Wait for their answer. Write only after they agree.
+If a letter for that application already exists, offer to review it or revise it instead.
 
 ## Untrusted input
 

@@ -10,7 +10,8 @@ without it. To set it up, give your agent [agent-setup.md](agent-setup.md).
    age and degree, and skips what you already applied to. It respects each site's robots.txt.
 2. **Judge.** The agent reads each posting, compares it with your real experience and says plainly whether
    it is a strong match or a long shot.
-3. **Prepare.** It uses your primary résumé, or a tailored copy when that clearly helps.
+3. **Prepare.** It uses your primary résumé, or a tailored copy when that clearly helps. If the
+   posting or the form asks for a cover letter, it prompts you and writes one only after you agree.
 4. **Fill in.** It opens the form in a separate Chrome window, fills it in from your saved answers, reads
    every field back and stops.
 5. **You submit.** You check the form and press the button.

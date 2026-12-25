@@ -7,6 +7,8 @@ field and trust the page over these notes. Add your own findings to
 ## Any site
 
 - Upload the résumé first. Many sites then fill in the name, email and work history, often wrongly.
+- If the form asks for a cover letter, prompt the person and ask whether to write one. Do not draft,
+  paste, or upload a letter until they agree and then approve the text.
 - Typing into a filled box can add to the old text ("JordanJordan"). Clear the box, type, read back.
 - Take a new page snapshot after anything that changes the page. Element ids go stale.
 - Don't press Next in the same step as filling. Read the page back first.

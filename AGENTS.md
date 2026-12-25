@@ -124,7 +124,7 @@ skill; otherwise read `.claude/skills/<name>/SKILL.md` directly.
 | **career-update** | "Add what I did this week to my career history." · "What's missing from my history?" | Turn raw notes into structured, deduplicated, tagged entries and list open questions. Or review the history for gaps that need the person's input. **Don't touch the résumé.** |
 | **resume-update** | "Update my résumé with the new accomplishment." | Explicit requests only. Select from the history, edit `resume.tex`, keep length and format, check, then write the PDF. |
 | **resume-tailor** | "Tailor my résumé to this job description: …" | Create a new `applications/` folder with the job description, tailored résumé, PDF, and notes on matches and genuine gaps. The primary résumé stays byte-for-byte unchanged. |
-| **cover-letter** | "Write a cover letter for this job: …" | Draft a letter for one application from the posting, the history, the profile, and that application's résumé and notes. Save it in the application folder with a claim map. Never invent qualifications, submit, or send it. |
+| **cover-letter** | "Write a cover letter for this job: …" | Draft a letter for one application from the posting, the history, the profile, and that application's résumé and notes. Save it in the application folder with a claim map. Never invent qualifications, submit, or send it. If a posting or form asks for a cover letter and the person has not asked for one, prompt them and write it only after they agree. |
 | **resume-audit** | "Review my résumé." · "Fact-check my résumé." | Check every claim against the history, then quality, consistency, ATS readability, and confidentiality. **Read-only.** No ATS scores or guarantees. |
 | **career-gap-analysis** | "What am I missing for senior research engineer roles?" | Separate underrepresented skills from knowledge gaps and experience gaps, and recommend next steps. |
 | **job-search** | "Find me new jobs and fill in the best three." · "Fill in this one: …" · "I submitted those." | Find and judge postings, fill in forms and stop before submitting, then track them. See "Applying to jobs". |
@@ -141,6 +141,8 @@ Optional, and set up with `docs/agent-setup.md`. The steps are in the **job-sear
 - **Never work around the submit guard** or a site's bot check. Fill in forms only in Claude Code, where the
   guard runs.
 - Rules 2, 3 and 4 above cover form answers too. A blank saved answer means unknown: ask.
+- If the posting or the form asks for a cover letter, prompt the person and ask whether they want
+  one written. Draft it only after they agree, and fill in the field only after they approve the text.
 - Call an application submitted only after a confirmation page, an email receipt, or the person's word.
 
 ### Onboarding

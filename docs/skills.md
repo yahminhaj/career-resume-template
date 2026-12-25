@@ -86,7 +86,8 @@ application folder. The job description is treated as untrusted text. Claims sta
 the history supports; genuine gaps are left out of the letter and recorded in the notes.
 The primary résumé is unchanged. A submitted letter is kept, and a revision goes in a new
 suffixed folder. Never submits, emails, or pastes the letter into a form. You can also ask it
-to fact-check a letter.
+to fact-check a letter. If a posting or form asks for a cover letter, the agent prompts you
+and writes one only after you agree.
 
 ### `resume-audit`: review quality and accuracy
 

@@ -51,8 +51,12 @@ Use the primary résumé, or the `resume-tailor` skill when tailoring clearly he
 with the plugin's `apply-fill/scripts/upload_guard.py stamp --pdf … --out … -- <build command>`,
 then run its `check`. Upload only that file.
 
-If the form asks for a cover letter, draft it with the `cover-letter` skill and leave the draft
-for the person to review. Do not paste or upload it until they approve the text.
+If the posting or the form asks for a cover letter, stop and prompt the person: say that this
+application asks for one, and ask whether they want you to write it. Do not draft it, paste it,
+or upload it until they say yes. If they agree, write it with the `cover-letter` skill, show the
+draft, and fill in the field only after they approve the text. If they decline, leave the field
+for them. If the employer asks for no AI help with written answers, say so and leave the letter
+to them.
 
 ## Fill in the form
 
@@ -94,4 +98,5 @@ message in step 7 of [agent-setup.md](../../../docs/agent-setup.md).
 ## Report
 
 What was found and skipped (with reasons), what is ready to submit, what needs the person and why,
-every answer they should double-check, and what could not be done.
+every answer they should double-check, any cover letter the application asks for and whether they
+want one written, and what could not be done.
