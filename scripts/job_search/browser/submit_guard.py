@@ -12,6 +12,8 @@ After each snapshot it remembers the role and label of every element (uid).
 Before each action it denies:
   - clicks on submit-like controls, unlabelled controls, or elements not seen in a snapshot
   - clicking or filling consent, attestation, terms, privacy, or signature controls
+  - Next-type buttons without a fresh snapshot, in hooks (pages rename Next to Submit;
+    browser_fill.py reads the current label itself)
   - filling or typing into a button or link, which would press it
   - Enter, Return or Space (Enter with one strict exception: Workday's focused "Type to Add Skills" box,
     for one single-line action straight after a snapshot on *.myworkdayjobs.com)
@@ -42,6 +44,8 @@ ANYWHERE = re.compile(
 SAFE = re.compile(r"^\W*(apply manually|apply filters?|complete later|accept (all )?cookies|send feedback)\W*$", re.I)
 CLICKABLE = {"button", "link", "menuitem", "tab", "generic", "statictext", "image", "input", ""}
 PRESSABLE = {"button", "link", "menuitem", "tab"}
+ADVANCE = re.compile(r"\b(next|continue|proceed|review|save)\b", re.I)
+CHANGES = {"click", "drag", "fill", "fill_form", "press_key", "type_text", "navigate_page", "handle_dialog", "upload_file"}
 TICKABLE = {"checkbox", "switch", "radio"}
 LEGAL = re.compile(
     r"certif|attest|\bi (have read|agree|acknowledge|consent|understand)|acknowledg|signature"
@@ -125,6 +129,7 @@ def remember_text(text: str, page_id, memory: Path, labels: dict, is_snapshot: b
         plain = re.sub(r'(description|value)="(?:[^"\\]|\\.)*"', "", text)  # page text cannot fake "focused"
         ready = bool(WORKDAY.search(text) and SKILLS.search(plain))
         labels["@skills"] = str(page_id) if ready else ""
+        labels["@fresh"] = str(page_id)
     save_labels(memory, labels)
     return labels
 
@@ -316,7 +321,15 @@ def handle_hook(data: dict) -> tuple[int, dict | None, str]:
     if skills_page:  # good for the very next action only
         labels["@skills"] = ""
         save_labels(memory, labels)
+    fresh = labels.get("@fresh", "")
     why = refusal(tool, args, labels, skills_page)
+    if not why and tool == "click" and fresh != str(args.get("pageId")):
+        role, name = labels[args["uid"]]
+        if role.lower() in PRESSABLE and ADVANCE.search(name):
+            why = 'take a new snapshot of this page right before clicking "%s"; it may have become Submit' % name[:80]
+    if fresh and not why and tool in CHANGES:  # the page may differ after this action
+        labels["@fresh"] = ""
+        save_labels(memory, labels)
     if why:
         msg = "Blocked by submit guard: " + why
         out = {"permission": "deny", "user_message": msg, "agent_message": msg} if protocol == "cursor" else None

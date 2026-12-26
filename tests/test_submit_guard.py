@@ -229,6 +229,28 @@ class CrossAgentHookTests(unittest.TestCase):
                 self.assertEqual(call("PreToolUse", "type_text", **enter), expected)
                 self.assertEqual(call("PreToolUse", "type_text", **enter), 2)  # used up after one action
 
+    def test_next_needs_a_fresh_snapshot_of_that_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def call(event, tool, args, response=None):
+                data = {"session_id": "n", "hook_event_name": event, "tool_name": "mcp__job-agent-dedicated__" + tool,
+                        "tool_input": args, "tool_response": response}
+                return subprocess.run([sys.executable, str(Path(submit_guard.__file__))], input=json.dumps(data), text=True,
+                                      capture_output=True, env=dict(os.environ, JOB_AGENT_HOME=folder)).returncode
+
+            def snapshot(page):
+                call("PostToolUse", "take_snapshot", {"pageId": page},
+                     [{"type": "text", "text": 'uid=1_1 button "Next"\nuid=1_2 textbox "Name"\nuid=1_3 button "Yes"'}])
+            click_next = ("PreToolUse", "click", {"pageId": 1, "uid": "1_1"})
+            snapshot(1)
+            self.assertEqual(call("PreToolUse", "fill", {"pageId": 1, "uid": "1_2", "value": "Jordan"}), 0)
+            self.assertEqual(call(*click_next), 2)
+            snapshot(2)
+            self.assertEqual(call(*click_next), 2)  # a snapshot of another page does not count
+            snapshot(1)
+            self.assertEqual(call(*click_next), 0)
+            self.assertEqual(call(*click_next), 2)
+            self.assertEqual(call("PreToolUse", "click", {"pageId": 1, "uid": "1_3"}), 0)
+
     def test_registered_command_blocks_when_the_guard_is_missing(self):
         command = setup_workspace.GUARD.replace("submit_guard.py", "missing.py")
         res = subprocess.run(["sh", "-c", command], input="{}", text=True, capture_output=True)
