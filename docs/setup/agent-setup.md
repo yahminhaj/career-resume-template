@@ -76,6 +76,9 @@ registers local submit-guard hooks for:
 - **Cursor** (`.cursor/hooks.json` — reload Cursor to load)
 - **Codex** (`.codex/hooks.json` — run `/hooks` in Codex to review and trust)
 
+**In Codex**, the job search also needs network access and the two folders above. Ask the person to restart
+Codex with the command in [agent-compatibility.md](agent-compatibility.md#codex-openai).
+
 Any agent (including Gemini CLI, Aider, Windsurf, etc.) can also fill forms directly using
 `scripts/job_search/browser/browser_fill.py`, which enforces `submit_guard.py` and
 `upload_guard.py` in-process with Python's standard library only.

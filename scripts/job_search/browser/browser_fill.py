@@ -14,7 +14,7 @@ Commands:
   browser_fill.py open --url https://...
   browser_fill.py snapshot --page ID [--out FILE]
   browser_fill.py click --page ID --uid e5
-  browser_fill.py type --page ID --uid e3 --text "Jordan" [--clear] [--submit-key Enter]
+  browser_fill.py type --page ID --uid e3 --text "Jordan" [--clear] [--submit-key Enter]   (dropdown: the exact option)
   browser_fill.py press-key --page ID --key Tab
   browser_fill.py upload --page ID --uid e9 --pdf /abs/Resume.pdf --stamp /abs/gate.json
   browser_fill.py read-back --page ID [--out FILE]
@@ -55,6 +55,8 @@ INTERACTIVE_ROLES = {
     "checkbox", "radio", "switch", "tab", "menuitem", "menuitemcheckbox",
     "menuitemradio", "spinbutton", "slider", "heading", "alert", "status",
 }
+
+TEXT_ROLES = {"textbox", "searchbox", "combobox", "listbox", "spinbutton"}
 
 SPECIAL_KEYS = {
     "Tab": ("Tab", "Tab", 9),
@@ -215,8 +217,9 @@ class CDPClient:
 def ensure_dedicated_chrome(port: int, profile: Path | None, allow_unverified: bool) -> None:
     if not launch_chrome.port_alive(port):
         raise CDPError(
-            f"no Chrome debugging port answers on 127.0.0.1:{port}; start it with "
-            "python3 scripts/job_search/browser/launch_chrome.py"
+            f"cannot reach the job-search Chrome on 127.0.0.1:{port}. If it is not open, start it with "
+            "python3 scripts/job_search/browser/launch_chrome.py. If it is open, your agent's sandbox is "
+            "blocking it (Codex does this by default): see docs/setup/agent-compatibility.md"
         )
     if allow_unverified:
         return
@@ -385,6 +388,14 @@ def take_snapshot(cdp: CDPClient, page_id: str, session: str) -> tuple[str, dict
             node_map[uid] = {"backend_node_id": bid, "role": "input", "name": label, "is_file": True}
             lines.append(f'  uid={uid} input "{_quote(label)}" file')
 
+    # Elements inside embedded pages are not listed, so point to the form's own address.
+    frames = cdp.call("Runtime.evaluate", {
+        "expression": "Array.from(document.querySelectorAll('iframe')).filter(f => f.offsetWidth > 200 && f.offsetHeight > 200)"
+                      ".map(f => f.src).filter(s => s.startsWith('http'))", "returnByValue": True,
+    }).get("result", {}).get("value")
+    for src in frames if isinstance(frames, list) else []:
+        lines.append(f"  embedded page, not listed here; open it in its own tab: {_quote(src)}")
+
     text = "\n".join(lines)
     mem = submit_guard.memory_file(session)
     labels = submit_guard.load_labels(mem)
@@ -422,6 +433,76 @@ def _element_center(cdp: CDPClient, backend_id: int) -> tuple[float, float]:
         return float(rect["x"]), float(rect["y"])
 
 
+def live_element(cdp: CDPClient, page_id: str, uid: str, session: str, tool: str) -> dict:
+    """The element behind a uid, checked by the guard against the label it has right now.
+
+    uids repeat between tabs and a page can rename a button after the snapshot, so this uses the
+    page's own snapshot to find the element and asks Chrome for its current role and label.
+    """
+    info = _load_nodes(session, page_id)["nodes"].get(uid)
+    if not info:
+        raise GuardBlocked(f"element {uid} is unknown for this page; take a new snapshot first")
+    try:
+        nodes = cdp.call("Accessibility.getPartialAXTree",
+                         {"backendNodeId": info["backend_node_id"], "fetchRelatives": False}).get("nodes") or []
+    except CDPError as exc:
+        raise GuardBlocked(f"element {uid} is gone; take a new snapshot first") from exc
+    if not nodes or (nodes[0].get("ignored") and not info.get("is_file")):
+        raise GuardBlocked(f"element {uid} is no longer on the page; take a new snapshot first")
+    if not info.get("is_file"):
+        info["role"] = str((nodes[0].get("role") or {}).get("value") or "")
+        info["name"] = str((nodes[0].get("name") or {}).get("value") or "")
+    why = submit_guard.refusal(tool, {"uid": uid}, {uid: [info["role"], info["name"]]})
+    if why:
+        raise GuardBlocked(why)
+    return info
+
+
+def _call_on(cdp: CDPClient, backend_id: int, function: str, *args):
+    obj_id = cdp.call("DOM.resolveNode", {"backendNodeId": backend_id})["object"]["objectId"]
+    return cdp.call("Runtime.callFunctionOn", {
+        "objectId": obj_id, "functionDeclaration": function, "returnByValue": True,
+        "arguments": [{"value": a} for a in args],
+    }).get("result", {}).get("value")
+
+
+# The other control, if any, that a click at this point would press (a sticky Submit bar, for example).
+COVERED_BY_JS = """function(x, y) { /* covered */
+  const hit = this.getRootNode().elementFromPoint(x, y);
+  if (!hit || this.contains(hit)) return '';
+  const label = hit.closest('label');
+  if (label && label.control === this) return '';
+  const other = (label && label.control) || hit.closest('button, a, input, select, textarea, [role="button"], [role="link"]');
+  if (!other || other === this || other.contains(this)) return '';
+  return (other.innerText || other.value || other.name || other.tagName).trim().slice(0, 80) || 'another control';
+}"""
+
+HAS_FOCUS_JS = """function() { /* focus */
+  const active = this.getRootNode().activeElement;
+  return !!active && (active === this || this.contains(active));
+}"""
+
+# Native dropdowns open an operating system menu that cannot be clicked, so the option is set directly.
+SELECT_JS = """function(text) { /* select */
+  if (this.tagName !== 'SELECT') return null;
+  const names = Array.from(this.options).map(o => o.text.trim());
+  const at = names.indexOf(text.trim());
+  if (at < 0) return {options: names.slice(0, 60)};
+  this.selectedIndex = at;
+  this.dispatchEvent(new Event('input', {bubbles: true}));
+  this.dispatchEvent(new Event('change', {bubbles: true}));
+  return {value: names[at]};
+}"""
+
+
+def _guarded_click(cdp: CDPClient, info: dict) -> None:
+    x, y = _element_center(cdp, info["backend_node_id"])
+    other = _call_on(cdp, info["backend_node_id"], COVERED_BY_JS, x, y)
+    if other:
+        raise GuardBlocked(f'"{info["name"]}" is covered by "{other}", which would get the click; scroll or close it first')
+    _dispatch_click(cdp, x, y)
+
+
 def _dispatch_click(cdp: CDPClient, x: float, y: float) -> None:
     cdp.call("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": x, "y": y})
     cdp.call("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
@@ -450,13 +531,9 @@ def do_click(cdp: CDPClient, page_id: str, uid: str, session: str) -> dict:
     why = submit_guard.check_action("click", {"uid": uid}, session_id=session)
     if why:
         raise GuardBlocked(why)
-    saved = _load_nodes(session, page_id)
-    info = saved["nodes"].get(uid)
-    if not info:
-        raise GuardBlocked(f"element {uid} is unknown for this page; take a new snapshot first")
+    info = live_element(cdp, page_id, uid, session, "click")
     before = str(cdp.call("Runtime.evaluate", {"expression": "location.href", "returnByValue": True})["result"]["value"])
-    x, y = _element_center(cdp, info["backend_node_id"])
-    _dispatch_click(cdp, x, y)
+    _guarded_click(cdp, info)
     after = str(cdp.call("Runtime.evaluate", {"expression": "location.href", "returnByValue": True})["result"]["value"])
     return {"ok": True, "uid": uid, "role": info["role"], "name": info["name"], "url": after, "url_changed": after != before}
 
@@ -473,13 +550,18 @@ def do_type(cdp: CDPClient, page_id: str, uid: str, text: str, clear: bool, subm
     )
     if why:
         raise GuardBlocked(why)
-    saved = _load_nodes(session, page_id)
-    info = saved["nodes"].get(uid)
-    if not info:
-        raise GuardBlocked(f"element {uid} is unknown for this page; take a new snapshot first")
+    info = live_element(cdp, page_id, uid, session, "fill")
+    if info["role"].lower() not in TEXT_ROLES:
+        raise GuardBlocked(f'"{info["name"]}" is a {info["role"]}, not a text field')
     bid = info["backend_node_id"]
-    x, y = _element_center(cdp, bid)
-    _dispatch_click(cdp, x, y)
+    chosen = _call_on(cdp, bid, SELECT_JS, text)
+    if chosen:
+        if "options" in chosen:
+            raise CDPError(f"no option {text!r}; use one of {chosen['options']}")
+        return {"ok": True, "uid": uid, "selected": chosen["value"]}
+    _guarded_click(cdp, info)
+    if not _call_on(cdp, bid, HAS_FOCUS_JS):
+        raise CDPError(f"{uid} did not take the cursor, so nothing was typed; take a new snapshot")
     obj_id = cdp.call("DOM.resolveNode", {"backendNodeId": bid})["object"]["objectId"]
     if clear:
         cdp.call(
@@ -545,7 +627,9 @@ READBACK_JS = """() => {
   for (const el of document.querySelectorAll('input, textarea, select')) {
     const type = (el.type || el.tagName).toLowerCase();
     if (type === 'hidden') continue;
-    const item = {label: labelFor(el), tag: el.tagName.toLowerCase(), type, required: !!el.required || el.getAttribute('aria-required') === 'true'};
+    const group = el.closest('fieldset, [role="radiogroup"], [role="group"]');
+    const legend = group && (group.querySelector('legend') || document.getElementById(group.getAttribute('aria-labelledby')));
+    const item = {...(legend && {question: legend.innerText.trim()}), label: labelFor(el), tag: el.tagName.toLowerCase(), type, required: !!el.required || el.getAttribute('aria-required') === 'true'};
     if (type === 'checkbox' || type === 'radio') {
       item.checked = !!el.checked;
       item.value = el.value;

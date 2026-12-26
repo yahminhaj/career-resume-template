@@ -183,6 +183,9 @@ class MockCDPServer:
             return {"result": {"value": self.title}}
         if method == "Accessibility.getFullAXTree":
             return {"nodes": self.ax_nodes}
+        if method == "Accessibility.getPartialAXTree":
+            return {"nodes": [n for n in self.ax_nodes if n["backendDOMNodeId"] == params["backendNodeId"]]
+                    or [{"ignored": True}]}
         if method == "DOM.getDocument":
             return {"root": {"nodeId": 1}}
         if method == "DOM.querySelectorAll":
@@ -195,6 +198,12 @@ class MockCDPServer:
         if method == "Runtime.callFunctionOn":
             oid = params["objectId"]
             fn = params["functionDeclaration"]
+            if "/* covered */" in fn:
+                return {"result": {"value": ""}}
+            if "/* focus */" in fn:
+                return {"result": {"value": True}}
+            if "/* select */" in fn:
+                return {"result": {"value": None}}
             if "labels" in fn:
                 return {"result": {"value": "Resume upload" if oid == "obj-201" else "Autofill with resume"}}
             if "value" in fn:
@@ -332,12 +341,19 @@ FORM_HTML = b"""<!doctype html>
     <label for="resume">Resume PDF</label>
     <input id="resume" name="resume" type="file"><br>
     <label><input id="privacy" type="checkbox"> I agree to the privacy policy</label><br>
+    <fieldset><legend>Can you work in the US?</legend><label><input type="radio" name="us"> Yes</label></fieldset>
+    <label for="years">Years</label>
+    <select id="years"><option>Choose</option><option>2-4</option></select>
+    <button id="later" type="submit">Next</button>
     <button id="save" type="button" onclick="document.getElementById('status').textContent='DRAFT_SAVED'">Save Draft</button>
     <button id="submit" type="submit">Submit application</button>
   </form>
   <div id="status">OPEN</div>
 </body></html>
 """
+
+
+OTHER_HTML = b"<!doctype html><title>Other</title>" + b"<button type=button>Extra</button>" * 20
 
 
 @unittest.skipUnless(launch_chrome.find_chrome(), "Google Chrome / Chromium is not installed")
@@ -358,7 +374,7 @@ class HeadlessChromeE2ETest(unittest.TestCase):
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html")
                     self.end_headers()
-                    self.wfile.write(FORM_HTML)
+                    self.wfile.write(OTHER_HTML if self.path == "/other" else FORM_HTML)
 
                 def log_message(self, *_args):
                     pass
@@ -440,6 +456,32 @@ class HeadlessChromeE2ETest(unittest.TestCase):
             self.assertEqual(cli("click", "--page", page_id, "--uid", submit_uid).returncode, 2)
             self.assertEqual(cli("press-key", "--page", page_id, "--key", "Enter").returncode, 2)
 
+            # Ways around the label check: typing into the button, Space, and a dropdown
+            self.assertEqual(cli("type", "--page", page_id, "--uid", submit_uid, "--text", "x").returncode, 2)
+            self.assertEqual(cli("press-key", "--page", page_id, "--key", "Space").returncode, 2)
+            years_uid = find_uid('"Years"')
+            self.assertEqual(cli("type", "--page", page_id, "--uid", years_uid, "--text", "9").returncode, 1)
+            self.assertEqual(cli("type", "--page", page_id, "--uid", years_uid, "--text", "2-4").returncode, 0)
+
+            # A second tab reuses the same uids for other controls: the first tab's button stays blocked
+            other = json.loads(cli("open", "--url", f"http://127.0.0.1:{form_port}/other").stdout)["page_id"]
+            for _ in range(10):
+                if f"uid={submit_uid} button" in cli("snapshot", "--page", other).stdout:
+                    break
+                time.sleep(0.2)
+            else:
+                self.fail("the second tab did not load")
+            self.assertEqual(cli("click", "--page", page_id, "--uid", submit_uid).returncode, 2)
+
+            # A button renamed after the snapshot, and a button covered by another one
+            def rename(script):
+                with bf.CDPClient(bf.resolve_page(cdp_port, page_id)["ws"]) as cdp:
+                    cdp.call("Runtime.evaluate", {"expression": script})
+            rename("document.getElementById('later').innerText = 'Submit application'")
+            self.assertEqual(cli("click", "--page", page_id, "--uid", find_uid('button "Next"')).returncode, 2)
+            rename("document.getElementById('submit').style.cssText = 'position:fixed;inset:0;width:100%;height:100%'")
+            self.assertEqual(cli("click", "--page", page_id, "--uid", save_uid).returncode, 2)
+
             # Verify read-back and that the form was NEVER submitted
             rb = cli("read-back", "--page", page_id)
             self.assertEqual(rb.returncode, 0, rb.stderr)
@@ -448,6 +490,8 @@ class HeadlessChromeE2ETest(unittest.TestCase):
             self.assertEqual(fields["Email"]["value"], "jordan@example.com")
             self.assertEqual(fields["Resume PDF"]["files"][0]["name"], "Jordan-Resume.pdf")
             self.assertFalse(fields["I agree to the privacy policy"]["checked"])
+            self.assertEqual(fields["Yes"]["question"], "Can you work in the US?")
+            self.assertIn("2-4", [f.get("value") for f in fields.values()])
 
             status = cli("eval", "--page", page_id, "--fn", "() => document.getElementById('status').textContent")
             self.assertEqual(json.loads(status.stdout)["value"], "DRAFT_SAVED")

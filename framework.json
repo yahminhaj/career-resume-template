@@ -1,6 +1,6 @@
 {
   "name": "career-resume-template",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "upstream": "https://github.com/yahminhaj/career-resume-template.git",
   "shared": [
     "framework.json",
@@ -71,7 +71,8 @@
     "tests/test_new_application.py",
     "tests/test_repository.py",
     "tests/test_submit_guard.py",
-    "tests/test_sync_framework.py"
+    "tests/test_sync_framework.py",
+    "docs/agent-setup.md"
   ],
   "review": [
     ".gitignore",
