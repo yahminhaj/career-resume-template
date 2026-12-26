@@ -12,7 +12,8 @@ After each snapshot it remembers the role and label of every element (uid).
 Before each action it denies:
   - clicks on submit-like controls, unlabelled controls, or elements not seen in a snapshot
   - clicking or filling consent, attestation, terms, privacy, or signature controls
-  - Enter or Return (with one strict exception: Workday's focused "Type to Add Skills" box,
+  - filling or typing into a button or link, which would press it
+  - Enter, Return or Space (Enter with one strict exception: Workday's focused "Type to Add Skills" box,
     for one single-line action straight after a snapshot on *.myworkdayjobs.com)
   - scripts that click, submit, dispatch events, or send network requests
   - navigating to javascript: URLs or linkedin.com
@@ -40,6 +41,7 @@ ANYWHERE = re.compile(
 )
 SAFE = re.compile(r"^\W*(apply manually|apply filters?|complete later|accept (all )?cookies|send feedback)\W*$", re.I)
 CLICKABLE = {"button", "link", "menuitem", "tab", "generic", "statictext", "image", "input", ""}
+PRESSABLE = {"button", "link", "menuitem", "tab"}
 TICKABLE = {"checkbox", "switch", "radio"}
 LEGAL = re.compile(
     r"certif|attest|\bi (have read|agree|acknowledge|consent|understand)|acknowledg|signature"
@@ -164,17 +166,22 @@ def refusal(tool: str, args: dict, labels: dict, skills_page: str = "") -> str |
             if element.get("uid") not in labels:
                 return "element %s is unknown; take a new snapshot first" % element.get("uid")
             role, name = labels[element["uid"]]
+            if role.lower() in PRESSABLE:
+                return '"%s" is a %s, not a field; typing into it could press it' % (name[:80], role)
             if role.lower() in TICKABLE and LEGAL.search(name):
                 return '"%s" is a consent, attestation or signature box; the person decides' % name[:80]
     elif tool == "press_key":
-        if re.search(r"enter|return", str(args.get("key", "")), re.I):
-            return "Enter can submit a form; click the option instead"
+        key = str(args.get("key", ""))
+        if re.search(r"enter|return|space", key, re.I) or key.endswith(" "):
+            return "Enter and Space can press a submit button; click the option instead"
     elif tool == "type_text":
         one_line = not re.search(r"[\r\n]", str(args.get("text", "")))
         if skills_page and skills_page == str(args.get("pageId")) and args.get("submitKey") == "Enter" and one_line:
             return None
         if args.get("submitKey") or re.search(r"[\r\n]$", str(args.get("text", ""))):
             return "typing with a submit key can send the form"
+        if args.get("text") and not str(args["text"]).strip():
+            return "typing only spaces can press a focused button"
     elif tool == "evaluate_script":
         if SCRIPT.search(str(args.get("function", ""))):
             return "scripts that click, submit, send or fire events are not allowed; read-only scripts are"

@@ -33,7 +33,9 @@ code by `scripts/job_search/browser/submit_guard.py`.
 | Click / drag on an unseen element ID | **Blocked** (requires a fresh snapshot first) |
 | Click / drag on Submit, Apply, Send, Finish, Complete, Confirm, Agree, Accept, Sign, E-sign, or unlabelled element | **Blocked** (safe exceptions: `Apply Manually`, `Apply filters`, `Complete later`, `Accept cookies`, `Send feedback`) |
 | Click or fill on a consent, attestation, terms, privacy, or signature checkbox/radio/switch | **Blocked** |
-| Pressing `Enter` or `Return`, or typing with a submit key / trailing newline | **Blocked** (one strict exception: a single-line Enter in Workday's focused `"Type to Add Skills"` box on `*.myworkdayjobs.com`, good for one action right after a snapshot) |
+| Typing into a button or link, which would press it | **Blocked** |
+| Clicking a control that another one covers, such as a sticky Submit bar (`browser_fill.py` only) | **Blocked** |
+| Pressing `Enter`, `Return` or `Space`, or typing with a submit key / trailing newline | **Blocked** (one strict exception: a single-line Enter in Workday's focused `"Type to Add Skills"` box on `*.myworkdayjobs.com`, good for one action right after a snapshot) |
 | `evaluate_script` containing `.click`, `submit`, `dispatchEvent`, `KeyboardEvent`/`MouseEvent`, `fetch`, `XMLHttpRequest`, `sendBeacon`, `eval`, `Function(`, etc. | **Blocked** (read-only inspection scripts are allowed) |
 | Navigating to `javascript:` or `linkedin.com` | **Blocked** |
 | Accepting a browser alert/confirm dialog | **Blocked** |
@@ -48,6 +50,8 @@ code by `scripts/job_search/browser/submit_guard.py`.
   bypass the command. That is why `setup_workspace.py` blocks unguarded browser MCP servers in
   Claude Code, Cursor, and Codex, and why you should close the job-search Chrome window when you
   finish.
+- **Labels can change after a snapshot.** `browser_fill.py` checks the label again at the moment it clicks.
+  The MCP route only knows the last snapshot, so prefer `browser_fill.py`.
 - **It judges controls by their accessible label.** A site that labels a final submission button
   "Next" (such as some Phenom flows) cannot be distinguished by label alone.
 - **Your own clicks are never blocked.** When you click Submit in Chrome yourself, the guard does

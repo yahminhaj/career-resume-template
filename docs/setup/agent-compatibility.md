@@ -58,6 +58,19 @@ Read [submit-guard.md](../job-search/submit-guard.md) for exact rules and limits
   and re-copy after edits.
 - After `setup_workspace.py` writes `.codex/hooks.json`, open `/hooks` in Codex to review and
   trust the hook definition.
+- **The job search needs more access than Codex gives by default.** Its sandbox blocks network access,
+  including the job-search Chrome on your own computer, and writing outside the repository. Start Codex
+  like this, with your own tracker folder:
+
+  ```sh
+  codex --sandbox workspace-write -c sandbox_workspace_write.network_access=true \
+    --add-dir ~/.job-agent --add-dir ~/Documents/JobSearch
+  ```
+
+  Start the job-search Chrome yourself, in a normal terminal, before asking Codex to fill in a form:
+  `python3 scripts/job_search/browser/launch_chrome.py`. Résumé and career history work needs none of this.
+- Codex may have browser or computer-use tools of its own. The submit guard does not cover those, so don't
+  let it use them on applications.
 
 ### Other agents
 
