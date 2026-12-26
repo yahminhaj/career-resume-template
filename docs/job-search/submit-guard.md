@@ -33,6 +33,7 @@ code by `scripts/job_search/browser/submit_guard.py`.
 | Click / drag on an unseen element ID | **Blocked** (requires a fresh snapshot first) |
 | Click / drag on Submit, Apply, Send, Finish, Complete, Confirm, Agree, Accept, Sign, E-sign, or unlabelled element | **Blocked** (safe exceptions: `Apply Manually`, `Apply filters`, `Complete later`, `Accept cookies`, `Send feedback`) |
 | Click or fill on a consent, attestation, terms, privacy, or signature checkbox/radio/switch | **Blocked** |
+| Clicking Next, Continue, Proceed, Review or Save through the MCP browser, unless the last action was a new snapshot of that page | **Blocked**, because some sites rename that button to Submit |
 | Typing into a button or link, which would press it | **Blocked** |
 | Clicking a control that another one covers, such as a sticky Submit bar (`browser_fill.py` only) | **Blocked** |
 | Pressing `Enter`, `Return` or `Space`, or typing with a submit key / trailing newline | **Blocked** (one strict exception: a single-line Enter in Workday's focused `"Type to Add Skills"` box on `*.myworkdayjobs.com`, good for one action right after a snapshot) |
@@ -51,7 +52,8 @@ code by `scripts/job_search/browser/submit_guard.py`.
   Claude Code, Cursor, and Codex, and why you should close the job-search Chrome window when you
   finish.
 - **Labels can change after a snapshot.** `browser_fill.py` checks the label again at the moment it clicks.
-  The MCP route only knows the last snapshot, so prefer `browser_fill.py`.
+  The MCP route only knows the last snapshot, so it asks for a new one before Next-type buttons. Prefer
+  `browser_fill.py`.
 - **It judges controls by their accessible label.** A site that labels a final submission button
   "Next" (such as some Phenom flows) cannot be distinguished by label alone.
 - **Your own clicks are never blocked.** When you click Submit in Chrome yourself, the guard does
